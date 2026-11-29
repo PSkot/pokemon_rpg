@@ -27,6 +27,7 @@ LAND_EDGE = (40, 66, 46)
 ROAD = (226, 200, 140)
 CAVE = (150, 104, 70)
 TUNNEL = (170, 150, 120)
+SEA_ROUTE = (110, 180, 236)
 DIM = (92, 110, 96)
 TOWN = (236, 236, 244)
 TOWN_EDGE = (200, 60, 60)
@@ -112,10 +113,10 @@ class TownMap:
                 continue
             pts = [px(p) for p in townmap.points(key)]
             known = key in self.view.known
-            color = {"road": ROAD, "cave": CAVE, "tunnel": TUNNEL}[kind] if known else DIM
+            color = {"road": ROAD, "sea": SEA_ROUTE, "cave": CAVE, "tunnel": TUNNEL}[kind] if known else DIM
             if key == self.choice:
                 pygame.draw.lines(s, PICK, False, pts, 7)
-            if kind == "road" and known:
+            if kind in ("road", "sea") and known:
                 pygame.draw.lines(s, color, False, pts, 4)
             else:  # dashed: caves, tunnels, and routes not walked yet
                 _dashed(s, color, pts, 4 if kind == "cave" else 3)

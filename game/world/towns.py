@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from ..mechanics.items import ITEMS, Gear, Range
 from ..mechanics.pokemon import EVOLUTIONS, SPECIES
 from .level import EMPTY, ROWS, SOLID, TILE, Level
-from .themes import LAVENDER, MEADOW, SAFFRON as SAFFRON_LOOK, Theme
+from .themes import LAVENDER, MEADOW, SAFFRON as SAFFRON_LOOK, SEA, Theme
 
 GROUND = 4  # tiles of ground
 
@@ -626,7 +626,7 @@ TOWNS = {t.key: t for t in [
                  note="The Safari Zone Warden's house. Someone inside is mumbling: \"My teeth... where did I put "
                       "my teeth...\""),
         Building("Safari Zone", (FUNCTIONAL, 3), 95, inside="safari"),
-    ), exits=(("left", "route_18_east"), ("right", "route_15")), home_col=12, board_col=44,
+    ), exits=(("left", "route_18_east"), ("right", "route_15"), (79, "route_19")), home_col=12, board_col=44,
        mart=("Super Potion", "Hyper Potion", "Revive", "Full Heal", "Escape Rope", "Antidote", "Burn Heal",
              "Awakening", "Paralyze Heal", "Ice Heal", "Super Repel", "Max Repel"),
        gear=((42, 46), (("Common", 20), ("Uncommon", 45), ("Rare", 35))),
@@ -639,12 +639,23 @@ TOWNS = {t.key: t for t in [
                "The Safari Zone is at the east end of town. Rare Pokémon live deep inside. Like me! Well, my cousins.",
                "My cousin Tony rides the skate road. He never takes that helmet off. Not even to sleep.",
            )),
-           Folk("fuchsia_seaking", "Seaking", "seaking", 78, (
+           Folk("fuchsia_seaking", "Seaking", "seaking", 75, (
                "Blub. Fuchsia's by the sea. The fishing's the best in Kanto, if you've got the patience.",
+               "Blub. Route 19 starts at the beach, right here. Strong swimmers only: the lifeguard checks for badges.",
                "Blub blub. The Warden lost his teeth again. He talks very strangely without them.",
            )),
            smith(86),
        )),
+    # The stop at the end of Route 19, a sandy island where Route 20 starts
+    # (west, by the Seafoam Islands, to Cinnabar Island).
+    Town("route_20", "Route 20", 40, (), exits=(("left", "route_19"),), home_col=8, theme=SEA,
+         folk=(Folk("route_20_staryu", "Staryu", "staryu", 18, (
+             "Hyah! The Seafoam Islands are just west of here. Ice-cold caves, and something colder still inside.",
+             "Cinnabar Island is past the Seafoam Islands. There's a volcano there! Hyah!",
+         )), Folk("route_20_tentacool", "Tentacool", "tentacool", 28, (
+             "Blooop... The swimmers on Route 19 train every day. Rain or shine. Blooop.",
+             "Fuchsia's back the way you came. Follow the islands. Mind the jellyfish. That's me.",
+         )))),
     # Bill's Sea Cottage at the end of Route 25. Bill got mixed up with a
     # Clefairy in his teleporter (quest "bill").
     Town("sea_cottage", "Sea Cottage", 40, (

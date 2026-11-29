@@ -1108,6 +1108,10 @@ shows again. Swimmers (and wild Pokémon on the water) sit 9 px into the
 water (`water.SURF_SINK`), bobbing 1.5 px. Chests and Poké Balls are
 never on the water (only on land or platforms).
 
+**The sea's Pokémon** (`themes.SEA_POOL`, Route 19 on): Tentacool (weight
+35), Goldeen 15, Shellder, Staryu, Horsea 10 each at Lv50–53; Tentacruel
+10, Seadra 5, Seaking 5 at Lv52–54.
+
 ## Wild Pokémon
 
 `game/world/themes.py`, `game/world/level.py`

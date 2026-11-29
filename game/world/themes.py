@@ -488,17 +488,20 @@ ROUTE_15 = Theme(
 )
 
 # Water maps (`Theme.sea`, crossed with Surf: world/hms.py). Their
-# Pokémon (levels to be set with their routes) swim or sit on the rocks.
+# Pokémon swim or sit on the rocks (Route 19's levels: a few under the
+# party after the Marsh Badge).
 SEA_BACKDROP = Backdrop(sky_top=(96, 164, 232), sky_bottom=(200, 230, 246),
                         hills=((150, 196, 220), (130, 180, 210)), field_far=(72, 152, 216),
                         field_near=(52, 128, 200), stripe=(90, 170, 228), shadow=(28, 72, 140))
 SEA_POOL = (
-    PoolEntry("tentacool", 35, (44, 47)),
-    PoolEntry("tentacruel", 10, (46, 48)),
-    PoolEntry("shellder", 15, (44, 47)),
-    PoolEntry("staryu", 15, (44, 47)),
-    PoolEntry("horsea", 15, (44, 47)),
-    PoolEntry("seadra", 10, (46, 48)),
+    PoolEntry("tentacool", 35, (50, 53)),
+    PoolEntry("tentacruel", 10, (52, 54)),
+    PoolEntry("goldeen", 15, (50, 53)),
+    PoolEntry("shellder", 10, (50, 53)),
+    PoolEntry("staryu", 10, (50, 53)),
+    PoolEntry("horsea", 10, (50, 53)),
+    PoolEntry("seadra", 5, (52, 54)),
+    PoolEntry("seaking", 5, (52, 54)),
 )
 
 # The open sea (Routes 19 and 20): sandy rock islands, the far sea and

@@ -692,7 +692,7 @@ you are working on.
 - Town Map (`world/townmap.py` data, `scenes/town_map.TownMap` screen; M or
   the Map touch pill on a map, hosted by the pause menu like the bag and
   quest log): a schematic Kanto (`NODES` grid spots for towns, Celadon's
-  parts as one; `EDGES` route lines: road, cave or tunnel). Shows places
+  parts as one; `EDGES` route lines: road, sea (blue), cave or tunnel). Shows places
   in `Game.visited` (saved; older saves: cleared routes, shopped towns,
   the last town), dimmed and unnamed what leads out of them, a blinking
   ring where the player is (`here`: a gym, in-town dungeon or home ground

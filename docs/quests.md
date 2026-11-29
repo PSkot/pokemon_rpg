@@ -841,6 +841,25 @@ the Route 8 Gate (east).
   **Epic** gear piece (item level 54), on top of the circle's prize and
   the gym's fancy chest.
 
+### Route 19
+
+- **Starts:** automatically when *The Marsh Badge* is done.
+- **Before:** Fuchsia City's south beach doorway (col 79, by the Seaking)
+  is shut: a Golduck lifeguard sends trainers back without the Marsh Badge
+  (`needs` ("marsh_badge", "done")). It's a water route: it also needs
+  HM03 Surf used and a Water Pokémon in the team.
+- **Steps:** Surf **Route 19** (route "route_19", theme `SEA`, 2 maps)
+  from Fuchsia City to the stop where Route 20 begins (town "route_20":
+  a Staryu and a Tentacool; Route 20 west, by the Seafoam Islands to
+  Cinnabar Island, comes next). Wild Tentacool, Goldeen, Shellder, Staryu
+  and Horsea at Lv50–53, Tentacruel, Seadra and Seaking at Lv52–54. Gen 1's
+  Swimmers and a Beauty as bands: **Riptide Racers** (Tentacruel 55,
+  Tentacool 54 ×2) and **Goldfish Bowl** (Seaking 55, Goldeen 54, a
+  Beauty's) on the first map; **Star Divers** (Starmie 56, Staryu 55) and
+  **Shell Shock** (Cloyster 56, Shellder 55, Horsea 55) on the second.
+- **Rewards:** ₽3,200, 3,000 XP, 2 Hyper Potions, a Max Potion and a
+  **Rare** gear piece (item level 55).
+
 ### The Fighting Dojo
 
 - **Giver:** the **Machoke** in Saffron City, once *Silph Co. Siege* is

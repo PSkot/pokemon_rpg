@@ -475,6 +475,15 @@ def check_surf() -> int:
         back = saves._load_monster(saves._monster(g.party[1]))
         assert "surf" in back.known, "saved"
         assert "surf" not in Monster.create("tentacool", 40).known, "wild ones don't know it"
+        from game.world import quests
+        from game.world.instance import ROUTES
+        from game.world.towns import TOWNS
+        sea_route = ROUTES["route_19"]  # (Fuchsia's beach: shut until the Marsh Badge, then by Surf)
+        assert sea_route.theme.sea and TOWNS["fuchsia"].exit_to("route_19") and "route_19" in dict(
+            (r, w) for w, r in TOWNS["route_20"].exits), "route 19's doorways"
+        assert not quests.open_for(g, sea_route.needs), "route 19 open before the Marsh Badge"
+        g.quests["marsh_badge"] = len(quests.QUESTS["marsh_badge"].steps)
+        assert quests.open_for(g, sea_route.needs), "route 19 shut after the Marsh Badge"
         n += 1
         for theme in (SEA, RIVER):
             for seed in range(4):

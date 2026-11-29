@@ -1372,6 +1372,20 @@ QUESTS = {q.key: q for q in [
         money=3400, xp=3200,
         rewards=(("medicine", "Hyper Potion", 3), ("medicine", "Max Potion", 2), ("gear", None, "Epic", 54)),
     ),
+    # Route 19 (Red/Blue's sea route south of Fuchsia), toward the Seafoam
+    # Islands and Cinnabar: open once the Marsh Badge is won, crossed by Surf.
+    Quest(
+        "sea_route", "Route 19",
+        "With the Marsh Badge, Fuchsia's lifeguard lets trainers out onto Route 19: open sea south of the city, "
+        "with swimmers training on the islands. Surf across (HM03 Surf, from the heart of the Safari Zone) to "
+        "where Route 20 begins.",
+        requires=("marsh_badge",),
+        steps=(Step("reach", "route_20", "Surf Route 19 from Fuchsia City (its south beach) to the start of "
+                                         "Route 20"),),
+        money=3200, xp=3000,
+        rewards=(("medicine", "Hyper Potion", 2), ("medicine", "Max Potion", 1), ("gear", None, "Rare", 55)),
+        done_dialogue=(("", "Route 20 runs on west from here, past the Seafoam Islands, to Cinnabar Island."),),
+    ),
     # The Fighting Dojo, as in Red/Blue: its master is back from Silph Co.
     # and taking challengers. Beat him, and Hitmonlee or Hitmonchan joins.
     Quest(
