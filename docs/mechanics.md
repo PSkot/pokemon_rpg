@@ -200,7 +200,7 @@ it works on. Only evolutions into species already in the game count.
 **Misses:** a move hits with its **Gen 1 accuracy** (`Move.accuracy`,
 `moves.GEN1_ACCURACY`): Tackle and Razor Leaf 95%; Hyper Fang, Super Fang,
 Hyper Beam, Sky Attack, Rock Slide and Blizzard 90%; Take Down, Fury
-Attack, Double Slap, Wrap, Pin Missile and Fire Blast 85%; Fury Swipes and
+Attack, Double Slap, Wrap, Pin Missile, Fire Blast and Crabhammer 85%; Fury Swipes and
 Hydro Pump 80%; Slam, Bind and Clamp 75%; Fire Spin and Thunder 70%; Rock
 Throw 65%; of the status moves, Screech, Whirlwind 85%, String Shot 95%,
 Kinesis 80%, Leech Seed 90% (the others' chance to work is their status or
@@ -227,7 +227,7 @@ out in these steps:
    its **Defense stage** multiplier (a special move: its Special, with
    gear's Defense bonus, × the same stage).
 4. **Critical hit** (`combat.crit_chance`): a **5%** chance × the move's
-   crit ratio (×3 for Slash, Razor Leaf, Karate Chop and Sky Attack, a
+   crit ratio (×3 for Slash, Razor Leaf, Karate Chop, Sky Attack and Crabhammer, a
    "high critical-hit ratio": 15%; ×20 or more: always), × 4 with Focus
    Energy, plus the user's gear `crit` (and Lucky Strikes) in percentage
    points (e.g. +3 → 8%), at most 100%. There's no cap: gear's crit is

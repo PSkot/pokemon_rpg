@@ -261,7 +261,8 @@ def check_battles() -> int:
     rng = random.Random(1)
     n = 0
     teams = [(["charizard", "blastoise"], ["onix", "geodude"]), (["pikachu"], ["pidgey", "rattata", "spearow"]),
-             (["venusaur", "snorlax", "alakazam"], ["weezing", "koffing", "golbat"])]
+             (["venusaur", "snorlax", "alakazam"], ["weezing", "koffing", "golbat"]),
+             (["dewgong", "slowbro", "kingler"], ["articuno", "slowpoke", "krabby", "seel"])]
     for ours, theirs in teams:
         try:
             b = _battle([Monster.create(s, 30) for s in ours], [Monster.create(s, 28) for s in theirs])

@@ -807,7 +807,11 @@ you are working on.
   (Sandshrew's); and the Rocket Hideout's Koffing (Gastly's), Grimer
   (Ekans'), Hypno (Drowzee's), Rhyhorn (Nidorino's) and Kangaskhan
   (Drowzee's outline and shading only); and Sandslash, Graveler and
-  Parasect (their pre-evolutions'); Goldeen's, Butterfree's, Raticate's and Nidorino's bases were mirrored, as
+  Parasect (their pre-evolutions'); and the Seafoam Islands' Seel (48 px), Dewgong (56),
+  Slowpoke (48), Slowbro (56), Krabby (40), Kingler (56) and Articuno (64) (picked from
+  candidates, the species' icon as design reference and Psyduck, Lapras, Shellder or Pidgeot
+  as style reference; Seel's, Slowpoke's and Slowbro's bases mirrored; Krabby's eyes
+  redrawn by hand; Kingler's idle is its base with 1 px breathing); Goldeen's, Butterfree's, Raticate's and Nidorino's bases were mirrored, as
   their candidates faced left; Graveler's whole sheet was mirrored afterwards, as it
   faced left). Placeholder quality: likely to be redone.
 - On maps, every species' sprite is drawn 3 px into the ground like the

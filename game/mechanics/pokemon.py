@@ -253,6 +253,14 @@ SPECIES.update({
     "magmar": _placeholder("126_magmar", "Magmar", (65, 95, 57, 93, 85), ('fire',), exp=167),
     "pinsir": _animated("pinsir", "Pinsir", (65, 125, 100, 85, 55), ('bug',), exp=200, hit=4),
     "tangela": _animated("tangela", "Tangela", (65, 55, 115, 60, 100), ("grass",), exp=166, hit=4),
+    # (the Seafoam Islands')
+    "seel": _animated("seel", "Seel", (65, 45, 55, 45, 70), ("water",), exp=100, hit=3),
+    "dewgong": _animated("dewgong", "Dewgong", (90, 70, 80, 70, 95), ("water", "ice"), exp=176, hit=3),
+    "slowpoke": _animated("slowpoke", "Slowpoke", (90, 65, 65, 15, 40), ("water", "psychic"), exp=99, hit=4),
+    "slowbro": _animated("slowbro", "Slowbro", (95, 75, 110, 30, 80), ("water", "psychic"), exp=164, hit=3),
+    "krabby": _animated("krabby", "Krabby", (30, 105, 90, 50, 25), ("water",), exp=115, hit=5),
+    "kingler": _animated("kingler", "Kingler", (55, 130, 115, 75, 50), ("water",), exp=206, hit=4),
+    "articuno": _animated("articuno", "Articuno", (90, 85, 100, 85, 125), ("ice", "flying"), exp=215, hit=5),
 })
 
 _KEYS = {species: key for key, species in SPECIES.items()}

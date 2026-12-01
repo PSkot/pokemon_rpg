@@ -56,6 +56,8 @@ REFS = {
     "parasect": (28, 38), "wigglytuff": (32, 41), "clefable": (36, 36), "hypno": (32, 34), "gastly": (36, 42),
     "haunter": (34, 41), "cubone": (37, 36), "marowak": (39, 35), "rhyhorn": (41, 40), "exeggcute": (32, 41),
     "exeggutor": (38, 20), "electabuzz": (37, 30), "tangela": (34, 40),
+    "seel": (43, 35), "dewgong": (46, 23), "slowpoke": (38, 45), "slowbro": (37, 26), "krabby": (31, 47),
+    "kingler": (33, 42), "articuno": (45, 23),
 }
 
 # Hat size, relative to Bulbasaur's head (about 18 px across).
@@ -83,6 +85,7 @@ SCALES = {
     "weepinbell": 0.7, "victreebel": 0.8, "parasect": 0.8, "wigglytuff": 0.85, "clefable": 0.8, "hypno": 0.7,
     "gastly": 0.8, "haunter": 0.75, "cubone": 0.7, "marowak": 0.7, "rhyhorn": 0.8, "exeggcute": 0.6,
     "exeggutor": 0.9, "electabuzz": 0.75, "tangela": 0.85,
+    "seel": 0.65, "dewgong": 0.7, "slowpoke": 0.7, "slowbro": 0.75, "krabby": 0.6, "kingler": 0.75, "articuno": 0.7,
 }
 
 

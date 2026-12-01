@@ -260,6 +260,7 @@ MOVES = {m.name: m for m in [
     Move("Dizzy Punch", 70, "enemy", type="normal", confuse=20),
     Move("Stomp", 65, "enemy", type="normal", flinch=30),
     Move("Vice Grip", 55, "enemy", type="normal"),
+    Move("Crabhammer", 90, "enemy", type="water", crit_ratio=3),
     Move("Spike Cannon", 20, "enemy", type="normal", hits=(2, 5)),
     Move("Egg Bomb", 100, "enemy", type="normal"),
     Move("Softboiled", 0, "self", type="normal", heal=0.5),
@@ -276,7 +277,7 @@ GEN1_ACCURACY = {
     "Tackle": 95, "Hyper Fang": 90, "Super Fang": 90, "Slam": 75, "Take Down": 85, "Hyper Beam": 90,
     "Fury Attack": 85, "Fury Swipes": 80, "Double Slap": 85, "Wrap": 85, "Bind": 75, "Sky Attack": 90, "Fly": 95, "Bone Club": 85, "Bonemerang": 90,
     "Razor Leaf": 95, "Pin Missile": 85, "Fire Spin": 70, "Fire Blast": 85, "Rock Throw": 65, "Rock Slide": 90,
-    "Thunder": 70, "Clamp": 75, "Hydro Pump": 80, "Blizzard": 90,
+    "Thunder": 70, "Clamp": 75, "Hydro Pump": 80, "Blizzard": 90, "Crabhammer": 85,
     "Mega Punch": 85, "Mega Kick": 75, "Comet Punch": 85, "Egg Bomb": 75, "Smog": 70, "Screech": 85, "Low Kick": 90, "Submission": 80, "Rolling Kick": 85, "Jump Kick": 95, "Hi Jump Kick": 90, "Sonic Boom": 90, "String Shot": 95, "Kinesis": 80, "Leech Seed": 90, "Whirlwind": 85,
 }
 MOVES = {name: replace(m, accuracy=GEN1_ACCURACY.get(name, 100)) for name, m in MOVES.items()}

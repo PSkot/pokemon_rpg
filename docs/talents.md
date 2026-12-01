@@ -732,6 +732,90 @@ Paths: **Headache** (confusion: a head full of pain and power); **Paddle** (wate
 | 11 | 60 | **Mind Crush** *(needs 4)*: Confused enemies take 30% more damage from the user. *(Confusion)* | **Tidal Force** *(needs 4)*: The user's Water moves have +30% critical-hit chance on a target below half HP. *(Water)* | **Apex Predator** *(needs 4)*: The user's moves have +30% critical-hit chance on a target below 1/3 HP. *(Any)* |
 | 12 | 75 | **Psychic Surge** *(needs 6)*: Confusion hits every enemy at full damage, and confuses half the time. *(**own**)* | **Whirlpool** *(needs 6)*: Bubble Beam hits every enemy at full damage. *(Bubble Beam)* | **Blur** *(needs 6)*: The user's damaging moves go before others' (as Quick Attack does). *(Any)* |
 
+### Seel → Dewgong
+
+Moves: Headbutt, Growl, Aurora Beam 35, Rest 40, Take Down 45, Ice Beam 50 (Dewgong), Blizzard 55 (Dewgong).
+
+Paths: **Floe** (aurora Beam, Ice Beam and Blizzard: freezing); **Blubber** (rest and thick fat: staying up, and keeping the party up); **Horn** (headbutt and Take Down: ramming and flinching).
+
+| Tier | Lv | Floe | Blubber | Horn |
+| --- | --- | --- | --- | --- |
+| 1 | 6 | **Frostbite**: The user's Ice moves are 10% more likely to freeze. *(Ice)* | **Sturdy**: The first hit the user takes in each battle deals 35% less damage. *(Any)* | **Momentum**: Each Normal move in a row deals 15% more than the last, up to +45%. Any other move starts it over. *(Normal)* |
+| 2 | 10 | **Chill**: The user's Ice moves have a 30% chance to lower the target's Speed 1 stage. *(Ice)* | **Echoing Growl**: Growl works on every enemy. *(Growl)* | **Ice Horn**: Headbutt becomes an Ice move. *(**own**)* |
+| 3 | 14 | **Northern Lights**: Aurora Beam has a 50% chance to lower the target's Attack. *(Aurora Beam)* | **Thick Fat**: Super-effective hits on the user deal 35% less damage. *(**own**)* | **Lucky Strikes**: +10% chance of critical hits. *(Any)* |
+| 4 | 18 | **Aurora Veil**: Aurora Beam hits every enemy, the others at 60% damage. *(**own**)* | **Light Sleep**: Rest makes the user sleep 1 round instead of 2. *(Rest)* | **Head Start**: The user has a 30% chance each round to act before the others. *(Any)* |
+| 5 | 22 | **Frost Ray**: Ice Beam hits every enemy, the others at 50% damage. *(Ice Beam)* | **Second Wind**: Once a battle, ending a round below 1/3 HP heals the user 1/4 of its max HP. *(Any)* | **Horn Rush**: Take Down hits harder: 120 power, with no recoil. *(**own**)* |
+| 6 | 27 | **Shatter**: Frozen enemies take 50% more damage from the user. *(Freeze)* | **Ice Body**: The user heals 1/16 of its max HP at the end of each round. *(**own**)* | **Cornered**: Below 1/3 HP, the user's Normal moves deal 1.5× damage. *(Normal)* |
+| 7 | 32 | **Whiteout**: Blizzard never misses and hits every enemy, the others at 60% damage. *(Blizzard)* | **Tenacity**: A hit that would knock the user out has a 25% chance to leave it 1 HP. *(Any)* | **Gang Up**: The user's moves deal 30% more to a target a partner already hit this round. *(Any)* |
+| 8 | 38 | **Freeze-Dry**: Ice Beam freezes 30% of the time. *(**own**)* | **Guardian**: Once a battle, a partner that would faint keeps 1 HP instead. *(Any)* | **Ramming Horn**: Headbutt makes the target flinch 50% of the time. *(**own**)* |
+| 9 | 44 | **Absolute Zero**: At the start of each battle, each enemy has a 20% chance to be frozen. *(Freeze)* | **Resilience**: At the end of each round, the user has a 30% chance to shake off its status. *(Any)* | **Ambush**: The user's moves deal 30% more to a target that hasn't moved yet this round. *(Any)* |
+| 10 | 50 | **Ice Age**: Frozen enemies take 80% more damage from the user. *(**own**)* | **Unbreakable**: A hit that would knock the user out has a 50% chance to leave it 1 HP. *(Any)* | **Rampage**: Each Normal move in a row deals 20% more than the last, up to +60%. *(Normal)* |
+| 11 | 60 | **Sheer Cold** *(needs 4)*: Blizzard hits every enemy at full damage, and freezes 20% of the time. *(**own**)* | **Fortress** *(needs 4)*: While the user stands, the whole party takes 25% less damage. *(Any)* | **Apex Predator** *(needs 4)*: The user's moves have +30% critical-hit chance on a target below 1/3 HP. *(Any)* |
+| 12 | 75 | **Eternal Winter** *(needs 6)*: The user's Ice moves deal 30% more. *(**own**)* | **Polar Shelter** *(needs 6)*: While the user stands, the whole party takes 20% less damage. *(**own**)* | **Icicle Horn** *(needs 6)*: Headbutt hits much harder: 120 power. *(**own**)* |
+
+### Slowpoke → Slowbro
+
+Moves: Confusion, Headbutt 22, Growl 27, Water Gun 33, Withdraw 37 (Slowbro), Psychic 48.
+
+Paths: **Psyche** (confusion and Psychic: a slow, strong mind); **Shell** (withdraw and the Shellder on its tail: taking the hits); **Tide** (water damage, and healing).
+
+| Tier | Lv | Psyche | Shell | Tide |
+| --- | --- | --- | --- | --- |
+| 1 | 6 | **Dizzying Mind**: Confusion is 20% more likely to confuse. *(Confusion)* | **Sturdy**: The first hit the user takes in each battle deals 35% less damage. *(Any)* | **Splash Strike**: The basic attack becomes a Water move (with STAB). *(Water)* |
+| 2 | 10 | **Mind Games**: Enemies the user confuses hurt themselves 75% of the time (not 50%). *(Confusion)* | **Echoing Growl**: Growl works on every enemy. *(Growl)* | **Pressure Jet**: Water Gun hits harder: 60 power. *(Water Gun)* |
+| 3 | 14 | **Telepathy**: The user's Psychic moves never miss. *(Psychic)* | **Oblivious**: At the end of each round, the user has a 60% chance to shake off its status. *(**own**)* | **Torrent**: Below 1/3 HP, the user's Water moves deal 1.5× damage. *(Water)* |
+| 4 | 18 | **Focus Mind**: Each Psychic move in a row deals 20% more than the last, up to +60%. Any other move starts it over. *(Psychic)* | **Rough Shell**: Whoever hits the user loses 1/16 of its max HP. *(Water)* | **Undertow**: The user's Water moves have a 20% chance to lower the target's Speed 1 stage. *(Water)* |
+| 5 | 22 | **Hysteria**: Confusion the user causes has a 30% chance each round to spread to an enemy next to it. *(Confusion)* | **Shellder Bite**: Headbutt also binds the target: it loses 1/16 of its max HP a round, for 2-5 rounds. *(**own**)* | **Rain Dish**: Knocking an enemy out with a Water move heals the user 1/4 of its max HP. *(Water)* |
+| 6 | 27 | **Mind Blast**: Psychic hits every enemy, the others at 50% damage. *(Psychic)* | **Shell Shield**: Withdraw also halves the damage the user takes for 2 rounds. *(Withdraw)* | **Rising Tide**: Each Water move in a row deals 20% more than the last, up to +60%. Any other move starts it over. *(Water)* |
+| 7 | 32 | **Mind Over Matter**: Below 1/3 HP, the user's Psychic moves deal 1.5× damage. *(Psychic)* | **Slack Off**: The user heals 1/10 of its max HP at the end of each round. *(**own**)* | **Hydration**: At the end of each round, the user has a 30% chance to wash off its status. *(Water)* |
+| 8 | 38 | **Psycho Cut**: Psychic is 4× as likely to be a critical hit. *(Psychic)* | **Turtle Wall**: Withdraw works on the whole party. *(Withdraw)* | **Splash Zone**: The user's Water moves also hit one enemy next to the target, at half damage. *(Water)* |
+| 9 | 44 | **Bedlam**: Enemies the user confuses always hurt themselves. *(Confusion)* | **Guardian**: Once a battle, a partner that would faint keeps 1 HP instead. *(Any)* | **Second Wind**: Once a battle, ending a round below 1/3 HP heals the user 1/4 of its max HP. *(Any)* |
+| 10 | 50 | **Mind Crush**: Confused enemies take 30% more damage from the user. *(Confusion)* | **Iron Turtle**: The first hit the user takes in each battle deals no damage, and Withdraw heals the user 1/4 of its max HP. *(Withdraw)* | **Apex Predator**: The user's moves have +30% critical-hit chance on a target below 1/3 HP. *(Any)* |
+| 11 | 60 | **Daydream** *(needs 4)*: At the start of each battle, each enemy has a 50% chance to be confused. *(**own**)* | **Fortress** *(needs 4)*: While the user stands, the whole party takes 25% less damage. *(Any)* | **Regenerator** *(needs 4)*: Once a battle, ending a round below 1/3 HP heals the user half its max HP. *(**own**)* |
+| 12 | 75 | **Slow Genius** *(needs 6)*: Psychic hits much harder: 120 power. *(**own**)* | **Unbreakable** *(needs 6)*: A hit that would knock the user out has a 50% chance to leave it 1 HP. *(Any)* | **Tidal Force** *(needs 6)*: The user's Water moves have +30% critical-hit chance on a target below half HP. *(Water)* |
+
+### Krabby → Kingler
+
+Moves: Bubble, Leer, Vice Grip 20, Stomp 30, Crabhammer 35, Harden 40, Swords Dance 45 (Kingler).
+
+Paths: **Pincer** (vice Grip and Crabhammer: crushing claws); **Carapace** (harden: a shell that takes the hits); **Froth** (bubble and Water damage).
+
+| Tier | Lv | Pincer | Carapace | Froth |
+| --- | --- | --- | --- | --- |
+| 1 | 6 | **Lucky Strikes**: +10% chance of critical hits. *(Any)* | **Sturdy**: The first hit the user takes in each battle deals 35% less damage. *(Any)* | **Bubble Burst**: Bubble hits every enemy, the others at 60% damage. *(Bubble)* |
+| 2 | 10 | **Menacing Leer**: Leer works on every enemy. *(Leer)* | **Rough Shell**: Whoever hits the user loses 1/16 of its max HP. *(Water)* | **Froth**: Bubble is twice as likely to lower Speed. *(Bubble)* |
+| 3 | 14 | **Crab Claw**: Vice Grip hits harder: 75 power. *(**own**)* | **Tenacity**: A hit that would knock the user out has a 25% chance to leave it 1 HP. *(Any)* | **Splash Strike**: The basic attack becomes a Water move (with STAB). *(Water)* |
+| 4 | 18 | **Piercing Gaze**: Leer also makes the target take 25% more damage from everyone, for 3 rounds. *(Leer)* | **Second Wind**: Once a battle, ending a round below 1/3 HP heals the user 1/4 of its max HP. *(Any)* | **Torrent**: Below 1/3 HP, the user's Water moves deal 1.5× damage. *(Water)* |
+| 5 | 22 | **Vise Lock**: Vice Grip also binds the target: it loses 1/16 of its max HP a round, for 2-5 rounds. *(**own**)* | **Iron Shell**: Harden also halves the damage the user takes for 2 rounds. *(Harden)* | **Undertow**: The user's Water moves have a 20% chance to lower the target's Speed 1 stage. *(Water)* |
+| 6 | 27 | **Hyper Cutter**: Vice Grip is twice as likely to be a critical hit. *(**own**)* | **Solid Rock**: Super-effective hits on the user deal 25% less damage. *(Any)* | **Rising Tide**: Each Water move in a row deals 20% more than the last, up to +60%. Any other move starts it over. *(Water)* |
+| 7 | 32 | **Squeeze**: Enemies caught in a bind take 30% more damage from the user. *(Any)* | **Shell Wall**: Harden works on the whole party. *(Harden)* | **Splash Zone**: The user's Water moves also hit one enemy next to the target, at half damage. *(Water)* |
+| 8 | 38 | **Keen Claw**: Crabhammer is always a critical hit on a target below 1/4 of its max HP. *(**own**)* | **Guardian**: Once a battle, a partner that would faint keeps 1 HP instead. *(Any)* | **Bubble Storm**: Bubble hits harder: 60 power, and hits every enemy at full damage. *(**own**)* |
+| 9 | 44 | **Blade Dance**: Swords Dance also makes the user's next damaging move deal 50% more. *(Swords Dance)* | **Unbreakable**: A hit that would knock the user out has a 50% chance to leave it 1 HP. *(Any)* | **Rain Dish**: Knocking an enemy out with a Water move heals the user 1/4 of its max HP. *(Water)* |
+| 10 | 50 | **Giant Claw**: Crabhammer hits much harder: 120 power. *(**own**)* | **Bulwark Stance**: While the user stands, the whole party takes 15% less damage. *(Any)* | **Hydration**: At the end of each round, the user has a 30% chance to wash off its status. *(Water)* |
+| 11 | 60 | **Apex Predator** *(needs 4)*: The user's moves have +30% critical-hit chance on a target below 1/3 HP. *(Any)* | **Fortress** *(needs 4)*: While the user stands, the whole party takes 25% less damage. *(Any)* | **Tidal Force** *(needs 4)*: The user's Water moves have +30% critical-hit chance on a target below half HP. *(Water)* |
+| 12 | 75 | **King's Claw** *(needs 6)*: Crabhammer hits every enemy, the others at 50% damage. *(**own**)* | **Shell Armor** *(needs 6)*: Super-effective hits on the user deal 30% less damage. *(**own**)* | **Gang Up** *(needs 6)*: The user's moves deal 30% more to a target a partner already hit this round. *(Any)* |
+
+### Articuno
+
+Moves: Peck, Ice Beam, Blizzard 51, Agility 55, Sky Attack 60.
+
+Paths: **Frost** (ice Beam and Blizzard: freezing); **Gale** (peck and Sky Attack: Flying damage); **Legend** (a legend's presence: shielding the party).
+
+| Tier | Lv | Frost | Gale | Legend |
+| --- | --- | --- | --- | --- |
+| 1 | 6 | **Frostbite**: The user's Ice moves are 10% more likely to freeze. *(Ice)* | **Pecking Order**: Peck has a 30% chance to make the target flinch. *(Peck)* | **Sturdy**: The first hit the user takes in each battle deals 35% less damage. *(Any)* |
+| 2 | 10 | **Chill**: The user's Ice moves have a 30% chance to lower the target's Speed 1 stage. *(Ice)* | **Freezing Wings**: The basic attack becomes an Ice move (with STAB). *(**own**)* | **Intimidate**: At the start of each battle, each enemy's Attack has a 50% chance to fall 1 stage. *(Any)* |
+| 3 | 14 | **Frost Ray**: Ice Beam hits every enemy, the others at 50% damage. *(Ice Beam)* | **Lucky Strikes**: +10% chance of critical hits. *(Any)* | **Second Wind**: Once a battle, ending a round below 1/3 HP heals the user 1/4 of its max HP. *(Any)* |
+| 4 | 18 | **Shatter**: Frozen enemies take 50% more damage from the user. *(Freeze)* | **Riding the Wind**: The user's Flying moves raise its Speed 1 stage. *(Flying)* | **Resilience**: At the end of each round, the user has a 30% chance to shake off its status. *(Any)* |
+| 5 | 22 | **Freeze-Dry**: Ice Beam freezes 30% of the time. *(**own**)* | **Aerial Ace**: The user's Flying moves never miss and are twice as likely to be critical hits. *(Flying)* | **Snow Cloak**: The first hit the user takes in each battle deals half damage. *(**own**)* |
+| 6 | 27 | **Whiteout**: Blizzard never misses and hits every enemy, the others at 60% damage. *(Blizzard)* | **Tailwind**: Agility works on the whole party. *(Agility)* | **Guardian**: Once a battle, a partner that would faint keeps 1 HP instead. *(Any)* |
+| 7 | 32 | **Glacial Wind**: Ice Beam hits harder: 120 power. *(**own**)* | **Bird of Prey**: Knocking an enemy out with a Flying move heals the user 1/4 of its max HP. *(Flying)* | **Tenacity**: A hit that would knock the user out has a 25% chance to leave it 1 HP. *(Any)* |
+| 8 | 38 | **Ice Age**: Frozen enemies take 80% more damage from the user. *(**own**)* | **Afterimage**: Agility also makes the user's next damaging move deal 50% more. *(Agility)* | **Pressure**: At the start of each battle, each enemy's Speed has a 50% chance to fall 1 stage. *(**own**)* |
+| 9 | 44 | **Absolute Zero**: At the start of each battle, each enemy has a 20% chance to be frozen. *(Freeze)* | **Ascend**: Once the user has used Agility in a battle, Sky Attack needs no charging. *(Sky Attack)* | **Unbreakable**: A hit that would knock the user out has a 50% chance to leave it 1 HP. *(Any)* |
+| 10 | 50 | **Sheer Cold**: Blizzard hits every enemy at full damage, and freezes 20% of the time. *(**own**)* | **Apex Predator**: The user's moves have +30% critical-hit chance on a target below 1/3 HP. *(Any)* | **Bulwark Stance**: While the user stands, the whole party takes 15% less damage. *(Any)* |
+| 11 | 60 | **Diamond Dust** *(needs 4)*: At the start of each battle, each enemy has a 35% chance to be frozen. *(**own**)* | **Blur** *(needs 4)*: The user's damaging moves go before others' (as Quick Attack does). *(Any)* | **Fortress** *(needs 4)*: While the user stands, the whole party takes 25% less damage. *(Any)* |
+| 12 | 75 | **Eternal Winter** *(needs 6)*: The user's Ice moves deal 30% more. *(**own**)* | **Blizzard Gale** *(needs 6)*: Sky Attack hits every enemy, the others at 50% damage. *(**own**)* | **Mist** *(needs 6)*: While the user stands, the whole party takes 20% less damage. *(**own**)* |
+
 ### Horsea → Seadra
 
 Moves: Bubble, Smokescreen 19, Bubble Beam 20, Leer 24, Water Gun 30, Agility 37, Ice Beam 40 (Seadra), Hydro Pump 45 (Seadra).

@@ -123,6 +123,23 @@ LEARNSETS = {
         ('Scratch', 0), ('Water Gun', 8), ('Bubble Beam', 20), ('Tail Whip', 28), ('Confusion', 36),
         ('Fury Swipes', 43), ('Ice Beam', 45, 1), ('Hydro Pump', 52, 1),
     ),
+    # The Seafoam Islands' lines (Gen 1's; Krabby's Swords Dance and
+    # Articuno's Sky Attack are TMs).
+    ('seel', 'dewgong'): (
+        ('Headbutt', 0), ('Growl', 0), ('Aurora Beam', 35), ('Rest', 40), ('Take Down', 45), ('Ice Beam', 50, 1),
+        ('Blizzard', 55, 1),
+    ),
+    ('slowpoke', 'slowbro'): (
+        ('Confusion', 0), ('Headbutt', 22), ('Growl', 27), ('Water Gun', 33), ('Withdraw', 37, 1),
+        ('Psychic', 48),
+    ),
+    ('krabby', 'kingler'): (
+        ('Bubble', 0), ('Leer', 0), ('Vice Grip', 20), ('Stomp', 30), ('Crabhammer', 35), ('Harden', 40),
+        ('Swords Dance', 45, 1),
+    ),
+    ('articuno',): (
+        ('Peck', 0), ('Ice Beam', 0), ('Blizzard', 51), ('Agility', 55), ('Sky Attack', 60),
+    ),
     ('horsea', 'seadra'): (
         ('Bubble', 0), ('Smokescreen', 19), ('Bubble Beam', 20), ('Leer', 24), ('Water Gun', 30),
         ('Agility', 37), ('Ice Beam', 40, 1), ('Hydro Pump', 45, 1),

@@ -1,7 +1,7 @@
 """The own talents of the lines added later (see talent_list.py): Koffing,
 Grimer, Dratini, Aerodactyl, Magikarp, Lapras, Gastly, Cubone, Chansey,
 Scyther, Kangaskhan, Tauros, Rhyhorn, Exeggcute, Hitmonlee, Hitmonchan,
-Mr. Mime, Jynx, Electabuzz, Magmar, Pinsir and Tangela. Their trees reuse
+Mr. Mime, Jynx, Electabuzz, Magmar, Pinsir, Tangela, Seel, Slowpoke, Krabby and Articuno. Their trees reuse
 the shared talents (and a few other lines' own) where they fit."""
 
 from .talent_core import _t
@@ -224,4 +224,47 @@ MORE_TALENTS = [
        ("Slam", {"power": 120, "sure_hit": True})),
     _t("Giga Drain", "own", "Absorb hits much harder: 75 power.", ("Absorb", {"power": 75})),
     _t("Overgrowth", "own", "The user heals 1/8 of its max HP at the end of each round.", regen=12.5),
+    # Seel: an icy horn and thick blubber.
+    _t("Ice Horn", "own", "Headbutt becomes an Ice move.", ("Headbutt", {"type": "ice"})),
+    _t("Thick Fat", "own", "Super-effective hits on the user deal 35% less damage.", filter=0.35),
+    _t("Aurora Veil", "own", "Aurora Beam hits every enemy, the others at 60% damage.",
+       ("Aurora Beam", {"spread": True, "spread_share": 0.6})),
+    _t("Horn Rush", "own", "Take Down hits harder: 120 power, with no recoil.",
+       ("Take Down", {"power": 120, "recoil": -0.25})),
+    _t("Ramming Horn", "own", "Headbutt makes the target flinch 50% of the time.", ("Headbutt", {"flinch": 20})),
+    _t("Icicle Horn", "own", "Headbutt hits much harder: 120 power.", ("Headbutt", {"power": 120})),
+    _t("Polar Shelter", "own", "While the user stands, the whole party takes 20% less damage.", ancient_roots=0.2),
+    # Slowpoke: slow, sleepy, and a Shellder on the tail.
+    _t("Oblivious", "own", "At the end of each round, the user has a 60% chance to shake off its status.", shed=60),
+    _t("Shellder Bite", "own", "Headbutt also binds the target: it loses 1/16 of its max HP a round, for 2-5 "
+       "rounds.", ("Headbutt", {"bind": 1 / 16})),
+    _t("Slack Off", "own", "The user heals 1/10 of its max HP at the end of each round.", regen=10),
+    _t("Daydream", "own", "At the start of each battle, each enemy has a 50% chance to be confused.",
+       aura__confused=50),
+    _t("Regenerator", "own", "Once a battle, ending a round below 1/3 HP heals the user half its max HP.",
+       second_wind=0.5),
+    _t("Slow Genius", "own", "Psychic hits much harder: 120 power.", ("Psychic", {"power": 120})),
+    # Krabby: claws.
+    _t("Crab Claw", "own", "Vice Grip hits harder: 75 power.", ("Vice Grip", {"power": 75})),
+    _t("Vise Lock", "own", "Vice Grip also binds the target: it loses 1/16 of its max HP a round, for 2-5 "
+       "rounds.", ("Vice Grip", {"bind": 1 / 16})),
+    _t("Keen Claw", "own", "Crabhammer is always a critical hit on a target below 1/4 of its max HP.",
+       ("Crabhammer", {"keen": 0.25})),
+    _t("Bubble Storm", "own", "Bubble hits harder: 60 power, and hits every enemy at full damage.",
+       ("Bubble", {"power": 60, "spread": True})),
+    _t("Giant Claw", "own", "Crabhammer hits much harder: 120 power.", ("Crabhammer", {"power": 120})),
+    _t("King's Claw", "own", "Crabhammer hits every enemy, the others at 50% damage.",
+       ("Crabhammer", {"spread": True, "spread_share": 0.5})),
+    # Articuno: the legendary bird of ice.
+    _t("Freezing Wings", "own", "The basic attack becomes an Ice move (with STAB).", ("basic", {"type": "ice"})),
+    _t("Snow Cloak", "own", "The first hit the user takes in each battle deals half damage.", sturdy=0.5),
+    _t("Glacial Wind", "own", "Ice Beam hits harder: 120 power.", ("Ice Beam", {"power": 120})),
+    _t("Pressure", "own", "At the start of each battle, each enemy's Speed has a 50% chance to fall 1 stage.",
+       lower__speed=1),
+    _t("Diamond Dust", "own", "At the start of each battle, each enemy has a 35% chance to be frozen.",
+       aura__freeze=35),
+    _t("Mist", "own", "While the user stands, the whole party takes 20% less damage.", ancient_roots=0.2),
+    _t("Eternal Winter", "own", "The user's Ice moves deal 30% more.", ("type:ice", {"scale": 0.3})),
+    _t("Blizzard Gale", "own", "Sky Attack hits every enemy, the others at 50% damage.",
+       ("Sky Attack", {"spread": True, "spread_share": 0.5})),
 ]
