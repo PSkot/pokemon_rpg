@@ -237,6 +237,11 @@ def reach(game, town: str) -> Event:
     return event
 
 
+def cleared(game, route: str) -> Event:
+    """The player walked `route` through, out at its far end."""
+    return _advance_where(game, lambda s: s.kind == "clear" and s.target == route)
+
+
 def won_battle(game, route: str, defeated: list[str], event: Event | None = None,
                recruits: bool = True) -> list[tuple[str, str]]:
     """A battle on `route` was won against `defeated` (species keys): count
@@ -409,6 +414,8 @@ def _undo_step(game, s: Step) -> None:
         if item in game.bag.key_items:
             game.bag.key_items.remove(item)
     game.bag.key_items += [i for i in s.takes if i not in game.bag.key_items or i in STACKING]
+    if s.kind == "clear":
+        game.cleared.pop(s.target, None)
     if s.kind == "defeat":
         for target in s.targets:
             game.trainers.discard(target)
@@ -475,10 +482,12 @@ def _start(game, key: str, event: Event) -> None:
 
 
 def _beaten_already(game, s: Step | None) -> bool:
-    """A step to beat a map trainer (fought once: the rival on Nugget
+    """(A step to beat a map trainer (fought once: the rival on Nugget
     Bridge) that's already beaten for good, e.g. fought before the quest
-    asked for it (in dev mode). It could never be done otherwise."""
-    return bool(s) and s.kind == "defeat" and s.target in game.trainers
+    asked for it (in dev mode). It could never be done otherwise. Or a
+    step to walk a route through that's been walked through already.)"""
+    return bool(s) and (s.kind == "defeat" and s.target in game.trainers
+                        or s.kind == "clear" and game.cleared[s.target] > 0)
 
 
 def _skip_beaten(game, quest: Quest, event: Event) -> None:

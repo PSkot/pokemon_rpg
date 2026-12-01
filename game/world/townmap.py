@@ -31,7 +31,7 @@ NODES: dict[str, tuple[float, float]] = {
     "route_11": (15.5, 13), "route_10": (17, 2), "lavender": (17, 7.5), "route_8_gate": (14.5, 7.5),
     "celadon": (7.5, 7.5), "route_16": (3.6, 7.5), "route_18": (4.6, 13.2),
     "fuchsia": (8.5, 13.6), "silence_bridge": (14.5, 15.0), "route_15": (11.5, 15.0),
-    "saffron": (12, 7.5), "route_20": (7.0, 15.2),
+    "saffron": (12, 7.5), "route_20": (7.0, 15.2), "seafoam": (4.0, 15.2),
 }
 # The cities' names on the map: (dx, dy) from their spot in logical px, and alignment.
 CITY_LABELS = {"pallet": (8, -6, "left"), "viridian": (8, -6, "left"), "pewter": (8, -6, "left"),
@@ -77,6 +77,7 @@ EDGES: dict[str, tuple[tuple, str]] = {
     "saffron_east": (("saffron", "route_8_gate"), "road"),
     "route_7": (("celadon", "saffron"), "road"),
     "route_19": (("fuchsia", (8.5, 15.2), "route_20"), "sea"),
+    "route_20": (("route_20", "seafoam"), "sea"),
 }
 
 

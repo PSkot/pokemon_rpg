@@ -29,7 +29,7 @@ from ..mechanics.loot import COMMON_ONLY, EARLY_BOSS, MID_BOSS, Rarities
 from ..mechanics.pokemon import EVOLUTIONS, SPECIES
 from .level import Level, encounter, generate, stair_col
 from .themes import (CERULEAN_GYM, DIGLETTS_CAVE, FOREST, MEADOW, MT_MOON, PEWTER_GYM, ROCK_TUNNEL, ROUTE_2,
-                     ROUTE_3, ROUTE_4, ROUTE_5, ROUTE_6, ROUTE_8, ROUTE_9, ROUTE_16, ROUTE_7, SILPH_CO, SAFFRON_GYM, FIGHTING_DOJO, ROUTE_11, ROUTE_12, ROUTE_13, ROUTE_14, ROUTE_15, HIDDEN_SPRING, SKATE_ROAD, SKYWARD_CLIFFS, ROUTE_18, FUCHSIA_GYM, SEA, ROUTE_22, ROUTE_24, ROUTE_25, SS_ANNE,
+                     ROUTE_3, ROUTE_4, ROUTE_5, ROUTE_6, ROUTE_8, ROUTE_9, ROUTE_16, ROUTE_7, SILPH_CO, SAFFRON_GYM, FIGHTING_DOJO, ROUTE_11, ROUTE_12, ROUTE_13, ROUTE_14, ROUTE_15, HIDDEN_SPRING, SKATE_ROAD, SKYWARD_CLIFFS, ROUTE_18, FUCHSIA_GYM, ROUTE_22, ROUTE_24, ROUTE_25, SS_ANNE,
                      UNDERGROUND, UNDERGROUND_WEST, VERMILION_GYM, CELADON_GYM, ROCKET_HIDEOUT, POKEMON_TOWER, PoolEntry,
                      Theme)
 from .spinners import carve, layout_of
@@ -681,21 +681,6 @@ ROUTES = {r.key: r for r in [
               Trainer("route_18_bird_keeper_2", "Beak Brigade", (("fearow", 46), ("fearow", 46)), 1, 25),
               Trainer("route_18_bird_keeper_3", "Sea Breeze", (("pidgeot", 47), ("pidgeotto", 46)), 1, 25),
           )),
-    # Route 19 (Red/Blue's sea route south of Fuchsia), once the Marsh
-    # Badge is won and with Surf (`Theme.sea`): open water and sandy
-    # islands, Gen 1's Swimmers and a Beauty as bands, to the stop where
-    # Route 20 starts (west to the Seafoam Islands and Cinnabar).
-    Route("route_19", "Route 19", SEA, maps=2, towns=("fuchsia", "route_20"),
-          needs=("marsh_badge", "done"),
-          blocked="A Golduck lifeguard blows its whistle. \"Rip currents out there, and tough swimmers! Come back "
-                  "with Sabrina's Marsh Badge.\"",
-          trainers=(
-              Trainer("route_19_swimmer_1", "Riptide Racers", (("tentacruel", 55), ("tentacool", 54), ("tentacool", 54)),
-                      0, 5),
-              Trainer("route_19_beauty", "Goldfish Bowl", (("seaking", 55), ("goldeen", 54)), 0, 70),
-              Trainer("route_19_swimmer_2", "Star Divers", (("starmie", 56), ("staryu", 55)), 1, 5),
-              Trainer("route_19_swimmer_3", "Shell Shock", (("cloyster", 56), ("shellder", 55), ("horsea", 55)), 1, 5),
-          )),
     # The coastal road (Red/Blue's Routes 13-15), from the Route 11 Gate's
     # doorway past its Snorlax down to Fuchsia City, the other way there
     # than the skate road (quest "coastal_road"). Route 13: fences and
@@ -1024,7 +1009,7 @@ class Recruit:
 STORY_ORDER = ("route_1", "route_22", "viridian_forest", "route_3", "mt_moon_cave", "route_4_east", "nugget_bridge",
                "route_25", "route_5_south", "underground_path", "route_6_south", "route_11", "digletts_cave",
                "route_9", "rock_tunnel", "route_8", "underground_west", "route_16", "route_12", "skate_road", "route_18_east",
-               "route_13", "route_14", "route_15", "silph_co", "route_19")
+               "route_13", "route_14", "route_15", "silph_co", "route_19", "route_20", "seafoam_islands")
 
 
 def from_route(first: str, route: str) -> bool:
@@ -1106,6 +1091,16 @@ class Instance:
     def room_index(self, to: str) -> int:
         """The room with a stair or doorway to `to` (a room or town key)."""
         return next(i for i, room in enumerate(self.route.rooms) if any(s.to == to for s in room.stairs))
+
+    def through(self, stair: Stair) -> bool:
+        """Whether going out of `stair` walks the dungeon through: out at
+        its far end. (One that comes out where it went in, the Seafoam
+        Islands: any doorway back but its way in, the first room's first.)"""
+        if stair.to != self.destination:
+            return False
+        first = self.route.rooms[0]
+        return self.route.towns[0] != self.route.towns[1] or not (
+            self.room is first and stair is next(s for s in first.stairs if s.kind == "out"))
 
     @property
     def room(self) -> Room | None:
@@ -1193,4 +1188,4 @@ ROUTES.update({r.key: r for r in [
         "Graveler: Grrrock. Deep into the tunnel. Stay close. Well, I'll stay close."),
 ]})
 
-from . import tower  # noqa: E402,F401  (the Battle Tower's floors join ROUTES)
+from . import sea_routes, tower  # noqa: E402,F401  (the sea routes and the Battle Tower's floors join ROUTES)

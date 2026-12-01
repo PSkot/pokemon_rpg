@@ -1,7 +1,7 @@
 """Simulate battles for balance (headless): the story's major battles at the
 party's expected levels, and 1v1 matches between every line.
 
-    python tools/balance_sim.py [--runs N] [--part story|duels|teams|all] [--gear] [--talents-only]
+    python tools/balance_sim.py [--runs N] [--part story|duels|teams|all] [--gear] [--talents-only] [--only NAME]
 
 --gear dresses the party as a player would (`player_gear`): for Head, Held
 and Worn, the best of 4 random pieces at the area's boss rarities.
@@ -88,6 +88,7 @@ def player_gear(m: Monster, rarities, rng: random.Random, tries: int = 4) -> Non
 
 
 GEAR = False  # --gear
+ONLY = ""  # --only: story battles whose name contains this
 
 
 def _expected(user, move, target) -> float:
@@ -211,6 +212,7 @@ STORY = [
     ("Silph Co.: Rocket Boss", "silph_co", (50, 49), False, {"Hyper Potion": 3, "Revive": 1}),
     ("Saffron Gym (2 waves + circle)", "saffron_gym", (53, 52), False, {"Hyper Potion": 3, "Max Potion": 2}),
     ("Fighting Dojo: Karate Master", "fighting_dojo", (54, 53), False, {"Hyper Potion": 3, "Revive": 1}),
+    ("Seafoam Islands: Dewgong's pod", "seafoam_islands", (56, 55), False, {"Hyper Potion": 3, "Max Potion": 2}),
 ]
 # How many fight in each story battle: 1 (solo), 2, or 3 from the S.S. Anne on.
 TEAM_SIZE = {"Vermilion Gym (2 waves + battalion)": 3, "Diglett's Cave boss": 3, "Rock Tunnel Hiker Crew": 3,
@@ -219,7 +221,8 @@ TEAM_SIZE = {"Vermilion Gym (2 waves + battalion)": 3, "Diglett's Cave boss": 3,
              "Rocket Hideout Boss": 3, "Snorlax west (Snack Pack)": 3, "Snorlax east (Dream Eaters)": 3,
              "Hidden Spring (Spring Squatters)": 3, "Skate Road: Tony": 3, "Route 15: Thornwood Gang": 3,
              "Fuchsia Gym (2 waves + clan)": 3, "Silph Co.: Rocket Boss": 3,
-             "Saffron Gym (2 waves + circle)": 3, "Fighting Dojo: Karate Master": 3}
+             "Saffron Gym (2 waves + circle)": 3, "Fighting Dojo: Karate Master": 3,
+             "Seafoam Islands: Dewgong's pod": 3}
 PARTNERS = ["pidgey", "rattata", "nidoran_m", "spearow", "caterpie", "pikachu"]
 
 
@@ -240,6 +243,8 @@ def story_battles(route_key: str, starter: str, levels, solo: bool, talents: boo
 def run_story(runs: int, talents: bool = True) -> None:
     print(f"\n## Story battles ({'with' if talents else 'without'} talents on either side, {runs} runs per party)\n")
     for name, key, (lv, plv), solo, potions in STORY:
+        if ONLY and ONLY.lower() not in name.lower():
+            continue
         route = ROUTES[key]
         rarities = route.boss_loot if hasattr(route, "boss_loot") else None
         rows = []
@@ -262,9 +267,12 @@ def run_story(runs: int, talents: bool = True) -> None:
                     won = True
                     for group, trainer, boss in story_battles(key, starter, (lv, plv), solo, talents):
                         enemies = enemy_team(group, rarities, RIVAL_OF[starter], boss, bool(trainer), talents)
+                        # (a dungeon room's giant: its room's scale)
+                        room = next((r for r in route.rooms if r.boss_group), None)
+                        scale = (room.boss_scale if room and room.boss_scale else route.boss_scale)
                         for i, e in enumerate(enemies):
-                            if boss and i == 0 and getattr(route, "boss_scale", 1) > 1:
-                                e.scale = route.boss_scale
+                            if boss and i == 0 and scale > 1:
+                                e.scale = scale
                         if boss and route.boss_wears:  # (Tony's helmet)
                             item, rarity, level = route.boss_wears
                             enemies[0].equip(Gear.roll(item, rarity, level=level))
@@ -342,9 +350,10 @@ def main() -> None:
     ap.add_argument("--level", type=int, default=25)
     ap.add_argument("--gear", action="store_true", help="the party wears gear, as a player would")
     ap.add_argument("--talents-only", action="store_true", help="story battles: only with talents")
+    ap.add_argument("--only", default="", help="story battles: only those whose name contains this")
     args = ap.parse_args()
-    global GEAR
-    GEAR = args.gear
+    global GEAR, ONLY
+    GEAR, ONLY = args.gear, args.only
     if args.part in ("story", "all"):
         run_story(args.runs, True)
         if not args.talents_only:

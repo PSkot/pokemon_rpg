@@ -648,13 +648,25 @@ TOWNS = {t.key: t for t in [
        )),
     # The stop at the end of Route 19, a sandy island where Route 20 starts
     # (west, by the Seafoam Islands, to Cinnabar Island).
-    Town("route_20", "Route 20", 40, (), exits=(("left", "route_19"),), home_col=8, theme=SEA,
+    Town("route_20", "Route 20", 40, (), exits=(("left", "route_19"), ("right", "route_20")), home_col=8, theme=SEA,
          folk=(Folk("route_20_staryu", "Staryu", "staryu", 18, (
              "Hyah! The Seafoam Islands are just west of here. Ice-cold caves, and something colder still inside.",
              "Cinnabar Island is past the Seafoam Islands. There's a volcano there! Hyah!",
          )), Folk("route_20_tentacool", "Tentacool", "tentacool", 28, (
              "Blooop... The swimmers on Route 19 train every day. Rain or shine. Blooop.",
              "Fuchsia's back the way you came. Follow the islands. Mind the jellyfish. That's me.",
+         )))),
+    # The Seafoam Islands, at Route 20's west end: an icy shore with the ice
+    # caves' doorway (route "seafoam_islands", which comes back out here).
+    # The way west to Cinnabar Island needs them explored (quest "seafoam").
+    Town("seafoam", "Seafoam Islands", 44, (), exits=(("left", "route_20"), (24, "seafoam_islands")), home_col=8,
+         theme=SEA,
+         folk=(Folk("seafoam_seel", "Seel", "seel", 14, (
+             "Arf arf! The caves go down and down. Some ladders just lead to ice and more ice. Arf!",
+             "It's been warmer down there lately. Something very cold used to live at the bottom. Arf...",
+         )), Folk("seafoam_slowpoke", "Slowpoke", "slowpoke", 34, (
+             "...Yawn... The currents out west... too strong to swim... Go through the caves... ...Yawn.",
+             "...Cinnabar Island...? ...It's that way... ...I think... ...Zzz.",
          )))),
     # Bill's Sea Cottage at the end of Route 25. Bill got mixed up with a
     # Clefairy in his teleporter (quest "bill").

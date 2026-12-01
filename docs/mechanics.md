@@ -1110,7 +1110,19 @@ never on the water (only on land or platforms).
 
 **The sea's Pokémon** (`themes.SEA_POOL`, Route 19 on): Tentacool (weight
 35), Goldeen 15, Shellder, Staryu, Horsea 10 each at Lv50–53; Tentacruel
-10, Seadra 5, Seaking 5 at Lv52–54.
+10, Seadra 5, Seaking 5 at Lv52–54. Route 20 (`themes.ROUTE_20`): the
+same, two levels up (Lv52–56).
+
+**The Seafoam Islands' Pokémon** (`themes.SEAFOAM`): Seel (weight 25),
+Slowpoke 15, Krabby 15, Shellder 10 at Lv53–56; Zubat 10 at Lv53–55;
+Golbat 10 at Lv55–57; Dewgong, Slowbro, Kingler 5 each at Lv56–58. Groups
+of 1, 2 or 3 (weights 45 / 40 / 15). The B3F boss (a giant Dewgong 58,
+Slowbro 54, Cloyster 54; a plain chest with `MID_BOSS` loot) is won about
+71% of the time by three at Lv56/55 with 3 Hyper Potions and 2 Max
+Potions (`tools/balance_sim.py --only Seafoam`). Strength's Frozen Grotto
+(behind B3F's boulder): Dewgong, Slowbro, Kingler at Lv56–59 and Golbat
+at Lv56–58 (25 each), and a giant Cloyster 61 with Dewgong, Kingler and
+Slowbro 57 guarding a fancy chest.
 
 ## Wild Pokémon
 
@@ -1710,6 +1722,15 @@ always the same spot), with its team in a row.
 | Pokémon Tower 5F | Channeler's Spirits (Channeler) | Cubone 41, Gastly 41 | ₽615 |
 | Pokémon Tower 6F (blocks the stairs) | Restless Spirits (Marowak's ghost) | Marowak 50, Haunter 44, Gastly 44, Haunter 44 | – |
 | Pokémon Tower 7F (boss) | Rocket Gang (Team Rocket Grunt) | Arbok 43, Golbat 42, Koffing 42, Raticate 42 | ₽630 |
+| Route 20, map 1 | Cold Current (Swimmer) | Tentacruel 56, Seadra 56 | ₽140 |
+| Route 20, map 1 | Pearl Divers (Beauty) | Seaking 56, Goldeen 55, Staryu 55 | ₽1,925 |
+| Route 20, map 2 | Gull Wing (Bird Keeper) | Pidgeot 57, Fearow 56 | ₽700 |
+| Route 20, map 2 | Shell Collectors (Beauty) | Cloyster 57, Shellder 56 | ₽1,960 |
+| Route 20, map 2 | Island Hoppers (Jr. Trainer) | Horsea 56, Seadra 57 | ₽570 |
+| Seafoam Islands 1F | Ice Breakers (Swimmer) | Seel 55, Shellder 55, Seel 55 | ₽137 |
+| Seafoam Islands B1F (east) | Slow Tide (Swimmer) | Slowpoke 56, Slowbro 57 | ₽142 |
+| Seafoam Islands B2F (west, a dead end) | Pincer Pair (Fisherman) | Kingler 57, Krabby 56 | ₽980 |
+| Seafoam Islands B2F | Frost Bite (Swimmer) | Dewgong 57, Golbat 56, Seel 56 | ₽140 |
 | Rocket Hideout, Boss's Office (boss) | Rocket Boss (Giovanni) | Persian 43, Onix 41, Rhyhorn 41, Kangaskhan 42 (fought by three: won about 78% at Lv40/39 with 3 Hyper Potions and a Revive, `tools/balance_sim.py`) | ₽2,079 |
 
 ---

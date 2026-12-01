@@ -87,6 +87,7 @@ wild groups have one more Pokémon (see `mechanics.md`, *Wild Pokémon*).
 | **Talk** (`Step("talk", folk)`) | You talk to that townsfolk (Up next to them). Shows a short dialogue. |
 | **Defeat** | You beat a route's boss (a boss group or a trainer). |
 | **Reach** | You arrive in a town (or on a route's last map). |
+| **Clear** (`Step("clear", route)`) | You walk a route through, out at its far end (`Instance.through`): for a dungeon that comes out where it went in (the Seafoam Islands), out of any doorway but its way in. |
 | **Hunt** (`hunt(species, count, where)`) | You've beaten `count` of a species in won battles, anywhere (wild or a trainer's). Shown as "Defeat 6 Rattata (Route 1): 3/6". |
 | **Collect** (`collect(item, count, route, species, chance, where)`) | You've collected `count` quest items. In every won battle on `route` **or any route after it** in the story (`instance.STORY_ORDER`; wild or trainer), each defeated Pokémon of `species` drops one with `chance` %: so the player needn't stay on one route, and can't farm an earlier, easier one. (Recruitment maps and the evolution quests' one-off maps don't count.) Shown as "(Pidgey on Route 1 or later)". Only while the quest is active; they're not bag items, just the count. |
 | **Evolve** (`Step("evolve", species)`) | You evolve a Pokémon of that species from the party screen (E), once it has the level. |
@@ -850,8 +851,7 @@ the Route 8 Gate (east).
   HM03 Surf used and a Water Pokémon in the team.
 - **Steps:** Surf **Route 19** (route "route_19", theme `SEA`, 2 maps)
   from Fuchsia City to the stop where Route 20 begins (town "route_20":
-  a Staryu and a Tentacool; Route 20 west, by the Seafoam Islands to
-  Cinnabar Island, comes next). Wild Tentacool, Goldeen, Shellder, Staryu
+  a Staryu and a Tentacool; Route 20 goes on west, see *Route 20*). Wild Tentacool, Goldeen, Shellder, Staryu
   and Horsea at Lv50–53, Tentacruel, Seadra and Seaking at Lv52–54. Gen 1's
   Swimmers and a Beauty as bands: **Riptide Racers** (Tentacruel 55,
   Tentacool 54 ×2) and **Goldfish Bowl** (Seaking 55, Goldeen 54, a
@@ -859,6 +859,44 @@ the Route 8 Gate (east).
   **Shell Shock** (Cloyster 56, Shellder 55, Horsea 55) on the second.
 - **Rewards:** ₽3,200, 3,000 XP, 2 Hyper Potions, a Max Potion and a
   **Rare** gear piece (item level 55).
+
+### Route 20
+
+- **Starts:** automatically when *Route 19* is done.
+- **Steps:** Surf **Route 20** (route "route_20", theme `ROUTE_20`: the
+  sea, its Pokémon two levels up, Lv52–56; 2 maps) west of the Route 20
+  stop (its right edge) to the **Seafoam Islands** stop (town "seafoam":
+  a Seel and a Slowpoke, the ice caves' doorway). Bands: **Cold Current**
+  (Tentacruel 56, Seadra 56) and **Pearl Divers** (Seaking 56, Goldeen 55,
+  Staryu 55) on the first map; **Gull Wing** (Pidgeot 57, Fearow 56),
+  **Shell Collectors** (Cloyster 57, Shellder 56) and **Island Hoppers**
+  (Horsea 56, Seadra 57) on the second.
+- **Rewards:** ₽3,300, 3,100 XP, 2 Hyper Potions, a Max Potion and a
+  **Rare** gear piece (item level 56).
+
+### Exploring the Seafoam Islands
+
+- **Starts:** automatically when *Route 20* is done. The way on to
+  Cinnabar Island (later) needs it done: the currents west of the islands
+  are too strong to swim.
+- **Before:** the ice caves' doorway is shut (`needs` ("seafoam",
+  "started")).
+- **Steps:** walk the **Seafoam Islands** through (route
+  "seafoam_islands", theme `SEAFOAM`, a dungeon of 10 rooms, Step
+  "clear"): from 1F, three ladders down to B1F; the west one leads on to a
+  B2F dead end (the **Pincer Pair**), the middle one is a dead end, the
+  east one (the **Slow Tide**) goes on down to another B2F dead end and to
+  B2F (the **Frost Bite**), then B3F, where a giant **Dewgong 58** with
+  Slowbro 54 and Cloyster 54 guards the ladder down to the **Frozen
+  Chamber** (B4F). A boulder on B3F hides Strength's **Frozen Grotto** (a
+  giant Cloyster 61's pod, a fancy chest). The Frozen Chamber's doorway
+  comes out back at the Seafoam Islands stop, which finishes the quest
+  (going out the way in doesn't). Wild Seel, Slowpoke, Krabby, Shellder,
+  Zubat, Golbat, Dewgong, Slowbro and Kingler (Lv53–58).
+- **Done:** the aura of a legendary Pokémon lingers in the Frozen
+  Chamber, but it no longer lives there (Articuno: met later, in raids).
+- **Rewards:** ₽3,600, 3,400 XP, 3 Hyper Potions, 2 Max Potions, 2
+  Revives and an **Epic** gear piece (item level 57).
 
 ### The Fighting Dojo
 

@@ -184,6 +184,20 @@ def _vine(s, x, y, rng, p):
     s.set_at((x, y + h + 1), rng.choice(((240, 110, 150), (200, 120, 240), (250, 220, 90))))
 
 
+def _icicle(s, x, y, rng, p):
+    """An icicle hanging from an icy ceiling whose underside is at `y` (the Seafoam Islands)."""
+    h = rng.randint(5, 12)
+    pygame.draw.polygon(s, (170, 214, 240), [(x - 2, y), (x + 2, y), (x, y + h)])
+    pygame.draw.line(s, (240, 252, 255), (x - 1, y), (x, y + h - 3))
+
+
+def _ice(s, x, y, rng, p):
+    """A little cluster of ice crystals on the frosted rock (the Seafoam Islands)."""
+    for dx, h in ((-2, rng.randint(3, 5)), (1, rng.randint(5, 8)), (3, rng.randint(2, 4))):
+        pygame.draw.polygon(s, (150, 206, 240), [(x + dx - 1, y), (x + dx + 1, y), (x + dx, y - h)])
+        s.set_at((x + dx, y - h + 1), (244, 252, 255))
+
+
 def _lamp(s, x, y, rng, p):
     """A lamp hanging from the tunnel's ceiling (the Underground Path)."""
     h = rng.randint(3, 6)
@@ -196,7 +210,7 @@ def _lamp(s, x, y, rng, p):
 CEILING_DECOR = {"pewter_gym": _stalactite, "mt_moon": _stalactite, "underground": _lamp, "ss_anne": _lamp,
                  "vermilion_gym": _lamp, "digletts_cave": _root,
                  "tower_1": _lamp, "tower_2": _lamp, "tower_3": _lamp, "tower_4": _lamp, "tower_5": _lamp,
-                 "celadon_gym": _vine}  # theme -> what hangs
+                 "celadon_gym": _vine, "seafoam": _icicle}  # theme -> what hangs
 
 DECOR = {  # theme -> [(chance per ground tile, draw)] (code-drawn themes; the meadow's come from its tileset)
     "pewter_gym": [(0.12, _rock)],
@@ -208,6 +222,7 @@ DECOR = {  # theme -> [(chance per ground tile, draw)] (code-drawn themes; the m
     "digletts_cave": [(0.08, _rock)],  # (dirt the Diglett dug out)
     "tower_1": [], "tower_2": [], "tower_3": [], "tower_4": [], "tower_5": [],
     "sea": [(0.10, _rock), (0.06, _shell)],
+    "seafoam": [(0.08, _ice), (0.05, _rock)],
     "celadon_gym": [(0.10, _flower)],  # (flowers in the moss)  # (the Battle Tower's polished floors)
 }
 

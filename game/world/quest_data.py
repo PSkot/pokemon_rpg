@@ -22,12 +22,13 @@ class Step:
     # "visit" (a building in a town), "talk" (to a townsfolk), "defeat" (a
     # route's boss), "reach" (a town), "hunt" (defeat `count` of a species),
     # "collect" (`count` quest items), "hand_in" (at any quest board),
-    # "evolve" (a Pokémon, from the party screen, once it has the level) or
+    # "evolve" (a Pokémon, from the party screen, once it has the level),
     # "lead_wins" (win `count` wild battles on `route` or later with one of
-    # `species` leading the party)
+    # `species` leading the party) or "clear" (walk a route through, out at
+    # its far end: `Instance.through`)
     kind: str
     # visit: the building's name; talk: the townsfolk's key (towns.Folk);
-    # defeat: the route key; reach: the town key; hunt: the species key;
+    # defeat, clear: the route key; reach: the town key; hunt: the species key;
     # collect: the item's name; evolve: the species key that evolves
     target: str
     text: str     # the objective, as shown on the map and in the quest log
@@ -1385,6 +1386,38 @@ QUESTS = {q.key: q for q in [
         money=3200, xp=3000,
         rewards=(("medicine", "Hyper Potion", 2), ("medicine", "Max Potion", 1), ("gear", None, "Rare", 55)),
         done_dialogue=(("", "Route 20 runs on west from here, past the Seafoam Islands, to Cinnabar Island."),),
+    ),
+    # Route 20 (west of the Route 20 stop) to the Seafoam Islands, then
+    # through their ice caves: the way on to Cinnabar Island needs them
+    # explored. Something legendary lived at the bottom (Articuno), but is
+    # gone (it comes back in raids, later).
+    Quest(
+        "route_20", "Route 20",
+        "Route 20 runs west from the Route 20 stop across open sea to the Seafoam Islands, a pair of icy islands "
+        "on the way to Cinnabar Island.",
+        requires=("sea_route",),
+        steps=(Step("reach", "seafoam", "Surf Route 20 west of the Route 20 stop to the Seafoam Islands"),),
+        money=3300, xp=3100,
+        rewards=(("medicine", "Hyper Potion", 2), ("medicine", "Max Potion", 1), ("gear", None, "Rare", 56)),
+        done_dialogue=(("", "The Seafoam Islands: two icy islands with a cave yawning between them. A freezing wind "
+                            "blows out of it."),),
+    ),
+    Quest(
+        "seafoam", "Exploring the Seafoam Islands",
+        "The currents west of the Seafoam Islands are too strong to swim: the way on to Cinnabar Island runs "
+        "through the islands' ice caves. Find the way down to the bottom, and out again.",
+        requires=("route_20",),
+        steps=(Step("clear", "seafoam_islands", "Explore the Seafoam Islands' ice caves down to the bottom, and "
+                                                "find the way out"),),
+        money=3600, xp=3400,
+        rewards=(("medicine", "Hyper Potion", 3), ("medicine", "Max Potion", 2), ("medicine", "Revive", 2),
+                 ("gear", None, "Epic", 57)),
+        done_dialogue=(("", "Down in the Frozen Chamber, the air was still and bitterly cold. Feathers of ice lay "
+                            "scattered over a nest of frost."),
+                       ("", "You could feel it: the aura of a legendary Pokémon, lingering in the ice. But whatever "
+                            "nested there is gone. It no longer lives in the Seafoam Islands."),
+                       ("", "Back out on the shore, the currents to the west have calmed. Cinnabar Island lies "
+                            "that way.")),
     ),
     # The Fighting Dojo, as in Red/Blue: its master is back from Silph Co.
     # and taking challengers. Beat him, and Hitmonlee or Hitmonchan joins.

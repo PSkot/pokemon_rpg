@@ -518,6 +518,42 @@ SEA = Theme(
     sea=True,
 )
 
+# Route 20 (west of the Route 20 stop, to the Seafoam Islands): the same
+# open sea, its Pokémon a little stronger than Route 19's.
+ROUTE_20 = replace(SEA, key="route_20", name="Route 20", pool=tuple(
+    replace(e, levels=(e.levels[0] + 2, e.levels[1] + 2)) for e in SEA_POOL))
+
+# The Seafoam Islands: ice caves under the sea's islands (Gen 1's Seel,
+# Slowpoke, Krabby, Shellder and their evolutions, Zubat and Golbat),
+# frosted rock, icicles and ice crystals, a cold blue far wall drawn in
+# code (`tileset._ice`, `_icicle`).
+SEAFOAM = Theme(
+    "seafoam", "Seafoam Islands",
+    Palette(fill=(112, 140, 170), fill_dark=(78, 102, 132), fill_light=(150, 180, 206),
+            top=(214, 232, 244), top_dark=(170, 200, 222), top_light=(244, 250, 255),
+            platform=(132, 168, 198), platform_dark=(88, 118, 150), platform_light=(186, 214, 236)),
+    pool=(
+        PoolEntry("seel", 25, (53, 56)),
+        PoolEntry("slowpoke", 15, (53, 56)),
+        PoolEntry("krabby", 15, (53, 56)),
+        PoolEntry("shellder", 10, (53, 56)),
+        PoolEntry("zubat", 10, (53, 55)),
+        PoolEntry("golbat", 10, (55, 57)),
+        PoolEntry("dewgong", 5, (56, 58)),
+        PoolEntry("slowbro", 5, (56, 58)),
+        PoolEntry("kingler", 5, (56, 58)),
+    ),
+    backdrop=Backdrop(sky_top=(20, 36, 64), sky_bottom=(70, 108, 150), hills=((96, 130, 166), (84, 118, 154)),
+                      field_far=(190, 216, 236), field_near=(160, 192, 220), stripe=(176, 206, 230),
+                      shadow=(92, 120, 150)),
+    group_sizes=((1, 45), (2, 40), (3, 15)),
+    ceiling=True,
+    art="cave",
+    cave=CaveLook(sky_top=(10, 20, 40), sky_bottom=(44, 78, 118), far_rock=(30, 52, 84), near_rock=(52, 84, 122),
+                  glow=((110, 170, 220), (220, 246, 255))),
+    doorway="doorway_cave",
+)
+
 # A river through the meadow (Route 10, down to the Power Plant): grassy
 # banks and islands, the meadow behind.
 RIVER = replace(SEA, key="river", name="River", palette=MEADOW.palette, art="woods", decor="",

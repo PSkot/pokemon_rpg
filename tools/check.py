@@ -509,11 +509,59 @@ def check_surf() -> int:
     return n
 
 
+def check_seafoam() -> int:
+    """Route 20 and the Seafoam Islands: the doorways join up; the dungeon
+    is shut until its quest, its rooms join up (ladders both ways, dead
+    ends), and only its far doorway walks it through, which finishes the
+    quest (its way in doesn't)."""
+    from game.scenes.overworld import OverworldScene
+    from game.world import quests
+    from game.world.instance import ROUTES, Instance
+    from game.world.towns import TOWNS
+    n = 0
+    try:
+        assert TOWNS["route_20"].exit_to("route_20") == "right" and TOWNS["seafoam"].exit_to("route_20") == "left"
+        cave = ROUTES["seafoam_islands"]
+        assert TOWNS["seafoam"].exit_to(cave.key), "the cave's doorway"
+        assert cave.maps == len(cave.rooms), "maps"
+        rooms = {r.key: r for r in cave.rooms}
+        seen, todo = set(), ["1f"]
+        while todo:
+            room = rooms[todo.pop()]
+            seen.add(room.key)
+            for st in room.stairs:
+                if st.kind != "out":
+                    assert any(b.to == room.key for b in rooms[st.to].stairs), f"{room.key} -> {st.to}: no way back"
+                    todo += [st.to] if st.to not in seen else []
+        assert seen == set(rooms), f"unreachable: {set(rooms) - seen}"
+        dead_ends = [r for r in cave.rooms if len(r.stairs) == 1]
+        assert len(dead_ends) >= 3, "dead ends"
+        n += 1
+        g = new_game()
+        assert not quests.open_for(g, cave.needs), "open before its quest"
+        g.quests["sea_route"] = len(quests.QUESTS["sea_route"].steps)
+        g.quests["route_20"] = len(quests.QUESTS["route_20"].steps)
+        g.quests["seafoam"] = 0
+        assert quests.open_for(g, cave.needs), "shut during its quest"
+        for room, done in (("1f", False), ("b4", True)):
+            inst = Instance(cave, "seafoam", came_from="seafoam")
+            inst.index = next(i for i, r in enumerate(cave.rooms) if r.key == room)
+            scene = OverworldScene(inst, g, arrive=cave.rooms[inst.index].stairs[0].to)
+            scene._take(next(st for st in inst.room.stairs if st.kind == "out"))
+            assert quests.is_done(g, "seafoam") == done, f"out of {room}: done {not done}"
+            assert (g.cleared[cave.key] > 0) == done, f"out of {room}: cleared"
+            assert scene.next_scene, f"out of {room}: no town"
+            n += 1
+    except Exception:
+        fail("seafoam")
+    return n
+
+
 SECTIONS = {
     "imports": check_imports, "places": check_places, "quests": check_quests, "saves": check_saves,
     "items": check_items, "moves": check_moves, "battles": check_battles, "safari": check_safari,
     "puzzles": check_puzzles, "packs": check_packs, "swaps": check_swaps,
-    "surf": check_surf,
+    "surf": check_surf, "seafoam": check_seafoam,
 }
 SLOW = {"moves", "battles"}
 

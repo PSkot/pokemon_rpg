@@ -546,6 +546,15 @@ you are working on.
   `MapScene.rider` (`hms.surfer`: the party's first Water Pokémon) is who
   the player looks like there. `TownScene` shuts a water route's doorway
   while `hms.can_surf` says why not.
+- The sea routes (`world/sea_routes.py`, joining `ROUTES` from the end of
+  instance.py like the Battle Tower): Route 19, Route 20 (theme
+  `ROUTE_20`, Route 20 stop → town "seafoam") and the Seafoam Islands
+  (route "seafoam_islands", theme `SEAFOAM`: an icy cave drawn in code,
+  `tileset._icicle`/`_ice`), a dungeon whose `towns` are both "seafoam":
+  its deepest room's doorway comes back out at the stop it was entered
+  from. `Instance.through` says which doorway walks a dungeon through
+  (`Game.cleared`, quest step "clear"): its far end, or for one like this
+  any doorway but the first room's first.
 - The skate road (`Theme.skate`): `level._downhill` steps the ground down
   to the right; `Player.skating` gives the player momentum (`vx`, 1-tile
   steps are ramps) and draws a board under it (`tileset.draw_skateboard`,
@@ -584,7 +593,8 @@ you are working on.
   every quest; `docs/quests.md`): `QUESTS` (`Quest.requires` entries can be
   any-of tuples, `quests.required`; `Quest.needs` as a route's; a talk
   step's `Step.joins` adds the Pokémon of whichever `alt` was talked to) with steps (visit
-  a building in a town, defeat a route's boss, reach a town), taken from a
+  a building in a town, defeat a route's boss, reach a town, "clear": walk
+  a route through, `quests.cleared` from `OverworldScene._take`/`_go_on`), taken from a
   town's quest board (`Town.board_col`) or started automatically once their
   prerequisites are done (`Quest.starts_in`: only on arriving in that
   town, e.g. the Boulder Badge in Pewter). Board jobs: hunt (defeat N of a species) and

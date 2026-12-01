@@ -926,9 +926,12 @@ class OverworldScene(MapScene):
         inst = self.instance
         inst.rooms[str(inst.index)] = self.room_state()
         if stair.kind == "out":
-            if stair.to == inst.destination:
+            through = inst.through(stair)
+            if through:
                 self.game.cleared[inst.route.key] += 1
             next_map = town_scene(self.game, TOWNS[stair.to], arrive=inst.route.key)
+            if through:  # (a quest step to walk it through)
+                next_map.show_event(quests.cleared(self.game, inst.route.key))
         else:
             here = inst.room.key
             inst.index = next(i for i, room in enumerate(inst.route.rooms) if room.key == stair.to)
@@ -947,6 +950,7 @@ class OverworldScene(MapScene):
             self.game.cleared[inst.route.key] += 1
             town = TOWNS[inst.destination]
             next_map = town_scene(self.game, town, arrive=inst.route.key)
+            next_map.show_event(quests.cleared(self.game, inst.route.key))
         else:
             inst.index += 1
             next_map = OverworldScene(inst, self.game)
