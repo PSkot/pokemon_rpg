@@ -96,6 +96,9 @@ class Theme:
     # (world/hms.py); `water` is its colours (top, deep).
     sea: bool = False
     water: tuple[Color, Color] = ((72, 152, 216), (30, 70, 140))
+    # px a wild group's back row stands above the ground (overworld._lay_out);
+    # 0 where a bright far wall would show the gap (the Seafoam Islands).
+    back_row_lift: int = 5
 
     @property
     def decor_key(self) -> str:
@@ -553,6 +556,7 @@ SEAFOAM = Theme(
     cave=CaveLook(sky_top=(10, 20, 40), sky_bottom=(44, 78, 118), far_rock=(30, 52, 84), near_rock=(52, 84, 122),
                   glow=((110, 170, 220), (220, 246, 255)), wall="seafoam.png", dim=60),
     doorway="doorway_cave",
+    back_row_lift=0,
 )
 
 # A river through the meadow (Route 10, down to the Power Plant): grassy

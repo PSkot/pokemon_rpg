@@ -61,10 +61,9 @@ EXTRA_FOE_CHANCE = 0.5  # with two fighting: a wild group's chance of one more P
 LADDER_SEGMENT = pygame.Rect(8, 16, 16, 16)  # a repeating stretch of the ladder prop
 # A wild group stands as a loose cluster, not a line: each member a share
 # of their widths behind the one before (so they overlap), every other one
-# in a back row (a little higher, dimmed, drawn behind), with a few px of
+# in a back row (a little higher, `Theme.back_row_lift`, dimmed, drawn behind), with a few px of
 # jitter per group (from the map's seed).
 GROUP_OVERLAP = 0.55   # × the two members' half-widths added: the step from one to the next
-BACK_ROW_LIFT = 5      # px the back row stands higher
 BACK_ROW_SHADE = 0.8   # its colours × this
 GROUP_JITTER = 3       # px, either way
 MIN_SQUEEZE = 0.6      # a group squeezes to as little as this of its spacing to stay on level ground
@@ -159,13 +158,14 @@ class WildPokemon:
         else:  # (too wide even so: centred on it)
             shift = (lo + hi) / 2 - (left + right) / 2
         spots = []
+        lift = self.level.theme.back_row_lift if self.level else 5
         for pos, i in enumerate(order):
             x = self.x + xs[pos] + shift
             ground = self.level.ground_y(x) if self.level and not self.boss else self.ground_y
             # The leader's neighbours stand behind it; a boss looms behind its escort instead.
             back = abs(pos - lead) % 2 == 1 and not self.boss
             # (sunk into the ground like the player, `FOOT_SINK`: the sheets' feet are drawn at a 3/4 angle)
-            feet = ground + (self.members[i].foot_sink + FOOT_SINK) * self.scales[i] - (BACK_ROW_LIFT if back else 0)
+            feet = ground + (self.members[i].foot_sink + FOOT_SINK) * self.scales[i] - (lift if back else 0)
             if self.level and self.level.water_at(x):  # (swimming)
                 feet += SURF_SINK
             spots.append((back, (i == 0) != self.boss, self.members[i], anims[i], x, feet))
