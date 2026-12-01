@@ -227,6 +227,15 @@ LEARNSETS = {
         ('Quick Attack', 0), ('Thunder Shock', 0), ('Leer', 34), ('Screech', 37), ('Thunder Punch', 42),
         ('Light Screen', 49), ('Thunder', 54),
     ),
+    # Cinnabar's Fire lines (Gen 1's).
+    ('vulpix', 'ninetales'): (
+        ('Ember', 0), ('Tail Whip', 0), ('Quick Attack', 16), ('Roar', 21), ('Confuse Ray', 28),
+        ('Flamethrower', 35), ('Fire Spin', 42),
+    ),
+    ('ponyta', 'rapidash'): (
+        ('Ember', 0), ('Tail Whip', 30), ('Stomp', 32), ('Growl', 35), ('Fire Spin', 39), ('Take Down', 43),
+        ('Agility', 48),
+    ),
     ('magmar',): (
         ('Ember', 0), ('Leer', 36), ('Confuse Ray', 39), ('Fire Punch', 43), ('Smog', 48), ('Flamethrower', 55),
     ),

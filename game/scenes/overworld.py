@@ -27,7 +27,7 @@ from ..mechanics.items import ITEMS, Gear, Range
 from ..mechanics.loot import BOSS_GEAR, TRAINER_GEAR, LootTable, ball_loot, boss_loot, chest_loot, dress, wild_loot
 from ..mechanics.pokemon import SPECIES, Monster, animations
 from ..world import hms, tileset, water
-from ..world import tower
+from ..world import mansion, tower
 from ..world.instance import Instance, Stair, Trainer, rival_species
 from ..world.level import EMPTY, PLATFORM, SOLID, TILE, Level, Spawn, extra_member
 from ..world.player import FOOT_SINK, SKATE_LIFT, Controls, Player
@@ -43,6 +43,7 @@ from .gym import TeamPick
 from .power_grid import AMBUSH, PowerGrid
 from .spinners import SpinnerFloor
 from .ninja import NinjaDojo
+from .mansion import StatueHouse
 from .psychic_pads import PsychicHall
 from .boulders import STRENGTH, BoulderField
 from .spores import SporeGarden
@@ -740,6 +741,10 @@ class OverworldScene(MapScene):
         # The Saffron Gym's psychic barriers and warp pads (carved in now too).
         self.hall = (PsychicHall(level, random.Random(instance.seed)) if route.puzzle == "psychic" and level.boss
                      else None)
+        # The Pokémon Mansion's gates and statue switches (carved in now too; which gates are open is the trip's).
+        lay = mansion.layout(instance.room)
+        self.house = (StatueHouse(level, lay, instance.rooms.get(mansion.STATE_KEY, {}).get("blue", False))
+                      if lay else None)
         # The doorways in and out; a dungeon room has its stairs instead.
         art = level.theme.doorway
         self.entry = Doorway(level.entry_x, level.ground_y(level.entry_x), palette, art=art)
@@ -855,7 +860,15 @@ class OverworldScene(MapScene):
         chest, ball = self._chest_at_player(), self._ball_at_player()
         folk = self._folk_at_player()
         can = self.grid.can_at(self.player.x) if self.grid else None
-        if can is not None:
+        statue = self.house.statue_at(self.player.x) if self.house else None
+        journal = self.house.journal_at(self.player.x) if self.house else None
+        if statue is not None:
+            lines = self.house.flip()
+            self.instance.rooms[mansion.STATE_KEY] = {"blue": self.house.blue}
+            self.show(quest_ui.Dialogue([("", line) for line in lines]))
+        elif journal:
+            self.show(quest_ui.Dialogue([("", line) for line in journal[1]]))
+        elif can is not None:
             self._search(can)
         elif self.grid and self.grid.at_fence(self.player.x):
             self.show(quest_ui.Dialogue([("", line) for line in self.grid.SIGN]))
@@ -878,6 +891,10 @@ class OverworldScene(MapScene):
             self._take(at[0])
 
     def prompt(self) -> tuple[float, float] | None:
+        if self.house:
+            x = self.house.statue_at(self.player.x) or (self.house.journal_at(self.player.x) or (None,))[0]
+            if x is not None:
+                return x, self.level.ground_y(x) - 52
         can = self.grid.can_at(self.player.x) if self.grid else None
         if can is not None:
             x = self.grid.cans[can]
@@ -1099,6 +1116,8 @@ class OverworldScene(MapScene):
             keys = touch.pressed()
             pressing = (1 if keys[pygame.K_RIGHT] else 0) - (1 if keys[pygame.K_LEFT] else 0)
             self.boulders.update(dt, self.player, pressing, STRENGTH in self.bag.key_items, self.party[0].name)
+        if self.house:
+            self.house.update(dt)
         if self.hall:
             to = self.hall.update(dt, self.player)
             if to is not None:  # warped
@@ -1206,6 +1225,8 @@ class OverworldScene(MapScene):
             self.dojo.draw(layer, self.t)
         if self.hall:
             self.hall.draw(layer, self.t, self.level)
+        if self.house:
+            self.house.draw(layer, self.t)
         if self.boulders:
             self.boulders.draw(layer)
         for chest in self.chests:
@@ -1233,6 +1254,8 @@ class OverworldScene(MapScene):
             ui.text(window, self.boulders.toast, (320, 300), ui.WHITE, size=24, align="center")
         if self.hall and self.hall.toast_t:  # a warp pad
             ui.text(window, self.hall.toast, (320, 300), ui.WHITE, size=24, align="center")
+        if self.house and self.house.toast_t:  # the Mansion's gates
+            ui.text(window, self.house.toast, (320, 300), ui.WHITE, size=24, align="center")
         self._draw_door_label(window)
         near = self._folk_at_player()
         if near:  # their name, over them

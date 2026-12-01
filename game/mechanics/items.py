@@ -666,6 +666,7 @@ KEY_ITEMS = {
     "Poké Flute": "A flute from Mr. Fuji. Its tune wakes even the deepest sleeper.",
     "Silph Scope": "A scope made by Silph Co. It makes unseen things visible: even ghosts can't hide from it.",
     "Card Key": "A Silph Co. key card. It opens the locked floors of the Silph Co. tower in Saffron City.",
+    "Secret Key": "The key to the Cinnabar Gym's door, lost in the Pokémon Mansion's fire.",
     BONE: "A huge, heavy bone, harder than stone. It must have belonged to a mighty Pokémon. Surely someone "
           "could put it to good use...",
     RIBBON: "A special ribbon, given for proving your team. Use it (here, in Key items): one more Pokémon "

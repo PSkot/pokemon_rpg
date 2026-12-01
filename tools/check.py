@@ -585,11 +585,63 @@ def check_cinnabar() -> int:
     return n
 
 
+def check_mansion() -> int:
+    """The Pokémon Mansion: its statues and gates always let the Secret Key
+    be reached (in a few throws) and never trap the player; every floor
+    loads with its gates shut or open, and a statue swaps them; the key
+    comes from beating B1F's guardians."""
+    from game.scenes.overworld import OverworldScene
+    from game.world import mansion, quests
+    from game.world.instance import ROUTES, Instance
+    from game.world.level import SOLID, stair_col
+    n = 0
+    try:
+        house = ROUTES["pokemon_mansion"]
+        b1f = next(r for r in house.rooms if r.key == "b1f")
+        flips, safe = mansion.solve(house, "cinnabar", ("b1f", len(b1f.stairs) - 1))
+        assert flips is not None and flips >= 3, f"the key in {flips} throws"
+        assert safe, "a trap: somewhere the way out can't be found"
+        n += 1
+        g = new_game()
+        for room in house.rooms:
+            lay = mansion.layout(room)
+            stairs = [stair_col(st.at, room.width) for st in room.stairs]
+            for at, _ in lay.gates:  # (gates clear of the stairs, statues and pages)
+                col = stair_col(at, room.width)
+                others = stairs + [stair_col(a, room.width) for a in lay.statues + tuple(a for a, _ in lay.journals)]
+                assert all(abs(col - c) >= 5 for c in others), f"{room.key}: a gate at {at} is too close"
+            for blue in (False, True):
+                inst = Instance(house, "cinnabar", came_from="cinnabar")
+                inst.index = house.rooms.index(room)
+                inst.rooms[mansion.STATE_KEY] = {"blue": blue}
+                scene = OverworldScene(inst, g, arrive=room.stairs[0].to)
+                gates = scene.house.gates
+                row = len(scene.level.grid) - 6  # (above the floor)
+                shut = [scene.level.grid[row][col] == SOLID for col, _ in gates]
+                assert shut == [not mansion.is_open(c, blue) for _, c in gates], f"{room.key}: gates"
+                scene.player.x = scene.house.statues[0]
+                scene.interact()
+                assert scene.instance.rooms[mansion.STATE_KEY]["blue"] != blue, "the statue's switch"
+                assert [scene.level.grid[row][col] == SOLID for col, _ in gates] == [not s for s in shut], "swapped"
+                for _ in range(10):
+                    scene.update(DT)
+                frame(scene)
+                n += 1
+        g.quests["pokemon_mansion"] = 0
+        quests.defeat(g, "pokemon_mansion")
+        assert "Secret Key" in g.bag.key_items and quests.is_done(g, "pokemon_mansion"), "the Secret Key"
+        n += 1
+    except Exception:
+        fail("mansion")
+    return n
+
+
 SECTIONS = {
     "imports": check_imports, "places": check_places, "quests": check_quests, "saves": check_saves,
     "items": check_items, "moves": check_moves, "battles": check_battles, "safari": check_safari,
     "puzzles": check_puzzles, "packs": check_packs, "swaps": check_swaps,
     "surf": check_surf, "seafoam": check_seafoam, "cinnabar": check_cinnabar,
+    "mansion": check_mansion,
 }
 SLOW = {"moves", "battles"}
 

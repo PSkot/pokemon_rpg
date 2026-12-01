@@ -1434,6 +1434,25 @@ QUESTS = {q.key: q for q in [
                        ("", "Blaine's gym is here, but its door is locked. And up the road, the burnt-out Pokémon "
                             "Mansion stands boarded up.")),
     ),
+    # The Pokémon Mansion, as in Red/Blue: Blaine's gym key is lost in the
+    # burnt-out Mansion, behind gates its statues swap (world/mansion.py).
+    Quest(
+        "pokemon_mansion", "The Pokémon Mansion",
+        "Blaine lost his gym's key in the old Pokémon Mansion, burnt out years ago. Its gates swing open and shut "
+        "at the touch of hidden switches. Find the Secret Key in its depths.",
+        requires=("cinnabar",),
+        steps=(Step("defeat", "pokemon_mansion", "Find the Secret Key in the Pokémon Mansion (Cinnabar Island): "
+                                                 "its statues hide switches that swap its gates",
+                    dialogue=(("", "The Magmar slumps back into the ashes. Behind it, something glints in the "
+                                   "cinders..."),
+                              ("", "You found the Secret Key! It must be the key to the Cinnabar Gym.")),
+                    gives=("Secret Key",)),),
+        money=3800, xp=3600,
+        rewards=(("medicine", "Hyper Potion", 3), ("medicine", "Max Potion", 2), ("medicine", "Revive", 2),
+                 ("gear", None, "Epic", 60)),
+        done_dialogue=(("", "Somewhere in the Mansion, a scientist's diary told of a Pokémon called Mewtwo. "
+                            "Made, not born... and far too strong to hold."),),
+    ),
     # The Fighting Dojo, as in Red/Blue: its master is back from Silph Co.
     # and taking challengers. Beat him, and Hitmonlee or Hitmonchan joins.
     Quest(

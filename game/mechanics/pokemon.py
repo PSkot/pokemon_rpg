@@ -253,6 +253,11 @@ SPECIES.update({
     "magmar": _placeholder("126_magmar", "Magmar", (65, 95, 57, 93, 85), ('fire',), exp=167),
     "pinsir": _animated("pinsir", "Pinsir", (65, 125, 100, 85, 55), ('bug',), exp=200, hit=4),
     "tangela": _animated("tangela", "Tangela", (65, 55, 115, 60, 100), ("grass",), exp=166, hit=4),
+    # (Cinnabar Island's: the Pokémon Mansion's Fire Pokémon)
+    "vulpix": _placeholder("037_vulpix", "Vulpix", (38, 41, 40, 65, 65), ("fire",), exp=63),
+    "ninetales": _placeholder("038_ninetales", "Ninetales", (73, 76, 75, 100, 100), ("fire",), exp=178),
+    "ponyta": _placeholder("077_ponyta", "Ponyta", (50, 85, 55, 90, 65), ("fire",), exp=152),
+    "rapidash": _placeholder("078_rapidash", "Rapidash", (65, 100, 70, 105, 80), ("fire",), exp=192),
     # (the Seafoam Islands')
     "seel": _animated("seel", "Seel", (65, 45, 55, 45, 70), ("water",), exp=100, hit=3),
     "dewgong": _animated("dewgong", "Dewgong", (90, 70, 80, 70, 95), ("water", "ice"), exp=176, hit=3),
@@ -331,7 +336,7 @@ STONE_EVOLUTIONS = {
     "Moon Stone": {"nidorina": "nidoqueen", "nidorino": "nidoking", "clefairy": "clefable",
                    "jigglypuff": "wigglytuff"},
     "Thunder Stone": {"pikachu": "raichu"},
-    "Fire Stone": {"growlithe": "arcanine"},
+    "Fire Stone": {"growlithe": "arcanine", "vulpix": "ninetales"},
     "Water Stone": {"shellder": "cloyster", "staryu": "starmie"},
 }
 

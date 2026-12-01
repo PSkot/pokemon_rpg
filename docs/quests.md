@@ -913,11 +913,37 @@ the Route 8 Gate (east).
 - **Cinnabar Island:** a sandy town under its volcano (theme `CINNABAR`, a
   painted far layer): a Pokémon Center, a Poké Mart (Full Restores; gear
   counter item level 56–60, Uncommon to Epic), the **Pokémon Lab**
-  (fossils: later), the burnt-out **Pokémon Mansion** (boarded up: later)
+  (fossils: later), the burnt-out **Pokémon Mansion** (*The Pokémon Mansion*)
   and the **Cinnabar Gym** (Blaine lost its key: later), and the smith.
   Townsfolk: a Growlithe, a Koffing, a Slowbro and a Tentacool.
 - **Rewards:** ₽3,500, 3,300 XP, 2 Hyper Potions, 2 Max Potions and a
   **Rare** gear piece (item level 58).
+
+### The Pokémon Mansion
+
+- **Starts:** automatically when *Cinnabar Island* is done.
+- **The Mansion** (route "pokemon_mansion", theme `POKEMON_MANSION`:
+  charred panelling, painted wall and backdrop; walked from its building
+  in Cinnabar Island): 1F, 2F, 3F and B1F, joined by stairs (3F's goes
+  straight down to B1F). Iron **gates** in two sets, red and blue, bar
+  the floors; the red ones start open. Every **statue** is a hidden switch
+  that swaps them all (Up there). 1F's basement stairs, behind a blue gate,
+  land behind B1F's red one: the way on is up through 2F and 3F (throw
+  1F's statue, then 3F's) and down 3F's stairs, then B1F's statue opens
+  the last gate. A **journal page** on each floor tells Red/Blue's story
+  of Mew and Mewtwo (Up at the lectern). Bands: **Cat Burglars**
+  (Growlithe, Vulpix, Ponyta 58) on 1F, **Lab Leftovers** (Grimer, Koffing,
+  Muk 59) on 2F, **Arson Squad** (Ponyta 59, Magmar 60) and **Failed
+  Experiments** (Weezing, Electrode, Magneton 59) on 3F, **Night Shift**
+  (Raticate 60, Muk 60, Vulpix 59) on B1F. At B1F's east end the **Burnt
+  Guardians** (a giant Magmar 64, Muk 60, Weezing 60, Rapidash 54) guard the Secret
+  Key and a back door out to the town.
+- **Steps:** beat the Burnt Guardians: the **Secret Key** (key item).
+- **Balance:** a party of three at Lv60/59 with 3 Hyper Potions and 2 Max
+  Potions wins about 69% (`tools/balance_sim.py --only Mansion`).
+- **Rewards:** ₽3,800, 3,600 XP, 3 Hyper Potions, 2 Max Potions, 2
+  Revives and an **Epic** gear piece (item level 60). Blaine's gym (next
+  part) still won't open: "Not ready for you yet, kid!"
 
 ### The Fighting Dojo
 

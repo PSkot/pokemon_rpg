@@ -187,7 +187,7 @@ it works on. Only evolutions into species already in the game count.
 | Leaf Stone | Gloom → Vileplume, Weepinbell → Victreebel, Exeggcute → Exeggutor | *The Overgrown Wing* |
 | Moon Stone | Nidorina → Nidoqueen, Nidorino → Nidoking, Clefairy → Clefable, Jigglypuff → Wigglytuff | *The Moonlit Dance* |
 | Thunder Stone | Pikachu → Raichu | *Live Wires* |
-| Fire Stone | Growlithe → Arcanine | (later, with Cinnabar) |
+| Fire Stone | Growlithe → Arcanine, Vulpix → Ninetales | (later, with Cinnabar) |
 | Water Stone | Shellder → Cloyster, Staryu → Starmie | (later, with the coast) |
 
 ---
@@ -1126,6 +1126,22 @@ Potions (`tools/balance_sim.py --only Seafoam`). Strength's Frozen Grotto
 at Lv56–58 (25 each), and a giant Cloyster 61 with Dewgong, Kingler and
 Slowbro 57 guarding a fancy chest.
 
+**The Pokémon Mansion's Pokémon** (`themes.POKEMON_MANSION`, Cinnabar
+Island): Grimer, Koffing (weight 18 each), Vulpix, Ponyta (14 each),
+Growlithe 10 at Lv57–60; Raticate 8 at Lv58–60; Muk, Weezing, Magmar (6
+each) at Lv59–61. Groups of 1, 2 or 3 (weights 45 / 40 / 15). The B1F
+boss, the **Burnt Guardians** (a giant Magmar 64, Muk 60, Weezing 60,
+Rapidash 54; a plain chest with `MID_BOSS` loot), is won about 69% of the time by three
+at Lv60/59 with 3 Hyper Potions and 2 Max Potions (`tools/balance_sim.py
+--only Mansion`).
+
+**The Mansion's gates** (`world/mansion.py`, `scenes/mansion.py`): iron
+gates in two sets, red and blue, bar its floors; a trip starts with the
+red ones open and the blue ones shut. Up at any statue swaps every gate in
+the house. The way to the Secret Key takes at least 3 statues
+(`mansion.solve`, checked by `tools/check.py mansion`, which also checks
+that no state can trap the player).
+
 ## Wild Pokémon
 
 `game/world/themes.py`, `game/world/level.py`
@@ -1733,6 +1749,12 @@ always the same spot), with its team in a row.
 | Route 20 (west), map 1 | Ash Gulls (Bird Keeper) | Fearow 59, Pidgeot 59 | ₽737 |
 | Route 20 (west), map 2 | Starfall (Swimmer) | Starmie 60, Staryu 58, Staryu 58 | ₽145 |
 | Route 20 (west), map 2 | Volcanic Haul (Fisherman) | Kingler 60, Seaking 59, Cloyster 59 | ₽1,032 |
+| Pokémon Mansion 1F | Cat Burglars (Burglar) | Growlithe 58, Vulpix 58, Ponyta 58 | ₽1,305 |
+| Pokémon Mansion 2F | Lab Leftovers (Scientist) | Grimer 59, Koffing 59, Muk 59 | ₽1,475 |
+| Pokémon Mansion 3F | Arson Squad (Burglar) | Ponyta 59, Magmar 60 | ₽1,350 |
+| Pokémon Mansion 3F | Failed Experiments (Scientist) | Weezing 59, Electrode 59, Magneton 59 | ₽1,475 |
+| Pokémon Mansion B1F | Night Shift (Scientist) | Raticate 60, Muk 60, Vulpix 59 | ₽1,475 |
+| Pokémon Mansion B1F (boss) | Burnt Guardians | Magmar 64, Muk 60, Weezing 60, Rapidash 54 (fought by three: won about 69% at Lv60/59 with 3 Hyper Potions and 2 Max Potions) | ₽1,620 |
 | Seafoam Islands 1F | Ice Breakers (Swimmer) | Seel 55, Shellder 55, Seel 55 | ₽137 |
 | Seafoam Islands B1F (east) | Slow Tide (Swimmer) | Slowpoke 56, Slowbro 57 | ₽142 |
 | Seafoam Islands B2F (west, a dead end) | Pincer Pair (Fisherman) | Kingler 57, Krabby 56 | ₽980 |

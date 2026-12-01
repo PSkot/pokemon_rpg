@@ -213,6 +213,7 @@ STORY = [
     ("Saffron Gym (2 waves + circle)", "saffron_gym", (53, 52), False, {"Hyper Potion": 3, "Max Potion": 2}),
     ("Fighting Dojo: Karate Master", "fighting_dojo", (54, 53), False, {"Hyper Potion": 3, "Revive": 1}),
     ("Seafoam Islands: Dewgong's pod", "seafoam_islands", (56, 55), False, {"Hyper Potion": 3, "Max Potion": 2}),
+    ("Pokémon Mansion: Burnt Guardians", "pokemon_mansion", (60, 59), False, {"Hyper Potion": 3, "Max Potion": 2}),
 ]
 # How many fight in each story battle: 1 (solo), 2, or 3 from the S.S. Anne on.
 TEAM_SIZE = {"Vermilion Gym (2 waves + battalion)": 3, "Diglett's Cave boss": 3, "Rock Tunnel Hiker Crew": 3,
@@ -222,7 +223,7 @@ TEAM_SIZE = {"Vermilion Gym (2 waves + battalion)": 3, "Diglett's Cave boss": 3,
              "Hidden Spring (Spring Squatters)": 3, "Skate Road: Tony": 3, "Route 15: Thornwood Gang": 3,
              "Fuchsia Gym (2 waves + clan)": 3, "Silph Co.: Rocket Boss": 3,
              "Saffron Gym (2 waves + circle)": 3, "Fighting Dojo: Karate Master": 3,
-             "Seafoam Islands: Dewgong's pod": 3}
+             "Seafoam Islands: Dewgong's pod": 3, "Pokémon Mansion: Burnt Guardians": 3}
 PARTNERS = ["pidgey", "rattata", "nidoran_m", "spearow", "caterpie", "pikachu"]
 
 

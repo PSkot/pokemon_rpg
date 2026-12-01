@@ -682,11 +682,12 @@ TOWNS = {t.key: t for t in [
                  note="The Pokémon Lab. A sign: \"Fossil research in progress. Please do not disturb the "
                       "scientists.\" Nobody answers."),
         Building("Pokémon Mansion", (POKEMON_MANSION, 0), 47,
-                 note="The Pokémon Mansion. Burnt out years ago, and boarded up. Something moves behind the "
-                      "windows."),
+                 note="The Pokémon Mansion. Burnt out years ago. Something moves behind the windows."),
         Building("Cinnabar Gym", (FUNCTIONAL, 1), 68,
                  note="Blaine's gym. The door is locked. A sign: \"Gym Leader: Blaine, the hotheaded quiz "
-                      "master. Lost my key. -B\""),
+                      "master. Lost my key. -B\"",
+                 note_after=("pokemon_mansion", "The Secret Key turns in the lock! But the door's still barred from "
+                                                "inside. A voice: \"Hot hot HOT! Not ready for you yet, kid!\"")),
     ), exits=(("left", "route_20_west"),), home_col=10, theme=CINNABAR_LOOK,
        mart=("Super Potion", "Hyper Potion", "Max Potion", "Full Restore", "Revive", "Full Heal", "Escape Rope",
              "Burn Heal", "Ice Heal", "Awakening", "Paralyze Heal", "Super Repel", "Max Repel"),

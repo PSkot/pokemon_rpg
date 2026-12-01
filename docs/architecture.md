@@ -559,7 +559,14 @@ you are working on.
   from the Seafoam Islands stop's right edge) leads on to Cinnabar Island
   (town "cinnabar", theme `CINNABAR`: a sea theme with a painted far
   layer, `far/cinnabar.png`, drawn instead of `_open_sea`'s water; its
-  buildings `pokemon_mansion.png` 160×160 and `cinnabar_lab.png`).
+  buildings `pokemon_mansion.png` 160×160 and `cinnabar_lab.png`). The Pokémon Mansion (`world/cinnabar.py`,
+  joining `ROUTES` like the sea routes) is a dungeon whose rooms have
+  `Room.puzzle` "statues": `world/mansion.py` holds each floor's gates,
+  statues and journal pages (`LAYOUTS`, flat spots via `Layout.spots`) and
+  `solve` (a 0-1 BFS over (room, place, which gates are open)); the trip's
+  gate state is `Instance.rooms["statues"]`; `scenes/mansion.StatueHouse`
+  carves shut gates as SOLID columns and draws them (props
+  `mansion_statue.png`, `mansion_journal.png`).
 - The skate road (`Theme.skate`): `level._downhill` steps the ground down
   to the right; `Player.skating` gives the player momentum (`vx`, 1-tile
   steps are ramps) and draws a board under it (`tileset.draw_skateboard`,

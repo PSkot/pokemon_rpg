@@ -1,7 +1,7 @@
 """The own talents of the lines added later (see talent_list.py): Koffing,
 Grimer, Dratini, Aerodactyl, Magikarp, Lapras, Gastly, Cubone, Chansey,
 Scyther, Kangaskhan, Tauros, Rhyhorn, Exeggcute, Hitmonlee, Hitmonchan,
-Mr. Mime, Jynx, Electabuzz, Magmar, Pinsir, Tangela, Seel, Slowpoke, Krabby and Articuno. Their trees reuse
+Mr. Mime, Jynx, Electabuzz, Magmar, Pinsir, Tangela, Seel, Slowpoke, Krabby, Articuno, Vulpix and Ponyta. Their trees reuse
 the shared talents (and a few other lines' own) where they fit."""
 
 from .talent_core import _t
@@ -267,4 +267,17 @@ MORE_TALENTS = [
     _t("Eternal Winter", "own", "The user's Ice moves deal 30% more.", ("type:ice", {"scale": 0.3})),
     _t("Blizzard Gale", "own", "Sky Attack hits every enemy, the others at 50% damage.",
        ("Sky Attack", {"spread": True, "spread_share": 0.5})),
+    # Vulpix: foxfire and old curses.
+    _t("Will-O-Wisp", "own", "At the start of each battle, each enemy has a 35% chance to be burned.", aura__burn=35),
+    _t("Bewitching Glow", "own", "Confused enemies take 30% more damage from the user.", prey__confused=0.3),
+    _t("Mystic Fire", "own", "Flamethrower has a 40% chance to lower the target's Attack 1 stage.",
+       ("Flamethrower", {"stages": (("attack", -1),), "stage_chance": 40})),
+    _t("Nine Tails", "own", "Fire Spin hits every enemy at full damage.", ("Fire Spin", {"spread": True})),
+    _t("Thousand-Year Curse", "own", "At the start of each battle, each enemy has a 40% chance to be confused "
+       "and a 25% chance to be burned.", aura__confused=40, aura__burn=25),
+    # Ponyta: a galloping blaze.
+    _t("Stampede", "own", "Stomp hits every enemy, the others at 50% damage.",
+       ("Stomp", {"spread": True, "spread_share": 0.5})),
+    _t("Flame Charge", "own", "Stomp becomes a Fire move (with STAB).", ("Stomp", {"type": "fire"})),
+    _t("Gallop", "own", "Each Fire move in a row deals 20% more than the last, up to +60%.", streak__fire=0.2),
 ]

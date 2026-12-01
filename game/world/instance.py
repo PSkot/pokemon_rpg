@@ -32,6 +32,7 @@ from .themes import (CERULEAN_GYM, DIGLETTS_CAVE, FOREST, MEADOW, MT_MOON, PEWTE
                      ROUTE_3, ROUTE_4, ROUTE_5, ROUTE_6, ROUTE_8, ROUTE_9, ROUTE_16, ROUTE_7, SILPH_CO, SAFFRON_GYM, FIGHTING_DOJO, ROUTE_11, ROUTE_12, ROUTE_13, ROUTE_14, ROUTE_15, HIDDEN_SPRING, SKATE_ROAD, SKYWARD_CLIFFS, ROUTE_18, FUCHSIA_GYM, ROUTE_22, ROUTE_24, ROUTE_25, SS_ANNE,
                      UNDERGROUND, UNDERGROUND_WEST, VERMILION_GYM, CELADON_GYM, ROCKET_HIDEOUT, POKEMON_TOWER, PoolEntry,
                      Theme)
+from . import mansion
 from .spinners import carve, layout_of
 from .towns import Folk
 
@@ -1131,7 +1132,8 @@ class Instance:
         if room:  # laid out the same every time; Pokémon new every trip
             level = generate(self.theme, zlib.crc32(f"{self.route.key}/{room.key}".encode()),
                              final=bool(room.boss_group), cols=room.width,
-                             stairs=tuple(s.at for s in room.stairs) + tuple(at for at, _ in room.folk),
+                             stairs=tuple(s.at for s in room.stairs) + tuple(at for at, _ in room.folk)
+                             + (mansion.LAYOUTS[room.key].spots() if room.puzzle == "statues" else ()),
                              wide=tuple(s.at for s in room.stairs if s.to in room.boulders))
             level.stairs = level.stairs[:len(room.stairs)]  # (the rest is flat ground for its folk)
             level.folk_cols = [stair_col(at, level.cols) for at, _ in room.folk]
@@ -1189,4 +1191,4 @@ ROUTES.update({r.key: r for r in [
         "Graveler: Grrrock. Deep into the tunnel. Stay close. Well, I'll stay close."),
 ]})
 
-from . import sea_routes, tower  # noqa: E402,F401  (the sea routes and the Battle Tower's floors join ROUTES)
+from . import cinnabar, sea_routes, tower  # noqa: E402,F401  (the sea routes, Cinnabar's and the Battle Tower's floors join ROUTES)

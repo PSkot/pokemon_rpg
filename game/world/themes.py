@@ -778,6 +778,39 @@ SILPH_CO = Theme(
     built=True,
 )
 
+# Cinnabar Island's Pokémon Mansion: a burnt-out house of scientists,
+# charred panelling and ash (painted wall and backdrop). Red/Blue's Mansion
+# Pokémon: Grimer, Koffing and their evolutions, the Fire Pokémon that
+# moved in after the fire (Vulpix, Ponyta, Growlithe, Magmar), Raticate.
+POKEMON_MANSION = Theme(
+    "pokemon_mansion", "Pokémon Mansion",
+    Palette(fill=(84, 62, 52), fill_dark=(58, 42, 36), fill_light=(112, 84, 70),
+            top=(140, 108, 84), top_dark=(104, 78, 60), top_light=(176, 140, 110),
+            platform=(96, 64, 44), platform_dark=(62, 40, 28), platform_light=(132, 92, 64)),
+    pool=(
+        PoolEntry("grimer", 18, (57, 60)),
+        PoolEntry("koffing", 18, (57, 60)),
+        PoolEntry("vulpix", 14, (57, 60)),
+        PoolEntry("ponyta", 14, (57, 60)),
+        PoolEntry("growlithe", 10, (57, 60)),
+        PoolEntry("raticate", 8, (58, 60)),
+        PoolEntry("muk", 6, (59, 61)),
+        PoolEntry("weezing", 6, (59, 61)),
+        PoolEntry("magmar", 6, (59, 61)),
+    ),
+    group_sizes=((1, 45), (2, 40), (3, 15)),
+    backdrop=Backdrop(art="pokemon_mansion.png", sky_top=(40, 26, 22), sky_bottom=(86, 58, 46),
+                      hills=((62, 44, 36), (56, 40, 32)),
+                      field_far=(124, 94, 74), field_near=(104, 78, 60), stripe=(114, 86, 66),
+                      shadow=(58, 42, 36)),
+    ceiling=True,
+    art="cave",
+    cave=CaveLook(sky_top=(36, 24, 20), sky_bottom=(78, 54, 44), far_rock=(56, 40, 34), near_rock=(44, 32, 28),
+                  glow=None, wall="pokemon_mansion.png", dim=25, near_rocks=False),
+    doorway="",
+    built=True,
+)
+
 # Lavender Town's Pokémon Tower: a hall of graves, seven floors high: dim
 # violet stone, candles and gravestones (painted wall and backdrop). Its
 # ghosts (Gastly, Haunter) and the Cubone that mourn there.
