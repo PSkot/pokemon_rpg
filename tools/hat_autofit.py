@@ -58,6 +58,7 @@ REFS = {
     "exeggutor": (38, 20), "electabuzz": (37, 30), "tangela": (34, 40),
     "seel": (43, 35), "dewgong": (46, 23), "slowpoke": (38, 45), "slowbro": (37, 26), "krabby": (31, 47),
     "kingler": (33, 42), "articuno": (45, 23),
+    "vulpix": (40, 39), "ponyta": (42, 35), "magmar": (35, 24), "muk": (38, 22),
 }
 
 # Hat size, relative to Bulbasaur's head (about 18 px across).
@@ -86,6 +87,7 @@ SCALES = {
     "gastly": 0.8, "haunter": 0.75, "cubone": 0.7, "marowak": 0.7, "rhyhorn": 0.8, "exeggcute": 0.6,
     "exeggutor": 0.9, "electabuzz": 0.75, "tangela": 0.85,
     "seel": 0.65, "dewgong": 0.7, "slowpoke": 0.7, "slowbro": 0.75, "krabby": 0.6, "kingler": 0.75, "articuno": 0.7,
+    "vulpix": 0.6, "ponyta": 0.65, "magmar": 0.75, "muk": 0.8,
 }
 
 

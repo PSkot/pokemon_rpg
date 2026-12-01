@@ -833,7 +833,10 @@ you are working on.
   Slowpoke (48), Slowbro (56), Krabby (40), Kingler (56) and Articuno (64) (picked from
   candidates, the species' icon as design reference and Psyduck, Lapras, Shellder or Pidgeot
   as style reference; Seel's, Slowpoke's and Slowbro's bases mirrored; Krabby's eyes
-  redrawn by hand; Kingler's idle is its base with 1 px breathing); Goldeen's, Butterfree's, Raticate's and Nidorino's bases were mirrored, as
+  redrawn by hand; Kingler's idle is its base with 1 px breathing); and the Pokémon Mansion's Vulpix (36), Ponyta (48), Magmar (56) and Muk (56)
+  (picked from candidates; Growlithe, Electabuzz or Grimer as style reference; pixminimax rows
+  ending on the base; specks under 5 px cleared; Muk's run row is its walk, its jump squash and
+  stretch frames); Goldeen's, Butterfree's, Raticate's and Nidorino's bases were mirrored, as
   their candidates faced left; Graveler's whole sheet was mirrored afterwards, as it
   faced left). Placeholder quality: likely to be redone.
 - On maps, every species' sprite is drawn 3 px into the ground like the
