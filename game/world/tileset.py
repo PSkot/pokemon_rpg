@@ -550,9 +550,13 @@ HORIZON = 206  # y of the far sea's horizon (open water maps)
 
 def _open_sea(level: Level, rng: random.Random) -> list[tuple[pygame.Surface, float]]:
     """Open water's background: sky and clouds over a far sea, its
-    horizon flat, with a distant island now and then and glints on it."""
+    horizon flat, with a distant island now and then and glints on it; or
+    the theme's painted far layer (Cinnabar Island's volcano)."""
     w, h = _layer_width(level, FAR), settings.LOGICAL_SIZE[1]
     far = pygame.Surface((w, h))
+    if level.theme.far:
+        _painting(far, "far/" + level.theme.far)
+        return [(far, FAR)]
     _gradient(far, *(level.theme.sky or MEADOW_SKY))
     clouds = [cell.subsurface(cell.get_bounding_rect()) for cell in (_cells(CLOUDS[0])[i] for i in CLOUDS[1])]
     x = rng.randint(0, 60)
@@ -710,7 +714,8 @@ def _gradient(surface: pygame.Surface, top, bottom) -> None:
 
 BUILDING_CELL = (128, 128)  # cells of the building sheets (houses.png, functional_buildings.png) ...
 BUILDING_CELLS = {"pokemon_tower.png": (160, 256), "battle_tower.png": (160, 256), "dept_store.png": (160, 160),
-                  "celadon_mansion.png": (160, 160), "silph_co.png": (160, 256)}  # ... unless a sheet has its own (the Pokémon Tower)
+                  "celadon_mansion.png": (160, 160), "silph_co.png": (160, 256),
+                  "pokemon_mansion.png": (160, 160)}  # ... unless a sheet has its own (the Pokémon Tower)
 OUTLINE = (48, 28, 16)
 BUILDING_SINK = 1  # px a building's base sits into the ground (over the grass edge)
 

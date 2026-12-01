@@ -1009,7 +1009,8 @@ class Recruit:
 STORY_ORDER = ("route_1", "route_22", "viridian_forest", "route_3", "mt_moon_cave", "route_4_east", "nugget_bridge",
                "route_25", "route_5_south", "underground_path", "route_6_south", "route_11", "digletts_cave",
                "route_9", "rock_tunnel", "route_8", "underground_west", "route_16", "route_12", "skate_road", "route_18_east",
-               "route_13", "route_14", "route_15", "silph_co", "route_19", "route_20", "seafoam_islands")
+               "route_13", "route_14", "route_15", "silph_co", "route_19", "route_20", "seafoam_islands",
+               "route_20_west")
 
 
 def from_route(first: str, route: str) -> bool:

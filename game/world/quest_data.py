@@ -1419,6 +1419,21 @@ QUESTS = {q.key: q for q in [
                        ("", "Back out on the shore, the currents to the west have calmed. Cinnabar Island lies "
                             "that way.")),
     ),
+    # Route 20's west half, to Cinnabar Island: the currents have calmed
+    # since the Seafoam Islands were explored.
+    Quest(
+        "cinnabar", "Cinnabar Island",
+        "With the Seafoam Islands explored, the currents to the west have calmed. Surf the rest of Route 20 to "
+        "Cinnabar Island, the volcano island at the southwest corner of Kanto.",
+        requires=("seafoam",),
+        steps=(Step("reach", "cinnabar", "Surf Route 20 west of the Seafoam Islands to Cinnabar Island"),),
+        money=3500, xp=3300,
+        rewards=(("medicine", "Hyper Potion", 2), ("medicine", "Max Potion", 2), ("gear", None, "Rare", 58)),
+        done_dialogue=(("", "Cinnabar Island: a sunny little town at the foot of a smoking volcano. The air smells "
+                            "of sulphur and sea salt."),
+                       ("", "Blaine's gym is here, but its door is locked. And up the road, the burnt-out Pokémon "
+                            "Mansion stands boarded up.")),
+    ),
     # The Fighting Dojo, as in Red/Blue: its master is back from Silph Co.
     # and taking challengers. Beat him, and Hitmonlee or Hitmonchan joins.
     Quest(

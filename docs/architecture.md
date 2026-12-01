@@ -555,7 +555,11 @@ you are working on.
   its deepest room's doorway comes back out at the stop it was entered
   from. `Instance.through` says which doorway walks a dungeon through
   (`Game.cleared`, quest step "clear"): its far end, or for one like this
-  any doorway but the first room's first.
+  any doorway but the first room's first. Route 20's west half (route "route_20_west",
+  from the Seafoam Islands stop's right edge) leads on to Cinnabar Island
+  (town "cinnabar", theme `CINNABAR`: a sea theme with a painted far
+  layer, `far/cinnabar.png`, drawn instead of `_open_sea`'s water; its
+  buildings `pokemon_mansion.png` 160×160 and `cinnabar_lab.png`).
 - The skate road (`Theme.skate`): `level._downhill` steps the ground down
   to the right; `Player.skating` gives the player momentum (`vx`, 1-tile
   steps are ramps) and draws a board under it (`tileset.draw_skateboard`,

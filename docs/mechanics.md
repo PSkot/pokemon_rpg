@@ -987,6 +987,7 @@ then Up at him opens his menu:
 | Cerulean City | 17–22 | Common 60%, Uncommon 40% | Common ₽1,800–2,150, Uncommon ₽4,500–5,350 |
 | Vermilion City | 22–26 | Common 50%, Uncommon 45%, Rare 5% | Common ₽2,150–2,400, Uncommon ₽5,350–6,000, Rare ₽12,800–14,400 |
 | Fuchsia City | 42–46 | Common 20%, Uncommon 45%, Rare 35% | (as the formula above) |
+| Cinnabar Island | 56–60 | Uncommon 30%, Rare 55%, Epic 15% | (as the formula above) |
 
 ---
 
@@ -1111,7 +1112,8 @@ never on the water (only on land or platforms).
 **The sea's Pokémon** (`themes.SEA_POOL`, Route 19 on): Tentacool (weight
 35), Goldeen 15, Shellder, Staryu, Horsea 10 each at Lv50–53; Tentacruel
 10, Seadra 5, Seaking 5 at Lv52–54. Route 20 (`themes.ROUTE_20`): the
-same, two levels up (Lv52–56).
+same, two levels up (Lv52–56). Route 20's west half, on to Cinnabar
+Island (`themes.ROUTE_20_WEST`): five levels up on Route 19's (Lv55–59).
 
 **The Seafoam Islands' Pokémon** (`themes.SEAFOAM`): Seel (weight 25),
 Slowpoke 15, Krabby 15, Shellder 10 at Lv53–56; Zubat 10 at Lv53–55;
@@ -1727,6 +1729,10 @@ always the same spot), with its team in a row.
 | Route 20, map 2 | Gull Wing (Bird Keeper) | Pidgeot 57, Fearow 56 | ₽700 |
 | Route 20, map 2 | Shell Collectors (Beauty) | Cloyster 57, Shellder 56 | ₽1,960 |
 | Route 20, map 2 | Island Hoppers (Jr. Trainer) | Horsea 56, Seadra 57 | ₽570 |
+| Route 20 (west), map 1 | Warm Current (Swimmer) | Tentacruel 59, Seadra 58 | ₽145 |
+| Route 20 (west), map 1 | Ash Gulls (Bird Keeper) | Fearow 59, Pidgeot 59 | ₽737 |
+| Route 20 (west), map 2 | Starfall (Swimmer) | Starmie 60, Staryu 58, Staryu 58 | ₽145 |
+| Route 20 (west), map 2 | Volcanic Haul (Fisherman) | Kingler 60, Seaking 59, Cloyster 59 | ₽1,032 |
 | Seafoam Islands 1F | Ice Breakers (Swimmer) | Seel 55, Shellder 55, Seel 55 | ₽137 |
 | Seafoam Islands B1F (east) | Slow Tide (Swimmer) | Slowpoke 56, Slowbro 57 | ₽142 |
 | Seafoam Islands B2F (west, a dead end) | Pincer Pair (Fisherman) | Kingler 57, Krabby 56 | ₽980 |

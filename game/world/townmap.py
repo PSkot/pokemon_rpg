@@ -32,12 +32,13 @@ NODES: dict[str, tuple[float, float]] = {
     "celadon": (7.5, 7.5), "route_16": (3.6, 7.5), "route_18": (4.6, 13.2),
     "fuchsia": (8.5, 13.6), "silence_bridge": (14.5, 15.0), "route_15": (11.5, 15.0),
     "saffron": (12, 7.5), "route_20": (7.0, 15.2), "seafoam": (4.0, 15.2),
+    "cinnabar": (1.0, 15.2),
 }
 # The cities' names on the map: (dx, dy) from their spot in logical px, and alignment.
 CITY_LABELS = {"pallet": (8, -6, "left"), "viridian": (8, -6, "left"), "pewter": (8, -6, "left"),
                "cerulean": (8, 2, "left"), "vermilion": (8, 2, "left"), "lavender": (0, 8, "center"),
                "celadon": (0, -18, "center"), "fuchsia": (0, -18, "center"),
-               "saffron": (0, 8, "center")}
+               "saffron": (0, 8, "center"), "cinnabar": (0, -18, "center")}
 CITIES = frozenset(CITY_LABELS)  # the towns Fly goes to (not the stops along the routes)
 SAFFRON = (12, 7.5)  # shut (drawn, never a place)
 GROUP = {"celadon_square": "celadon", "celadon_west": "celadon"}  # parts of one town on the map
@@ -78,6 +79,7 @@ EDGES: dict[str, tuple[tuple, str]] = {
     "route_7": (("celadon", "saffron"), "road"),
     "route_19": (("fuchsia", (8.5, 15.2), "route_20"), "sea"),
     "route_20": (("route_20", "seafoam"), "sea"),
+    "route_20_west": (("seafoam", "cinnabar"), "sea"),
 }
 
 

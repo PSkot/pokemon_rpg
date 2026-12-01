@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from ..mechanics.items import ITEMS, Gear, Range
 from ..mechanics.pokemon import EVOLUTIONS, SPECIES
 from .level import EMPTY, ROWS, SOLID, TILE, Level
-from .themes import LAVENDER, MEADOW, SAFFRON as SAFFRON_LOOK, SEA, Theme
+from .themes import CINNABAR as CINNABAR_LOOK, LAVENDER, MEADOW, SAFFRON as SAFFRON_LOOK, SEA, Theme
 
 GROUND = 4  # tiles of ground
 
@@ -26,6 +26,8 @@ GAME_CORNER = "game_corner.png"   # 128×128
 BATTLE_TOWER = "battle_tower.png"  # 160×256
 TOWER = "pokemon_tower.png"  # Lavender's Pokémon Tower: one 160×256 cell (tileset.BUILDING_CELLS)
 SILPH = "silph_co.png"  # Saffron's Silph Co. tower: 160×256
+POKEMON_MANSION = "pokemon_mansion.png"  # Cinnabar's burnt-out mansion: 160×160
+CINNABAR_LAB = "cinnabar_lab.png"  # the Pokémon Lab on Cinnabar Island: 128×128
 
 
 @dataclass(frozen=True)
@@ -659,7 +661,8 @@ TOWNS = {t.key: t for t in [
     # The Seafoam Islands, at Route 20's west end: an icy shore with the ice
     # caves' doorway (route "seafoam_islands", which comes back out here).
     # The way west to Cinnabar Island needs them explored (quest "seafoam").
-    Town("seafoam", "Seafoam Islands", 44, (), exits=(("left", "route_20"), (24, "seafoam_islands")), home_col=8,
+    Town("seafoam", "Seafoam Islands", 44, (), exits=(("left", "route_20"), (24, "seafoam_islands"),
+                                                     ("right", "route_20_west")), home_col=8,
          theme=SEA,
          folk=(Folk("seafoam_seel", "Seel", "seel", 14, (
              "Arf arf! The caves go down and down. Some ladders just lead to ice and more ice. Arf!",
@@ -668,6 +671,45 @@ TOWNS = {t.key: t for t in [
              "...Yawn... The currents out west... too strong to swim... Go through the caves... ...Yawn.",
              "...Cinnabar Island...? ...It's that way... ...I think... ...Zzz.",
          )))),
+    # Cinnabar Island, at the end of Route 20 (quest "cinnabar"), under its
+    # volcano: a Pokémon Center, a Poké Mart, the Pokémon Lab (fossils,
+    # later), the burnt-out Pokémon Mansion and Blaine's gym, locked (its
+    # key is lost in the Mansion: later parts).
+    Town("cinnabar", "Cinnabar Island", 88, (
+        Building("Pokémon Center", (FUNCTIONAL, 0), 6),
+        Building("Poké Mart", (FUNCTIONAL, 2), 17, inside="mart"),
+        Building("Pokémon Lab", (CINNABAR_LAB, 0), 31,
+                 note="The Pokémon Lab. A sign: \"Fossil research in progress. Please do not disturb the "
+                      "scientists.\" Nobody answers."),
+        Building("Pokémon Mansion", (POKEMON_MANSION, 0), 47,
+                 note="The Pokémon Mansion. Burnt out years ago, and boarded up. Something moves behind the "
+                      "windows."),
+        Building("Cinnabar Gym", (FUNCTIONAL, 1), 68,
+                 note="Blaine's gym. The door is locked. A sign: \"Gym Leader: Blaine, the hotheaded quiz "
+                      "master. Lost my key. -B\""),
+    ), exits=(("left", "route_20_west"),), home_col=10, theme=CINNABAR_LOOK,
+       mart=("Super Potion", "Hyper Potion", "Max Potion", "Full Restore", "Revive", "Full Heal", "Escape Rope",
+             "Burn Heal", "Ice Heal", "Awakening", "Paralyze Heal", "Super Repel", "Max Repel"),
+       gear=((56, 60), (("Uncommon", 30), ("Rare", 55), ("Epic", 15))),
+       folk=(
+           Folk("cinnabar_growlithe", "Growlithe", "growlithe", 27, (
+               "Arf! Blaine runs the gym here. He's hot-headed, and he loves riddles. Arf arf!",
+               "Blaine lost the gym's key ages ago. Folks say it's somewhere in the old Mansion. Grr...",
+           )),
+           Folk("cinnabar_koffing", "Koffing", "koffing", 42, (
+               "Koff... The Mansion burned down long ago. Scientists lived there. Doing what, nobody says.",
+               "Koff koff... Strange Pokémon moved in after the fire. Like me. Don't tell anyone.",
+           )),
+           Folk("cinnabar_slowbro", "Slowbro", "slowbro", 61, (
+               "...The Lab... brings back Pokémon from long ago... from fossils... ...I saw one once.",
+               "...Old fossils turn up in deep caves... Mt. Moon has lots... ...or so I heard... Yawn.",
+           )),
+           Folk("cinnabar_tentacool", "Tentacool", "tentacool", 80, (
+               "Blooop. The sea round the island is warm from the volcano. Best swimming in Kanto.",
+               "Seafoam's that way, back east. Cold, cold, cold. I don't go there. Blooop.",
+           )),
+           smith(84),
+       )),
     # Bill's Sea Cottage at the end of Route 25. Bill got mixed up with a
     # Clefairy in his teleporter (quest "bill").
     Town("sea_cottage", "Sea Cottage", 40, (

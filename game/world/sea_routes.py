@@ -1,6 +1,6 @@
 """The sea routes south and west of Fuchsia City (Red/Blue's Routes 19
 and 20) and the Seafoam Islands' ice caves between them and Cinnabar
-Island. They join `instance.ROUTES` (imported at the end of instance.py).
+Island, and Route 20's west half on to Cinnabar Island. They join `instance.ROUTES` (imported at the end of instance.py).
 
 The Seafoam Islands are a dungeon (as Mt. Moon) that comes out where it
 went in: its deepest room's doorway leads back to the stop it was entered
@@ -10,7 +10,7 @@ from ("seafoam"), which walks it through (`Instance.through`, quest step
 
 from ..mechanics.loot import MID_BOSS
 from .instance import ROUTES, Room, Route, Stair, Trainer
-from .themes import ROUTE_20, SEA, SEAFOAM, PoolEntry
+from .themes import ROUTE_20, ROUTE_20_WEST, SEA, SEAFOAM, PoolEntry
 
 ROUTES.update({r.key: r for r in [
     # Route 19 (Red/Blue's sea route south of Fuchsia), once the Marsh
@@ -79,5 +79,20 @@ ROUTES.update({r.key: r for r in [
               Trainer("seafoam_swimmer_2", "Slow Tide", (("slowpoke", 56), ("slowbro", 57)), 3, 5),
               Trainer("seafoam_fisher", "Pincer Pair", (("kingler", 57), ("krabby", 56)), 4, 35),
               Trainer("seafoam_swimmer_3", "Frost Bite", (("dewgong", 57), ("golbat", 56), ("seel", 56)), 6, 5),
+          )),
+    # Route 20's west half, from the Seafoam Islands to Cinnabar Island
+    # (quest "cinnabar"): the currents calm once the caves are explored.
+    # Swimmers, a Bird Keeper and a Fisherman as bands, a few levels up on
+    # the east half's.
+    Route("route_20_west", "Route 20", ROUTE_20_WEST, maps=2, towns=("seafoam", "cinnabar"),
+          needs=("seafoam", "done"), needs_from="seafoam",
+          blocked="The currents west of the islands are far too strong to swim. The caves might hold another "
+                  "way.",
+          trainers=(
+              Trainer("route_20w_swimmer_1", "Warm Current", (("tentacruel", 59), ("seadra", 58)), 0, 5),
+              Trainer("route_20w_bird_keeper", "Ash Gulls", (("fearow", 59), ("pidgeot", 59)), 0, 25),
+              Trainer("route_20w_swimmer_2", "Starfall", (("starmie", 60), ("staryu", 58), ("staryu", 58)), 1, 5),
+              Trainer("route_20w_fisher", "Volcanic Haul", (("kingler", 60), ("seaking", 59), ("cloyster", 59)),
+                      1, 35),
           )),
 ]})

@@ -877,7 +877,7 @@ the Route 8 Gate (east).
 ### Exploring the Seafoam Islands
 
 - **Starts:** automatically when *Route 20* is done. The way on to
-  Cinnabar Island (later) needs it done: the currents west of the islands
+  Cinnabar Island (*Cinnabar Island*) needs it done: the currents west of the islands
   are too strong to swim.
 - **Before:** the ice caves' doorway is shut (`needs` ("seafoam",
   "started")).
@@ -897,6 +897,27 @@ the Route 8 Gate (east).
   Chamber, but it no longer lives there (Articuno: met later, in raids).
 - **Rewards:** ₽3,600, 3,400 XP, 3 Hyper Potions, 2 Max Potions, 2
   Revives and an **Epic** gear piece (item level 57).
+
+### Cinnabar Island
+
+- **Starts:** automatically when *Exploring the Seafoam Islands* is done.
+- **Before:** the Seafoam Islands stop's right-edge doorway onto Route 20's
+  west half is shut: "The currents west of the islands are far too strong
+  to swim" (`needs` ("seafoam", "done")).
+- **Steps:** Surf **Route 20** west (route "route_20_west", theme
+  `ROUTE_20_WEST`: the sea's Pokémon at Lv55–59; 2 maps) to **Cinnabar
+  Island** (town "cinnabar"). Bands: **Warm Current** (Tentacruel 59, Seadra
+  58) and **Ash Gulls** (Fearow 59, Pidgeot 59) on the first map;
+  **Starfall** (Starmie 60, Staryu 58 ×2) and **Volcanic Haul** (Kingler 60,
+  Seaking 59, Cloyster 59) on the second.
+- **Cinnabar Island:** a sandy town under its volcano (theme `CINNABAR`, a
+  painted far layer): a Pokémon Center, a Poké Mart (Full Restores; gear
+  counter item level 56–60, Uncommon to Epic), the **Pokémon Lab**
+  (fossils: later), the burnt-out **Pokémon Mansion** (boarded up: later)
+  and the **Cinnabar Gym** (Blaine lost its key: later), and the smith.
+  Townsfolk: a Growlithe, a Koffing, a Slowbro and a Tentacool.
+- **Rewards:** ₽3,500, 3,300 XP, 2 Hyper Potions, 2 Max Potions and a
+  **Rare** gear piece (item level 58).
 
 ### The Fighting Dojo
 

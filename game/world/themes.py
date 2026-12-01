@@ -81,7 +81,7 @@ class Theme:
     cave: CaveLook = CaveLook()         # a cave's background colours
     decor: str = ""                     # whose decorations a code-drawn map uses (tileset.DECOR); "" = its own
     doorway: str = "doorway"            # its doorways' prop (tileset.draw_prop); "" = drawn in code
-    far: str = ""                       # "woods" maps: a painted far layer (pixellab/far/) instead of sky and hills
+    far: str = ""                       # a painted far layer (pixellab/far/): "woods" maps' sky and hills, the sea's open water
     built: bool = False                 # a built interior (the S.S. Anne): flat floors and ceilings, of planks
     dark: bool = False                  # pitch dark (Rock Tunnel): only Flash's light around the player shows
     # "woods" maps: the sky's gradient (top, bottom; None = the meadow's
@@ -525,6 +525,15 @@ SEA = Theme(
 # open sea, its Pokémon a little stronger than Route 19's.
 ROUTE_20 = replace(SEA, key="route_20", name="Route 20", pool=tuple(
     replace(e, levels=(e.levels[0] + 2, e.levels[1] + 2)) for e in SEA_POOL))
+
+# Route 20's west half (the Seafoam Islands to Cinnabar Island): the sea's
+# Pokémon five levels up on Route 19's.
+ROUTE_20_WEST = replace(SEA, key="route_20_west", name="Route 20", pool=tuple(
+    replace(e, levels=(e.levels[0] + 5, e.levels[1] + 5)) for e in SEA_POOL))
+
+# Cinnabar Island (a town: its pool is never met): the sandy shore, with the
+# island's volcano painted behind it (`far/cinnabar.png`).
+CINNABAR = replace(SEA, key="cinnabar", name="Cinnabar Island", far="cinnabar.png")
 
 # The Seafoam Islands: ice caves under the sea's islands (Gen 1's Seel,
 # Slowpoke, Krabby, Shellder and their evolutions, Zubat and Golbat),

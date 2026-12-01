@@ -557,11 +557,39 @@ def check_seafoam() -> int:
     return n
 
 
+def check_cinnabar() -> int:
+    """Route 20's west half and Cinnabar Island: the doorways join up, the
+    sea is shut until the Seafoam Islands are explored, and arriving in
+    Cinnabar finishes its quest."""
+    from game.world import quests
+    from game.world.instance import ROUTES
+    from game.world.towns import TOWNS
+    n = 0
+    try:
+        sea = ROUTES["route_20_west"]
+        assert sea.theme.sea and sea.towns == ("seafoam", "cinnabar"), "route"
+        assert TOWNS["seafoam"].exit_to(sea.key) == "right" and TOWNS["cinnabar"].exit_to(sea.key) == "left"
+        g = new_game()
+        for key in ("sea_route", "route_20"):
+            g.quests[key] = len(quests.QUESTS[key].steps)
+        g.quests["seafoam"] = 0
+        assert not quests.open_for(g, sea.needs), "open before the Seafoam Islands"
+        quests.step_forward(g, "seafoam")
+        assert quests.open_for(g, sea.needs), "shut after the Seafoam Islands"
+        assert quests.is_active(g, "cinnabar"), "its quest starts after the Seafoam Islands"
+        quests.reach(g, "cinnabar")
+        assert quests.is_done(g, "cinnabar"), "arriving finishes its quest"
+        n += 1
+    except Exception:
+        fail("cinnabar")
+    return n
+
+
 SECTIONS = {
     "imports": check_imports, "places": check_places, "quests": check_quests, "saves": check_saves,
     "items": check_items, "moves": check_moves, "battles": check_battles, "safari": check_safari,
     "puzzles": check_puzzles, "packs": check_packs, "swaps": check_swaps,
-    "surf": check_surf, "seafoam": check_seafoam,
+    "surf": check_surf, "seafoam": check_seafoam, "cinnabar": check_cinnabar,
 }
 SLOW = {"moves", "battles"}
 
