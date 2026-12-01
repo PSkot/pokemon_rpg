@@ -550,7 +550,8 @@ you are working on.
   instance.py like the Battle Tower): Route 19, Route 20 (theme
   `ROUTE_20`, Route 20 stop → town "seafoam") and the Seafoam Islands
   (route "seafoam_islands", theme `SEAFOAM`: an icy cave, painted
-  `walls/` and `backdrops/seafoam.png`, `tileset._icicle`/`_ice`), a dungeon whose `towns` are both "seafoam":
+  `walls/` and `backdrops/seafoam.png`, `tileset._icicle`/`_ice`; `Theme.back_row_lift` 0: a group's back row
+  stands on the ground, as the bright wall would show the usual 5 px gap), a dungeon whose `towns` are both "seafoam":
   its deepest room's doorway comes back out at the stop it was entered
   from. `Instance.through` says which doorway walks a dungeon through
   (`Game.cleared`, quest step "clear"): its far end, or for one like this
@@ -852,7 +853,7 @@ you are working on.
   320×132 Pixellab paintings drawn 2× over the battle area (meadow, forest,
   route_3, pewter_gym, mt_moon, cerulean_gym, underground, ss_anne,
   vermilion_gym, digletts_cave, rock_tunnel, celadon_gym, fuchsia_gym,
-  silph_co, silph_office, saffron_gym, fighting_dojo, seafoam, tower_1..5; underground and ss_anne shifted up 14 px, their floor extended), their ground starting high enough for the
+  silph_co, silph_office, saffron_gym, fighting_dojo, seafoam, tower_1..5; underground and ss_anne shifted up 14 px, their floor extended; seafoam shifted up 18 px, its nearest floor stretched to fill), their ground starting high enough for the
   back row (about 40% down: a map's side-view wall art won't do, the
   Pokémon would float in front of it); a theme without one would be drawn in code from the
   `Backdrop` colours.
