@@ -913,7 +913,7 @@ the Route 8 Gate (east).
 - **Cinnabar Island:** a sandy town under its volcano (theme `CINNABAR`, a
   painted far layer): a Pokémon Center, a Poké Mart (Full Restores; gear
   counter item level 56–60, Uncommon to Epic), the **Pokémon Lab**
-  (fossils: later), the burnt-out **Pokémon Mansion** (*The Pokémon Mansion*)
+  (*Ancient Pokémon*), the burnt-out **Pokémon Mansion** (*The Pokémon Mansion*)
   and the **Cinnabar Gym** (Blaine lost its key: later), and the smith.
   Townsfolk: a Growlithe, a Koffing, a Slowbro and a Tentacool.
 - **Rewards:** ₽3,500, 3,300 XP, 2 Hyper Potions, 2 Max Potions and a
@@ -944,6 +944,32 @@ the Route 8 Gate (east).
 - **Rewards:** ₽3,800, 3,600 XP, 3 Hyper Potions, 2 Max Potions, 2
   Revives and an **Epic** gear piece (item level 60). Blaine's gym (next
   part) still won't open: "Not ready for you yet, kid!"
+
+### Ancient Pokémon
+
+- **Starts:** automatically when *Cinnabar Island* is done.
+- **Steps:** (1) Up at the **Pokémon Lab** (Cinnabar Island): its scientist
+  revives fossils, but has none left, and hands over the **Excavation Kit**
+  (key item). (2) **Dig up a fossil:** a glinting rock turns up once a trip
+  in Mt. Moon (always holding a fossil, the Helix or the Dome), Rock
+  Tunnel, Diglett's Cave or the Seafoam Islands; Up there digs
+  (`scenes/dig.py`, see `mechanics.md`, *Fossils*). (3) Up at the Lab
+  again: the fossil comes back to life and joins at Lv55 (Omanyte or
+  Kabuto).
+- **Then:** the Lab revives every fossil brought (the other one of Mt.
+  Moon's, the Old Amber); dig sites keep turning up, with gems and smith's
+  materials once both fossils are found.
+- **Rewards:** ₽3,000, 2,800 XP, 2 Hyper Potions, a Max Potion and a
+  **Rare** gear piece (item level 58), and the Pokémon.
+
+### The Old Amber (side quest)
+
+- **Giver:** Pewter City's **Geodude** (the museum's), once *Ancient
+  Pokémon* is done.
+- **Steps:** defeat 5 Onix (Rock Tunnel: they gnaw at the museum's walls);
+  tell the Geodude: the **Old Amber** (key item), which the Cinnabar Lab
+  revives into **Aerodactyl** (Lv55).
+- **Rewards:** ₽1,500, 1,400 XP.
 
 ### The Fighting Dojo
 

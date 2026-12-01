@@ -158,6 +158,15 @@ LEARNSETS = {
         ('Wrap', 0), ('Leer', 0), ('Thunder Wave', 10), ('Dragon Rage', 18), ('Agility', 24), ('Slam', 30),
         ('Body Slam', 36, 1), ('Wing Attack', 40, 2), ('Hyper Beam', 50, 1),
     ),
+    # The fossils (Gen 1's; Rock Throw and Rock Slide are TMs).
+    ('omanyte', 'omastar'): (
+        ('Water Gun', 0), ('Withdraw', 0), ('Rock Throw', 20), ('Horn Attack', 34), ('Leer', 39),
+        ('Spike Cannon', 44, 1), ('Rock Slide', 48), ('Hydro Pump', 53),
+    ),
+    ('kabuto', 'kabutops'): (
+        ('Scratch', 0), ('Harden', 0), ('Rock Throw', 20), ('Absorb', 34), ('Slash', 39), ('Leer', 44),
+        ('Rock Slide', 46), ('Hydro Pump', 49),
+    ),
     ('aerodactyl',): (
         ('Wing Attack', 0), ('Agility', 0), ('Supersonic', 33), ('Bite', 38), ('Take Down', 45), ('Rock Slide', 48),
         ('Hyper Beam', 54),

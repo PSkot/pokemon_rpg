@@ -667,6 +667,10 @@ KEY_ITEMS = {
     "Silph Scope": "A scope made by Silph Co. It makes unseen things visible: even ghosts can't hide from it.",
     "Card Key": "A Silph Co. key card. It opens the locked floors of the Silph Co. tower in Saffron City.",
     "Secret Key": "The key to the Cinnabar Gym's door, lost in the Pokémon Mansion's fire.",
+    "Excavation Kit": "The Cinnabar Lab's pick and hammer. Glinting rocks in old caves can be dug with it.",
+    "Helix Fossil": "A fossil of an ancient spiral-shelled Pokémon. The Cinnabar Lab can revive it.",
+    "Dome Fossil": "A fossil of an ancient dome-shelled Pokémon. The Cinnabar Lab can revive it.",
+    "Old Amber": "A chunk of amber with ancient Pokémon DNA inside. The Cinnabar Lab can revive it.",
     BONE: "A huge, heavy bone, harder than stone. It must have belonged to a mighty Pokémon. Surely someone "
           "could put it to good use...",
     RIBBON: "A special ribbon, given for proving your team. Use it (here, in Key items): one more Pokémon "

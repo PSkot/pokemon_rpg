@@ -27,7 +27,7 @@ from ..mechanics.items import ITEMS, Gear, Range
 from ..mechanics.loot import BOSS_GEAR, TRAINER_GEAR, LootTable, ball_loot, boss_loot, chest_loot, dress, wild_loot
 from ..mechanics.pokemon import SPECIES, Monster, animations
 from ..world import hms, tileset, water
-from ..world import mansion, tower
+from ..world import fossils, mansion, tower
 from ..world.instance import Instance, Stair, Trainer, rival_species
 from ..world.level import EMPTY, PLATFORM, SOLID, TILE, Level, Spawn, extra_member
 from ..world.player import FOOT_SINK, SKATE_LIFT, Controls, Player
@@ -43,6 +43,7 @@ from .gym import TeamPick
 from .power_grid import AMBUSH, PowerGrid
 from .spinners import SpinnerFloor
 from .ninja import NinjaDojo
+from .dig import DigScene, DigSite
 from .mansion import StatueHouse
 from .psychic_pads import PsychicHall
 from .boulders import STRENGTH, BoulderField
@@ -745,6 +746,9 @@ class OverworldScene(MapScene):
         lay = mansion.layout(instance.room)
         self.house = (StatueHouse(level, lay, instance.rooms.get(mansion.STATE_KEY, {}).get("blue", False))
                       if lay else None)
+        # A glinting rock to dig at (world/fossils.py): once a trip, with the Excavation Kit.
+        self.dig_site = (DigSite.place(level, self.balls) if fossils.can_dig(game) and fossils.DUG_KEY not in
+                         instance.rooms and fossils.site_map(route, instance.seed) == instance.index else None)
         # The doorways in and out; a dungeon room has its stairs instead.
         art = level.theme.doorway
         self.entry = Doorway(level.entry_x, level.ground_y(level.entry_x), palette, art=art)
@@ -839,6 +843,21 @@ class OverworldScene(MapScene):
             self.chats[folk.key] = said + 1
             self.show(quest_ui.Dialogue([(folk.name_for(self.game.starter), folk.lines[said % len(folk.lines)])]))
 
+    def _dig(self) -> None:
+        """Dig at the glinting rock (scenes/dig.py); it's gone for the trip after."""
+        inst = self.instance
+
+        def done(names: list[str]) -> None:
+            fossils.give(self.game, names)
+            inst.rooms[fossils.DUG_KEY] = {"done": True}
+            self.dig_site = None
+            if any(n in fossils.FOSSILS for n in names):
+                self.show_event(quests.dug(self.game))
+            saves.autosave(self)
+
+        things = fossils.things(self.game, inst.route.key, inst.seed)
+        self.next_scene = Transition(self, DigScene(self, things, done, seed=inst.seed), flashes=0)
+
     def _puzzle_key(self) -> str:
         return f"puzzle:{self.instance.route.key}"
 
@@ -862,7 +881,9 @@ class OverworldScene(MapScene):
         can = self.grid.can_at(self.player.x) if self.grid else None
         statue = self.house.statue_at(self.player.x) if self.house else None
         journal = self.house.journal_at(self.player.x) if self.house else None
-        if statue is not None:
+        if self.dig_site and self.dig_site.at(self.player.x):
+            self._dig()
+        elif statue is not None:
             lines = self.house.flip()
             self.instance.rooms[mansion.STATE_KEY] = {"blue": self.house.blue}
             self.show(quest_ui.Dialogue([("", line) for line in lines]))
@@ -891,6 +912,8 @@ class OverworldScene(MapScene):
             self._take(at[0])
 
     def prompt(self) -> tuple[float, float] | None:
+        if self.dig_site and self.dig_site.at(self.player.x):
+            return self.dig_site.x, self.dig_site.ground - 44
         if self.house:
             x = self.house.statue_at(self.player.x) or (self.house.journal_at(self.player.x) or (None,))[0]
             if x is not None:
@@ -1227,6 +1250,8 @@ class OverworldScene(MapScene):
             self.hall.draw(layer, self.t, self.level)
         if self.house:
             self.house.draw(layer, self.t)
+        if self.dig_site:
+            self.dig_site.draw(layer, self.t)
         if self.boulders:
             self.boulders.draw(layer)
         for chest in self.chests:

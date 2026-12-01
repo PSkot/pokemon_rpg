@@ -253,6 +253,11 @@ SPECIES.update({
     "magmar": _animated("magmar", "Magmar", (65, 95, 57, 93, 85), ("fire",), exp=167, hit=4),
     "pinsir": _animated("pinsir", "Pinsir", (65, 125, 100, 85, 55), ('bug',), exp=200, hit=4),
     "tangela": _animated("tangela", "Tangela", (65, 55, 115, 60, 100), ("grass",), exp=166, hit=4),
+    # (the fossils, revived at the Cinnabar Lab)
+    "omanyte": _placeholder("138_omanyte", "Omanyte", (35, 40, 100, 35, 90), ("rock", "water"), exp=120),
+    "omastar": _placeholder("139_omastar", "Omastar", (70, 60, 125, 55, 115), ("rock", "water"), exp=199),
+    "kabuto": _placeholder("140_kabuto", "Kabuto", (30, 80, 90, 55, 45), ("rock", "water"), exp=119),
+    "kabutops": _placeholder("141_kabutops", "Kabutops", (60, 115, 105, 80, 70), ("rock", "water"), exp=201),
     # (Cinnabar Island's: the Pokémon Mansion's Fire Pokémon)
     "vulpix": _animated("vulpix", "Vulpix", (38, 41, 40, 65, 65), ("fire",), exp=63, hit=5),
     "ninetales": _placeholder("038_ninetales", "Ninetales", (73, 76, 75, 100, 100), ("fire",), exp=178),

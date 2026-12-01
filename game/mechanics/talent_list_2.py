@@ -1,7 +1,7 @@
 """The own talents of the lines added later (see talent_list.py): Koffing,
 Grimer, Dratini, Aerodactyl, Magikarp, Lapras, Gastly, Cubone, Chansey,
 Scyther, Kangaskhan, Tauros, Rhyhorn, Exeggcute, Hitmonlee, Hitmonchan,
-Mr. Mime, Jynx, Electabuzz, Magmar, Pinsir, Tangela, Seel, Slowpoke, Krabby, Articuno, Vulpix and Ponyta. Their trees reuse
+Mr. Mime, Jynx, Electabuzz, Magmar, Pinsir, Tangela, Seel, Slowpoke, Krabby, Articuno, Vulpix, Ponyta, Omanyte and Kabuto. Their trees reuse
 the shared talents (and a few other lines' own) where they fit."""
 
 from .talent_core import _t
@@ -280,4 +280,17 @@ MORE_TALENTS = [
        ("Stomp", {"spread": True, "spread_share": 0.5})),
     _t("Flame Charge", "own", "Stomp becomes a Fire move (with STAB).", ("Stomp", {"type": "fire"})),
     _t("Gallop", "own", "Each Fire move in a row deals 20% more than the last, up to +60%.", streak__fire=0.2),
+    # Omanyte: a spiral shell from long ago.
+    _t("Spiral Drill", "own", "Horn Attack becomes a Rock move (with STAB).", ("Horn Attack", {"type": "rock"})),
+    _t("Ancient Shell", "own", "The first hit the user takes in each battle deals no damage.", sturdy=1.0),
+    _t("Spike Volley", "own", "Spike Cannon hits every enemy, the others at 60% damage.",
+       ("Spike Cannon", {"spread": True, "spread_share": 0.6})),
+    _t("Living Fossil", "own", "The user's Rock and Water moves deal 25% more.",
+       ("type:rock", {"scale": 0.25}), ("type:water", {"scale": 0.25})),
+    # Kabuto: an ancient hunter of the shallows.
+    _t("Draining Shell", "own", "Absorb hits harder: 60 power.", ("Absorb", {"power": 60})),
+    _t("Scythe Storm", "own", "Slash hits every enemy, the others at 50% damage.",
+       ("Slash", {"spread": True, "spread_share": 0.5})),
+    _t("Razor Tide", "own", "Slash and Hydro Pump deal 30% more.", ("Slash", {"scale": 0.3}),
+       ("Hydro Pump", {"scale": 0.3})),
 ]

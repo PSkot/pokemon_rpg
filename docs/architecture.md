@@ -566,7 +566,13 @@ you are working on.
   `solve` (a 0-1 BFS over (room, place, which gates are open)); the trip's
   gate state is `Instance.rooms["statues"]`; `scenes/mansion.StatueHouse`
   carves shut gates as SOLID columns and draws them (props
-  `mansion_statue.png`, `mansion_journal.png`).
+  `mansion_statue.png`, `mansion_journal.png`). Fossils (`world/fossils.py`: what a trip's dig
+  site holds, `give`, `revive` at the Lab, hooked into `TownScene` before
+  the quest visit): `scenes/dig.DigSite` is the glinting rock on a cave
+  map (`OverworldScene.dig_site`, dug: `Instance.rooms["dig"]`),
+  `Dig` the dig's rules and `DigScene` its screen (props `dig_site.png`,
+  `helix_fossil.png`, `dome_fossil.png`, `old_amber.png`); quest step kind
+  "dig" (`quests.dug`).
 - The skate road (`Theme.skate`): `level._downhill` steps the ground down
   to the right; `Player.skating` gives the player momentum (`vx`, 1-tile
   steps are ramps) and draws a board under it (`tileset.draw_skateboard`,

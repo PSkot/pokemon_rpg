@@ -900,6 +900,48 @@ Paths: **Serpent** (wrap, Leer and Thunder Wave: binding and stopping enemies); 
 | 11 | 60 | **Dragon Coil** *(needs 4)*: Wrap hits every enemy. *(**own**)* | **Draco Meteor** *(needs 4)*: Hyper Beam becomes a Dragon move. *(**own**)* | **Dragon Wings** *(needs 4)*: Wing Attack hits harder: 70 power, and hits every enemy, the others at 50% damage. *(**own**)* |
 | 12 | 75 | **Thunder Cloud** *(needs 6)*: At the start of each battle, each enemy has a 30% chance to be paralyzed. *(**own**)* | **Dragon Rush** *(needs 6)*: Each Normal or Dragon move in a row deals 30% more than the last, up to +90%. *(**own**)* | **Sky Sovereign** *(needs 6)*: Wing Attack and Hyper Beam deal 30% more. *(**own**)* |
 
+### Omanyte → Omastar
+
+Moves: Water Gun, Withdraw, Rock Throw 20, Horn Attack 34, Leer 39, Spike Cannon 44 (Omastar), Rock Slide 48, Hydro Pump 53.
+
+Paths: **Spiral** (horn Attack, Spike Cannon and Rock moves: piercing spikes); **Shell** (withdraw and an ancient shell: taking the hits); **Tide** (water Gun and Hydro Pump: Water damage).
+
+| Tier | Lv | Spiral | Shell | Tide |
+| --- | --- | --- | --- | --- |
+| 1 | 6 | **Sure Aim**: Rock Throw never misses. *(Rock Throw)* | **Shell Shield**: Withdraw also halves the damage the user takes for 2 rounds. *(Withdraw)* | **Pressure Jet**: Water Gun hits harder: 60 power. *(Water Gun)* |
+| 2 | 10 | **Gore**: Horn Attack has a high critical-hit ratio. *(Horn Attack)* | **Sturdy**: The first hit the user takes in each battle deals 35% less damage. *(Any)* | **Splash Strike**: The basic attack becomes a Water move (with STAB). *(Water)* |
+| 3 | 14 | **Rock Barrage**: Rock Throw hits every enemy, the others at 50% damage. *(Rock Throw)* | **Rough Shell**: Whoever hits the user loses 1/16 of its max HP. *(Water)* | **Torrent**: Below 1/3 HP, the user's Water moves deal 1.5× damage. *(Water)* |
+| 4 | 18 | **Spiral Drill**: Horn Attack becomes a Rock move (with STAB). *(**own**)* | **Turtle Wall**: Withdraw works on the whole party. *(Withdraw)* | **Rising Tide**: Each Water move in a row deals 20% more than the last, up to +60%. Any other move starts it over. *(Water)* |
+| 5 | 22 | **Piercing Horn**: Horn Attack also hits one enemy next to the target, at half damage. *(Horn Attack)* | **Iron Turtle**: The first hit the user takes in each battle deals no damage, and Withdraw heals the user 1/4 of its max HP. *(Withdraw)* | **Undertow**: The user's Water moves have a 20% chance to lower the target's Speed 1 stage. *(Water)* |
+| 6 | 27 | **Sharp Rocks**: The user's Rock moves are 4× as likely to be critical hits. *(Rock)* | **Ancient Shell**: The first hit the user takes in each battle deals no damage. *(**own**)* | **Geyser**: Hydro Pump hits every enemy, the others at 50% damage. *(Hydro Pump)* |
+| 7 | 32 | **Rockfall**: The user's Rock moves have a 30% chance to make the target flinch. *(Rock)* | **Guardian**: Once a battle, a partner that would faint keeps 1 HP instead. *(Any)* | **Rain Dish**: Knocking an enemy out with a Water move heals the user 1/4 of its max HP. *(Water)* |
+| 8 | 38 | **Spike Volley**: Spike Cannon hits every enemy, the others at 60% damage. *(**own**)* | **Second Wind**: Once a battle, ending a round below 1/3 HP heals the user 1/4 of its max HP. *(Any)* | **Hydro Cannon**: Hydro Pump never misses. *(Hydro Pump)* |
+| 9 | 44 | **Stone Edge**: The user's Rock moves have +30% critical-hit chance on a target below half HP. *(Rock)* | **Resilience**: At the end of each round, the user has a 30% chance to shake off its status. *(Any)* | **Splash Zone**: The user's Water moves also hit one enemy next to the target, at half damage. *(Water)* |
+| 10 | 50 | **Megahorn**: Horn Attack hits much harder: 100 power. *(Horn Attack)* | **Fortress**: While the user stands, the whole party takes 25% less damage. *(Any)* | **Tidal Force**: The user's Water moves have +30% critical-hit chance on a target below half HP. *(Water)* |
+| 11 | 60 | **Landslide** *(needs 4)*: Below 1/3 HP, the user's Rock moves deal 1.5× damage. *(Rock)* | **Unbreakable** *(needs 4)*: A hit that would knock the user out has a 50% chance to leave it 1 HP. *(Any)* | **Tsunami** *(needs 4)*: Hydro Pump hits every enemy at full damage. *(Hydro Pump)* |
+| 12 | 75 | **Living Fossil** *(needs 6)*: The user's Rock and Water moves deal 25% more. *(**own**)* | **Bulwark Stance** *(needs 6)*: While the user stands, the whole party takes 15% less damage. *(Any)* | **Hydration** *(needs 6)*: At the end of each round, the user has a 30% chance to wash off its status. *(Water)* |
+
+### Kabuto → Kabutops
+
+Moves: Scratch, Harden, Rock Throw 20, Absorb 34, Slash 39, Leer 44, Rock Slide 46, Hydro Pump 49.
+
+Paths: **Scythe** (scratch and Slash: sharp claws, then scythes); **Carapace** (harden and a hard dome: taking the hits); **Drain** (absorb and Hydro Pump: draining, and Water damage).
+
+| Tier | Lv | Scythe | Carapace | Drain |
+| --- | --- | --- | --- | --- |
+| 1 | 6 | **Sharp Claws**: Scratch is 4× as likely to be a critical hit. *(Scratch)* | **Iron Shell**: Harden also halves the damage the user takes for 2 rounds. *(Harden)* | **Pressure Jet**: Water Gun hits harder: 60 power. *(Water Gun)* |
+| 2 | 10 | **Rend**: Slash wounds the target: 1/12 of its max HP each round, for 3 rounds. *(Slash)* | **Sturdy**: The first hit the user takes in each battle deals 35% less damage. *(Any)* | **Root Drink**: Absorb hits harder: 40 power. *(Absorb)* |
+| 3 | 14 | **Sweeping Claw**: Slash hits every enemy, the others at 50% damage. *(Slash)* | **Shell Wall**: Harden works on the whole party. *(Harden)* | **Splash Strike**: The basic attack becomes a Water move (with STAB). *(Water)* |
+| 4 | 18 | **Rock Barrage**: Rock Throw hits every enemy, the others at 50% damage. *(Rock Throw)* | **Rough Shell**: Whoever hits the user loses 1/16 of its max HP. *(Water)* | **Draining Shell**: Absorb hits harder: 60 power. *(**own**)* |
+| 5 | 22 | **Crush Claw**: Slash has a 30% chance to lower the target's Defense 1 stage. *(Slash)* | **Jagged Hide**: Whoever hits the user loses 1/16 of its max HP. *(Rock)* | **Sap**: Absorb heals the user all the damage it deals (not half). *(Absorb)* |
+| 6 | 27 | **Scythe Storm**: Slash hits every enemy, the others at 50% damage. *(**own**)* | **Guardian**: Once a battle, a partner that would faint keeps 1 HP instead. *(Any)* | **Torrent**: Below 1/3 HP, the user's Water moves deal 1.5× damage. *(Water)* |
+| 7 | 32 | **Rending Claws**: Slash and Fury Swipes wound the target: 1/12 of its max HP each round, for 3 rounds. *(Slash)* | **Solid Rock**: Super-effective hits on the user deal 25% less damage. *(Any)* | **Rising Tide**: Each Water move in a row deals 20% more than the last, up to +60%. Any other move starts it over. *(Water)* |
+| 8 | 38 | **Ambush**: The user's moves deal 30% more to a target that hasn't moved yet this round. *(Any)* | **Second Wind**: Once a battle, ending a round below 1/3 HP heals the user 1/4 of its max HP. *(Any)* | **Hydro Cannon**: Hydro Pump never misses. *(Hydro Pump)* |
+| 9 | 44 | **Sniper**: The user's critical hits deal double damage (not 1.5×). *(**own**)* | **Fortress**: While the user stands, the whole party takes 25% less damage. *(Any)* | **Undertow**: The user's Water moves have a 20% chance to lower the target's Speed 1 stage. *(Water)* |
+| 10 | 50 | **Apex Predator**: The user's moves have +30% critical-hit chance on a target below 1/3 HP. *(Any)* | **Resilience**: At the end of each round, the user has a 30% chance to shake off its status. *(Any)* | **Geyser**: Hydro Pump hits every enemy, the others at 50% damage. *(Hydro Pump)* |
+| 11 | 60 | **Stone Edge** *(needs 4)*: The user's Rock moves have +30% critical-hit chance on a target below half HP. *(Rock)* | **Unbreakable** *(needs 4)*: A hit that would knock the user out has a 50% chance to leave it 1 HP. *(Any)* | **Tsunami** *(needs 4)*: Hydro Pump hits every enemy at full damage. *(Hydro Pump)* |
+| 12 | 75 | **Razor Tide** *(needs 6)*: Slash and Hydro Pump deal 30% more. *(**own**)* | **Bulwark Stance** *(needs 6)*: While the user stands, the whole party takes 15% less damage. *(Any)* | **Tidal Force** *(needs 6)*: The user's Water moves have +30% critical-hit chance on a target below half HP. *(Water)* |
+
 ### Aerodactyl
 
 Moves: Wing Attack, Agility, Supersonic 33, Bite 38, Take Down 45, Rock Slide 48, Hyper Beam 54.

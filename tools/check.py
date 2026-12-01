@@ -636,12 +636,96 @@ def check_mansion() -> int:
     return n
 
 
+def check_fossils() -> int:
+    """Fossils: dig sites only with the Excavation Kit, one map a trip; Mt.
+    Moon holds a fossil until both are found; a dig plays out (a wall that
+    gives way, a full dig-out) and draws; the quests run (the Lab's kit, a
+    dig, the revival; the Old Amber); revived fossils join and can evolve."""
+    import random as _random
+    from game.scenes.dig import COLS, ROWS, Dig, DigScene
+    from game.scenes.overworld import OverworldScene
+    from game.engine.scene import Scene
+    from game.world import fossils, quests
+    from game.world.instance import ROUTES, Instance
+    n = 0
+    try:
+        g = new_game()
+        moon = ROUTES["mt_moon_cave"]
+        for seed in range(30):
+            room = fossils.site_map(moon, seed)
+            assert room is not None and not moon.rooms[room].pool, "a site in a bonus room"
+            assert fossils.buried(g, moon.key, seed) in fossils.DUG, "Mt. Moon without a fossil"
+        assert fossils.site_map(ROUTES["route_1"], 1) is None, "a site outside the caves"
+        inst = Instance(moon, "route_4", came_from="mt_moon", seed=3)
+        inst.index = fossils.site_map(moon, 3)
+        assert OverworldScene(inst, g, arrive="x").dig_site is None, "a site without the kit"
+        g.bag.key_items.append(fossils.KIT)
+        scene = OverworldScene(inst, g, arrive="x")
+        assert scene.dig_site, "no site with the kit"
+        frame(scene)
+        n += 1
+        # The dig: a wall that gives way ends it; digging everything out ends it with all found.
+        d = Dig([("Helix Fossil", "fossil"), ("Ruby", "gem")], _random.Random(1))
+        while not d.over:
+            d.hit(0, 0, "hammer")
+        assert d.wall == 0 and not d.found, "the wall"
+        d = Dig([("Helix Fossil", "fossil"), ("2 Crystal", "material")], _random.Random(2))
+        d.wall = 10 ** 6
+        for r in range(ROWS):
+            for c in range(COLS):
+                for _ in range(3):
+                    d.hit(c, r, "pick")
+        assert d.over and len(d.found) == 2, "digging it all out"
+        got = []
+        dig = DigScene(Scene(), [("Dome Fossil", "fossil"), ("Jade", "gem")], got.extend, seed=4)
+        for col in range(COLS):
+            dig._hit(col, 3)
+            dig.update(DT)
+            frame(dig)
+        dig.dig.over = True
+        dig.tap((10, 10), False)
+        assert dig.next_scene is not None, "back to the map"
+        n += 1
+        # The quests: the Lab hands over the kit, a dig moves it on, the Lab revives.
+        g = new_game()
+        g.quests["cinnabar"] = len(quests.QUESTS["cinnabar"].steps)
+        quests.catch_up(g)
+        g.quests.setdefault("fossils", 0)
+        quests.visit(g, *fossils.LAB)
+        assert fossils.KIT in g.bag.key_items, "the kit"
+        fossils.give(g, ["Helix Fossil", "Quartz", "2 Crystal"])
+        assert g.bag.gems["Quartz"] == 1 and g.bag.materials["Crystal"] == 2, "treasure"
+        quests.dug(g)
+        assert quests.step(g, "fossils") == 2, "dug"
+        before = len(g.party) + len(g.reserve)
+        lines = fossils.revive(g, quests.active_limit(g))
+        quests.visit(g, *fossils.LAB)
+        assert quests.is_done(g, "fossils") and lines, "revived"
+        joined = (g.party + g.reserve)[-1]
+        assert len(g.party) + len(g.reserve) == before + 1 and joined.species.key == "omanyte", "Omanyte joined"
+        assert "Helix Fossil" not in g.bag.key_items and fossils.found(g, "Helix Fossil"), "used up, found"
+        assert quests.can_evolve(g, joined), "a fossil evolves without a quest"
+        for seed in range(20):  # the Helix found: Mt. Moon holds the Dome
+            assert fossils.buried(g, moon.key, seed) == "Dome Fossil", "the other fossil"
+        fossils.take(g, "Dome Fossil")
+        assert all(fossils.buried(g, moon.key, s) == "" for s in range(20)), "both found: treasure"
+        g.quests["old_amber"] = 1  # (its Onix beaten)
+        quests.talk(g, "pewter_geodude")
+        assert "Old Amber" in g.bag.key_items, "the Old Amber"
+        fossils.revive(g, 1)
+        assert (g.party + g.reserve)[-1].species.key == "aerodactyl", "Aerodactyl"
+        n += 1
+    except Exception:
+        fail("fossils")
+    return n
+
+
 SECTIONS = {
     "imports": check_imports, "places": check_places, "quests": check_quests, "saves": check_saves,
     "items": check_items, "moves": check_moves, "battles": check_battles, "safari": check_safari,
     "puzzles": check_puzzles, "packs": check_packs, "swaps": check_swaps,
     "surf": check_surf, "seafoam": check_seafoam, "cinnabar": check_cinnabar,
-    "mansion": check_mansion,
+    "mansion": check_mansion, "fossils": check_fossils,
 }
 SLOW = {"moves", "battles"}
 

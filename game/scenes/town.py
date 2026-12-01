@@ -28,6 +28,7 @@ from ..world.level import TILE
 from ..world.player import FOOT_SINK
 from ..world.progress import Game
 from ..mechanics.pokemon import SPECIES, animations
+from ..world import fossils
 from ..world.towns import TOWNS, Building, Folk, Town, building_mid
 from . import quest_ui
 from .mart import MartScene
@@ -276,7 +277,11 @@ class TownScene(MapScene):
             self.next_scene = Transition(self, first_map, flashes=0)
             return
         if building:
+            revived = []  # the Cinnabar Lab brings any fossils back to life first (world/fossils.py)
+            if (self.town.key, building.name) == fossils.LAB:
+                revived = fossils.revive(self.game, quests.active_limit(self.game))
             event = quests.visit(self.game, self.town.key, building.name)
+            event.dialogue[:0] = revived
             if event:
                 self.show_event(event)
                 saves.autosave(self)

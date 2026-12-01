@@ -237,6 +237,11 @@ def reach(game, town: str) -> Event:
     return event
 
 
+def dug(game) -> Event:
+    """A fossil was dug up (scenes/dig.py)."""
+    return _advance_where(game, lambda s: s.kind == "dig")
+
+
 def cleared(game, route: str) -> Event:
     """The player walked `route` through, out at its far end."""
     return _advance_where(game, lambda s: s.kind == "clear" and s.target == route)
@@ -303,8 +308,16 @@ def hand_in(game) -> Event:
 _EVOLUTION_QUESTS = {s.target: q.key for q in QUESTS.values() for s in q.steps if s.kind == "evolve"}
 
 
+# Lines that evolve by level without a quest: the revived fossils (they join
+# at Lv55, past Gen 1's Lv40).
+FREE_EVOLUTIONS = frozenset({"omanyte", "kabuto"})
+
+
 def evolution_unlocked(game, species: str) -> bool:
-    """Whether `species` (a key) evolves by level: its evolution quest is done."""
+    """Whether `species` (a key) evolves by level: its evolution quest is
+    done (or it needs none, `FREE_EVOLUTIONS`)."""
+    if species in FREE_EVOLUTIONS:
+        return True
     key = _EVOLUTION_QUESTS.get(species)
     return bool(key) and is_done(game, key)
 

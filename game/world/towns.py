@@ -679,8 +679,8 @@ TOWNS = {t.key: t for t in [
         Building("Pokémon Center", (FUNCTIONAL, 0), 6),
         Building("Poké Mart", (FUNCTIONAL, 2), 17, inside="mart"),
         Building("Pokémon Lab", (CINNABAR_LAB, 0), 31,
-                 note="The Pokémon Lab. A sign: \"Fossil research in progress. Please do not disturb the "
-                      "scientists.\" Nobody answers."),
+                 note="The Pokémon Lab. A scientist peers up from a microscope: \"Found any fossils? Glinting "
+                      "rocks, in old caves. Bring them here!\""),
         Building("Pokémon Mansion", (POKEMON_MANSION, 0), 47,
                  note="The Pokémon Mansion. Burnt out years ago. Something moves behind the windows."),
         Building("Cinnabar Gym", (FUNCTIONAL, 1), 68,

@@ -115,6 +115,9 @@ unlocks the evolution** (see `quests.md`, *Evolution quests*). Without its
 quest, a line doesn't evolve, whatever its level (`quests.md` lists the
 lines that have one, e.g. Oddish → Gloom and Bellsprout → Weepinbell);
 Pokémon already evolved stay as they are. Trade evolutions aren't in yet; stone evolutions are below.
+The revived fossils (Omanyte, Kabuto: `quests.FREE_EVOLUTIONS`) need no
+quest: they join at Lv55, past Gen 1's Lv40, and evolve like an unlocked
+line.
 
 - **First time (the quest):** with the quest's item, a party member of
   that species at or above the evolution level shows "Evolve!" on the
@@ -988,6 +991,36 @@ then Up at him opens his menu:
 | Vermilion City | 22–26 | Common 50%, Uncommon 45%, Rare 5% | Common ₽2,150–2,400, Uncommon ₽5,350–6,000, Rare ₽12,800–14,400 |
 | Fuchsia City | 42–46 | Common 20%, Uncommon 45%, Rare 35% | (as the formula above) |
 | Cinnabar Island | 56–60 | Uncommon 30%, Rare 55%, Epic 15% | (as the formula above) |
+
+---
+
+## Fossils
+
+`game/world/fossils.py`, `game/scenes/dig.py` (`Dig`, `DigScene`,
+`DigSite`)
+
+- **Dig sites:** with the **Excavation Kit** (quest *Ancient Pokémon*), one
+  map of each trip through Mt. Moon, Rock Tunnel, Diglett's Cave and the
+  Seafoam Islands (not a bonus room) has a glinting rock (`site_map`, from
+  the trip's seed), on a Poké Ball's spot (that ball is gone) at least 5
+  tiles from stairs and Pokémon. Dug once a trip.
+- **What's buried** (`things`): a fossil and a gem beside it, or a gem and
+  materials (2 Crystal, 4 Alloy or 1 Ether). A fossil is there while the
+  Helix or Dome Fossil is still to be found: always in Mt. Moon, 35% of the
+  time in the other caves (`SITES`); either one first, then the other. Gems:
+  Quartz 30, Jade 30, Sapphire 20, Ruby 15, Diamond 5 (weights).
+- **The dig:** a rock face of 13×7 cells, each 1–3 layers of rock (a
+  quarter 1, half 2, a quarter 3). The **pick** takes a layer off one cell
+  and costs the wall 2; the **hammer** takes 2 off a cell and 1 off the four
+  beside it, and costs 5. The wall starts at 100. The dig ends when
+  everything buried is bare, or the wall gives way: only what's fully laid
+  bare is kept. (A player who hammers until something shows, then picks
+  along it, gets the fossil about 85% of the time.) A fossil left in the
+  rock is there again on the next trip.
+- **Reviving:** Up at the Cinnabar Lab revives every fossil carried: Helix
+  Fossil → **Omanyte**, Dome Fossil → **Kabuto**, Old Amber →
+  **Aerodactyl**, each at **Lv55** (`REVIVE_LEVEL`), into the party if
+  there's room, else the reserve. Each fossil is found once.
 
 ---
 

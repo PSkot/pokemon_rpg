@@ -1453,6 +1453,49 @@ QUESTS = {q.key: q for q in [
         done_dialogue=(("", "Somewhere in the Mansion, a scientist's diary told of a Pokémon called Mewtwo. "
                             "Made, not born... and far too strong to hold."),),
     ),
+    # Fossils (world/fossils.py): the Cinnabar Lab's scientist hands over an
+    # Excavation Kit; glinting rocks turn up in old caves (Mt. Moon always
+    # holds a fossil); the Lab revives what's dug up.
+    Quest(
+        "fossils", "Ancient Pokémon",
+        "The Pokémon Lab on Cinnabar Island can bring Pokémon from ancient times back to life, from their "
+        "fossils. Its scientists need someone to dig some up.",
+        requires=("cinnabar",),
+        steps=(Step("visit", "Pokémon Lab", "Visit the Pokémon Lab on Cinnabar Island", town="cinnabar",
+                    dialogue=(("Scientist", "A visitor! Do you know what we do here? We bring ancient Pokémon "
+                                            "back to life, from their fossils!"),
+                              ("Scientist", "Only, we've run out of fossils. Mt. Moon is full of them, they "
+                                            "say. Here: take my Excavation Kit."),
+                              ("", "You received the Excavation Kit!"),
+                              ("Scientist", "Look for rocks that glint, in caves you've been through. Dig "
+                                            "carefully: hit the rock too hard and the wall gives way!")),
+                    gives=("Excavation Kit",)),
+               Step("dig", "", "Dig up a fossil: look for a glinting rock in Mt. Moon (or other old caves)"),
+               Step("visit", "Pokémon Lab", "Bring the fossil to the Pokémon Lab (Cinnabar Island)",
+                    town="cinnabar",
+                    dialogue=(("Scientist", "Wonderful! There are more fossils out there. Bring me any you "
+                                            "find, and I'll revive them too."),))),
+        money=3000, xp=2800,
+        rewards=(("medicine", "Hyper Potion", 2), ("medicine", "Max Potion", 1), ("gear", None, "Rare", 58)),
+    ),
+    # The Old Amber, from Pewter's Geodude (the museum's): Onix have been
+    # gnawing at its walls.
+    Quest(
+        "old_amber", "The Old Amber",
+        "Pewter's Geodude looks after the museum's back room. Wild Onix keep tunnelling in after its rocks.",
+        giver="pewter_geodude", requires=("fossils",),
+        offer=(("Geodude", "Grr! You're the one digging up fossils? Then you'll like this: the museum has a "
+                           "chunk of amber with something ancient inside."),
+               ("Geodude", "But Onix from Rock Tunnel keep gnawing through the walls to get at the rocks. Teach "
+                           "five of them a lesson, and the amber's yours!")),
+        steps=(hunt("onix", 5, "Rock Tunnel"),
+               Step("talk", "pewter_geodude", "Tell Pewter's Geodude the Onix are dealt with",
+                    dialogue=(("Geodude", "Five Onix! That'll keep them out. Here, the Old Amber. Take it to "
+                                          "the Cinnabar Lab!"),
+                              ("", "You received the Old Amber!")),
+                    gives=("Old Amber",))),
+        money=1500, xp=1400,
+    ),
     # The Fighting Dojo, as in Red/Blue: its master is back from Silph Co.
     # and taking challengers. Beat him, and Hitmonlee or Hitmonchan joins.
     Quest(
