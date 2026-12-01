@@ -549,8 +549,8 @@ you are working on.
 - The sea routes (`world/sea_routes.py`, joining `ROUTES` from the end of
   instance.py like the Battle Tower): Route 19, Route 20 (theme
   `ROUTE_20`, Route 20 stop → town "seafoam") and the Seafoam Islands
-  (route "seafoam_islands", theme `SEAFOAM`: an icy cave drawn in code,
-  `tileset._icicle`/`_ice`), a dungeon whose `towns` are both "seafoam":
+  (route "seafoam_islands", theme `SEAFOAM`: an icy cave, painted
+  `walls/` and `backdrops/seafoam.png`, `tileset._icicle`/`_ice`), a dungeon whose `towns` are both "seafoam":
   its deepest room's doorway comes back out at the stop it was entered
   from. `Instance.through` says which doorway walks a dungeon through
   (`Game.cleared`, quest step "clear"): its far end, or for one like this
@@ -852,7 +852,7 @@ you are working on.
   320×132 Pixellab paintings drawn 2× over the battle area (meadow, forest,
   route_3, pewter_gym, mt_moon, cerulean_gym, underground, ss_anne,
   vermilion_gym, digletts_cave, rock_tunnel, celadon_gym, fuchsia_gym,
-  silph_co, silph_office, saffron_gym, fighting_dojo, tower_1..5; underground and ss_anne shifted up 14 px, their floor extended), their ground starting high enough for the
+  silph_co, silph_office, saffron_gym, fighting_dojo, seafoam, tower_1..5; underground and ss_anne shifted up 14 px, their floor extended), their ground starting high enough for the
   back row (about 40% down: a map's side-view wall art won't do, the
   Pokémon would float in front of it); a theme without one would be drawn in code from the
   `Backdrop` colours.
@@ -870,7 +870,7 @@ you are working on.
   the title and save line readable).
 - Cave walls (`assets/sprites/pixellab/walls/`, `CaveLook.wall`): 320×180
   paintings of Mt. Moon's, the Pewter Gym's, the Cerulean Gym's, the
-  Underground Path's, the S.S. Anne's, the Vermilion Gym's, Diglett's Cave's, Rock Tunnel's, the Celadon Gym's and the Battle Tower's far wall, drawn 2×,
+  Underground Path's, the S.S. Anne's, the Vermilion Gym's, Diglett's Cave's, Rock Tunnel's, the Celadon Gym's, the Seafoam Islands' (cropped of PixelLab's black bars, stretched back to 180 px tall) and the Battle Tower's far wall, drawn 2×,
   mirrored every other copy, dimmed (`dim`); the code-drawn rock in front
   stays (`near_rocks`, off in the gym).
 - `assets/sprites/pokemon_icons/` holds reference icons. Species without a

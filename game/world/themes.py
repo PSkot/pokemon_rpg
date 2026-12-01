@@ -525,8 +525,8 @@ ROUTE_20 = replace(SEA, key="route_20", name="Route 20", pool=tuple(
 
 # The Seafoam Islands: ice caves under the sea's islands (Gen 1's Seel,
 # Slowpoke, Krabby, Shellder and their evolutions, Zubat and Golbat),
-# frosted rock, icicles and ice crystals, a cold blue far wall drawn in
-# code (`tileset._ice`, `_icicle`).
+# frosted rock, icicles and ice crystals (`tileset._ice`, `_icicle`), a
+# painted far wall of icy pillars and battle backdrop (`seafoam.png`).
 SEAFOAM = Theme(
     "seafoam", "Seafoam Islands",
     Palette(fill=(112, 140, 170), fill_dark=(78, 102, 132), fill_light=(150, 180, 206),
@@ -543,14 +543,15 @@ SEAFOAM = Theme(
         PoolEntry("slowbro", 5, (56, 58)),
         PoolEntry("kingler", 5, (56, 58)),
     ),
-    backdrop=Backdrop(sky_top=(20, 36, 64), sky_bottom=(70, 108, 150), hills=((96, 130, 166), (84, 118, 154)),
+    backdrop=Backdrop(art="seafoam.png", sky_top=(20, 36, 64), sky_bottom=(70, 108, 150),
+                      hills=((96, 130, 166), (84, 118, 154)),
                       field_far=(190, 216, 236), field_near=(160, 192, 220), stripe=(176, 206, 230),
                       shadow=(92, 120, 150)),
     group_sizes=((1, 45), (2, 40), (3, 15)),
     ceiling=True,
     art="cave",
     cave=CaveLook(sky_top=(10, 20, 40), sky_bottom=(44, 78, 118), far_rock=(30, 52, 84), near_rock=(52, 84, 122),
-                  glow=((110, 170, 220), (220, 246, 255))),
+                  glow=((110, 170, 220), (220, 246, 255)), wall="seafoam.png", dim=60),
     doorway="doorway_cave",
 )
 
