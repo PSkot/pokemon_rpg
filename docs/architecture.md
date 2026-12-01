@@ -867,7 +867,7 @@ you are working on.
   320×132 Pixellab paintings drawn 2× over the battle area (meadow, forest,
   route_3, pewter_gym, mt_moon, cerulean_gym, underground, ss_anne,
   vermilion_gym, digletts_cave, rock_tunnel, celadon_gym, fuchsia_gym,
-  silph_co, silph_office, saffron_gym, fighting_dojo, seafoam, tower_1..5; underground and ss_anne shifted up 14 px, their floor extended; seafoam shifted up 18 px, its nearest floor stretched to fill), their ground starting high enough for the
+  silph_co, silph_office, saffron_gym, fighting_dojo, seafoam, tower_1..5; underground and ss_anne shifted up 14 px, their floor extended; seafoam shifted up 18 px, its nearest floor stretched to fill; likewise pokemon_mansion 14 px, saffron_gym 18, silph_office 9, vermilion_gym and tower_3 6: the floor starts by about row 74, above the back row's feet at row 79), their ground starting high enough for the
   back row (about 40% down: a map's side-view wall art won't do, the
   Pokémon would float in front of it); a theme without one would be drawn in code from the
   `Backdrop` colours.
