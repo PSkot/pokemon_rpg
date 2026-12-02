@@ -220,7 +220,7 @@ SPECIES.update({
     "victreebel": _animated("victreebel", "Victreebel", (80, 105, 65, 70, 100), ("grass", "poison"), exp=191, hit=5),
     "parasect": _animated("parasect", "Parasect", (60, 95, 80, 30, 80), ("bug", "grass"), exp=128, hit=4),
     "tentacruel": _placeholder("073_tentacruel", "Tentacruel", (80, 70, 65, 100, 120), ('water', 'poison'), exp=205),
-    "arcanine": _placeholder("059_arcanine", "Arcanine", (90, 110, 80, 95, 80), ('fire',), exp=213),
+    "arcanine": _animated("arcanine", "Arcanine", (90, 110, 80, 95, 80), ("fire",), exp=213, hit=4),
     "wigglytuff": _animated("wigglytuff", "Wigglytuff", (140, 70, 45, 45, 50), ("normal",), exp=109, hit=5),
     "clefable": _animated("clefable", "Clefable", (95, 70, 73, 60, 85), ("normal",), exp=129, hit=5),
     "hypno": _animated("hypno", "Hypno", (85, 73, 70, 67, 115), ("psychic",), exp=165, hit=4),
@@ -262,7 +262,7 @@ SPECIES.update({
     "vulpix": _animated("vulpix", "Vulpix", (38, 41, 40, 65, 65), ("fire",), exp=63, hit=5),
     "ninetales": _placeholder("038_ninetales", "Ninetales", (73, 76, 75, 100, 100), ("fire",), exp=178),
     "ponyta": _animated("ponyta", "Ponyta", (50, 85, 55, 90, 65), ("fire",), exp=152, hit=5),
-    "rapidash": _placeholder("078_rapidash", "Rapidash", (65, 100, 70, 105, 80), ("fire",), exp=192),
+    "rapidash": _animated("rapidash", "Rapidash", (65, 100, 70, 105, 80), ("fire",), exp=192, hit=5),
     # (the Seafoam Islands')
     "seel": _animated("seel", "Seel", (65, 45, 55, 45, 70), ("water",), exp=100, hit=3),
     "dewgong": _animated("dewgong", "Dewgong", (90, 70, 80, 70, 95), ("water", "ice"), exp=176, hit=3),

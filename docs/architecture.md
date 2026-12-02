@@ -853,7 +853,8 @@ you are working on.
   ending on the base; specks under 5 px cleared; Muk's run row is its walk, its jump squash and
   stretch frames); and the fossils, Omanyte (36), Omastar (48), Kabuto (36), Kabutops (56) and
   Aerodactyl (64) (Shellder, Kingler or Pidgeot as style reference; pixminimax rows ending on the
-  base; Muk's jump row's hat anchors set by hand); Goldeen's, Butterfree's, Raticate's and Nidorino's bases were mirrored, as
+  base; Muk's jump row's hat anchors set by hand); and Blaine's Arcanine (56; its base mirrored to face right, as its
+  candidates faced left) and Rapidash (56), Growlithe and Ponyta as style references; Goldeen's, Butterfree's, Raticate's and Nidorino's bases were mirrored, as
   their candidates faced left; Graveler's whole sheet was mirrored afterwards, as it
   faced left). Placeholder quality: likely to be redone.
 - On maps, every species' sprite is drawn 3 px into the ground like the

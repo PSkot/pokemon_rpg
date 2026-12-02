@@ -60,6 +60,7 @@ REFS = {
     "kingler": (33, 42), "articuno": (45, 23),
     "vulpix": (40, 39), "ponyta": (42, 35), "magmar": (35, 24), "muk": (37, 28),
     "omanyte": (33, 42), "omastar": (31, 38), "kabuto": (30, 46), "kabutops": (34, 21), "aerodactyl": (23, 30),
+    "rapidash": (43, 28), "arcanine": (43, 27),
 }
 
 # Hat size, relative to Bulbasaur's head (about 18 px across).
@@ -90,6 +91,7 @@ SCALES = {
     "seel": 0.65, "dewgong": 0.7, "slowpoke": 0.7, "slowbro": 0.75, "krabby": 0.6, "kingler": 0.75, "articuno": 0.7,
     "vulpix": 0.6, "ponyta": 0.65, "magmar": 0.75, "muk": 0.8,
     "omanyte": 0.6, "omastar": 0.7, "kabuto": 0.6, "kabutops": 0.75, "aerodactyl": 0.75,
+    "rapidash": 0.7, "arcanine": 0.75,
 }
 
 
