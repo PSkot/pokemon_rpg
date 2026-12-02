@@ -260,7 +260,7 @@ SPECIES.update({
     "kabutops": _animated("kabutops", "Kabutops", (60, 115, 105, 80, 70), ("rock", "water"), exp=201, hit=3),
     # (Cinnabar Island's: the Pokémon Mansion's Fire Pokémon)
     "vulpix": _animated("vulpix", "Vulpix", (38, 41, 40, 65, 65), ("fire",), exp=63, hit=5),
-    "ninetales": _placeholder("038_ninetales", "Ninetales", (73, 76, 75, 100, 100), ("fire",), exp=178),
+    "ninetales": _animated("ninetales", "Ninetales", (73, 76, 75, 100, 100), ("fire",), exp=178, hit=3),
     "ponyta": _animated("ponyta", "Ponyta", (50, 85, 55, 90, 65), ("fire",), exp=152, hit=5),
     "rapidash": _animated("rapidash", "Rapidash", (65, 100, 70, 105, 80), ("fire",), exp=192, hit=5),
     # (the Seafoam Islands')
