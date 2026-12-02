@@ -1453,6 +1453,25 @@ QUESTS = {q.key: q for q in [
         done_dialogue=(("", "Somewhere in the Mansion, a scientist's diary told of a Pokémon called Mewtwo. "
                             "Made, not born... and far too strong to hold."),),
     ),
+    # The Cinnabar Gym, as in Red/Blue: the Secret Key opens Blaine's door;
+    # his quiz machines skip the waves of those who answer right.
+    Quest(
+        "volcano_badge", "The Volcano Badge",
+        "The Secret Key fits the Cinnabar Gym's lock. Blaine loves a quiz: answer his machines right and his "
+        "trainees step aside. Answer wrong, and they'll fight. His Flame Circle waits at the end.",
+        requires=("pokemon_mansion",),
+        steps=(Step("defeat", "cinnabar_gym", "Answer Blaine's quiz and defeat his Flame Circle (Cinnabar Gym, "
+                                              "Cinnabar Island)",
+                    dialogue=(("Arcanine", "ROWRRR! ...Hah! Even my flames couldn't burn you out!"),
+                              ("Arcanine", "Blaine always says: a hot head needs a cool mind. You have both. "
+                                           "Blaine wishes you to have the Volcano Badge!"),
+                              ("", "You received the Volcano Badge!")),
+                    takes=("Secret Key",), gives=("Volcano Badge",)),),
+        money=3800, xp=3600,
+        rewards=(("medicine", "Hyper Potion", 3), ("medicine", "Max Potion", 2), ("medicine", "Revive", 2),
+                 ("gear", None, "Epic", 62)),
+        done_dialogue=(("", "Seven badges. Only the Viridian Gym is left..."),),
+    ),
     # Fossils (world/fossils.py): the Cinnabar Lab's scientist hands over an
     # Excavation Kit; glinting rocks turn up in old caves (Mt. Moon always
     # holds a fossil); the Lab revives what's dug up.

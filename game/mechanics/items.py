@@ -652,6 +652,7 @@ KEY_ITEMS = {
     "Rainbow Badge": "The Blossom Troupe's badge, from the Celadon Gym.",
     "Soul Badge": "The Ninja Clan's badge, from the Fuchsia Gym.",
     "Marsh Badge": "The Mind Circle's badge, from the Saffron Gym.",
+    "Volcano Badge": "The Flame Circle's badge, from the Cinnabar Gym.",
     "Leaf Stone": "A stone with a leaf pattern. It evolves Gloom, Weepinbell and Exeggcute. Used up.",
     "Moon Stone": "A stone as black as the night sky, faintly glittering. It evolves Nidorina, Nidorino, "
                   "Clefairy and Jigglypuff. Used up.",

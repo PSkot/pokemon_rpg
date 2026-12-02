@@ -1,6 +1,6 @@
 """Cinnabar Island's places (they join `instance.ROUTES`, imported at the
 end of instance.py): the Pokémon Mansion, Red/Blue's burnt-out house of
-scientists, walked from its building in town.
+scientists, and the Cinnabar Gym, both walked from their buildings in town.
 
 The Mansion is a dungeon of four floors whose gates are swapped by its
 statues (`Room.puzzle` "statues", world/mansion.py has the gates and
@@ -10,8 +10,8 @@ and a back door out to the town.
 """
 
 from ..mechanics.loot import MID_BOSS
-from .instance import ROUTES, Room, Route, Stair, Trainer
-from .themes import POKEMON_MANSION
+from .instance import ROUTES, Room, Route, Stair, Trainer, Wave
+from .themes import CINNABAR_GYM, POKEMON_MANSION
 
 ROUTES.update({r.key: r for r in [
     Route("pokemon_mansion", "Pokémon Mansion", POKEMON_MANSION, maps=4, towns=("cinnabar", "cinnabar"),
@@ -39,4 +39,20 @@ ROUTES.update({r.key: r for r in [
                       2, 50),
               Trainer("mansion_b1f", "Night Shift", (("raticate", 60), ("muk", 60), ("vulpix", 59)), 3, 50),
           )),
+    # The Cinnabar Gym (quest "volcano_badge"), as in Red/Blue: Blaine's
+    # quiz. A quiz machine stands before each of the three waves on the walk
+    # (scenes/quiz.py): a right answer skips its wave. Then Blaine's Flame
+    # Circle, led by a giant Arcanine (Gen 1's Blaine's team).
+    Route("cinnabar_gym", "Cinnabar Gym", CINNABAR_GYM, maps=1, towns=("cinnabar", "cinnabar"), boss=True,
+          boss_group=(("arcanine", 63), ("rapidash", 58), ("ninetales", 57), ("magmar", 57)), boss_scale=2,
+          trainer="Flame Circle", boss_chest="fancy", prize=99, boss_loot=MID_BOSS,
+          waves=(Wave("Hothead Trainees", (("growlithe", 58), ("vulpix", 58), ("ponyta", 58)), 30),
+                 Wave("Fire Breathers", (("magmar", 59), ("charmeleon", 59), ("weezing", 59)), 35),
+                 Wave("Flame Riders", (("rapidash", 60), ("ninetales", 60)), 40)),
+          wave_team=3, wild=False, building="Cinnabar Gym", cols=84, puzzle="quiz",
+          needs=("volcano_badge", "active"),
+          blocked="The Cinnabar Gym's door is locked. A sign: \"Gym Leader: Blaine, the hotheaded quiz master. "
+                  "Lost my key. -B\"",
+          blocked_done="Arcanine: Rrrowf! The Volcano Badge burns bright on you. Blaine says: come back for a "
+                       "rematch quiz anytime... once he's written new questions."),
 ]})

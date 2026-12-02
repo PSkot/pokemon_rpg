@@ -811,6 +811,26 @@ POKEMON_MANSION = Theme(
     built=True,
 )
 
+# The Cinnabar Gym (quest "volcano_badge"): Blaine's hall inside the
+# volcano, basalt and lava (painted wall and backdrop), with his quiz
+# machines on the walk (scenes/quiz.py).
+CINNABAR_GYM = Theme(
+    "cinnabar_gym", "Cinnabar Gym",
+    Palette(fill=(70, 40, 34), fill_dark=(46, 26, 22), fill_light=(100, 58, 46),
+            top=(120, 84, 70), top_dark=(90, 60, 50), top_light=(160, 112, 88),
+            platform=(180, 80, 40), platform_dark=(120, 48, 24), platform_light=(230, 130, 60)),
+    pool=(PoolEntry("growlithe", 1, (60, 62)),),
+    backdrop=Backdrop(art="cinnabar_gym.png", sky_top=(40, 16, 12), sky_bottom=(110, 40, 20),
+                      hills=((70, 30, 20), (60, 26, 18)), field_far=(110, 70, 56), field_near=(90, 56, 44),
+                      stripe=(100, 62, 50), shadow=(50, 26, 20)),
+    ceiling=True,
+    art="cave",
+    cave=CaveLook(sky_top=(36, 14, 10), sky_bottom=(100, 38, 20), far_rock=(60, 28, 20), near_rock=(70, 34, 24),
+                  glow=None, wall="cinnabar_gym.png", dim=20, near_rocks=False),
+    doorway="",
+    built=True,
+)
+
 # Lavender Town's Pokémon Tower: a hall of graves, seven floors high: dim
 # violet stone, candles and gravestones (painted wall and backdrop). Its
 # ghosts (Gastly, Haunter) and the Cubone that mourn there.

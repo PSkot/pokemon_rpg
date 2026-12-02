@@ -839,6 +839,7 @@ Pokémon and chests, `Route.boss_loot` for a boss group's drops and chest):
 | Saffron's gates, Route 7 | (no wild Pokémon or chests) | (no boss) |
 | Silph Co. | (no wild Pokémon or chests) | Common 33%, Uncommon 50%, Rare 17% (`MID_BOSS`: the Card Key Guard, the rival and the Rocket Boss: with the battle) |
 | Saffron Gym | (no wild Pokémon or chests) | Common 33%, Uncommon 50%, Rare 17% (`MID_BOSS`: the Mind Circle, the fancy chest) |
+| Cinnabar Gym | (no wild Pokémon or chests) | Common 33%, Uncommon 50%, Rare 17% (`MID_BOSS`: the Flame Circle, the fancy chest) |
 | Fighting Dojo | (no wild Pokémon or chests) | Common 33%, Uncommon 50%, Rare 17% (`MID_BOSS`: the Karate Master, with the battle) |
 | Mt. Moon's Moonlit Grotto, Rock Tunnel's Onix's Den (Strength) | as their cave | Common 33%, Uncommon 50%, Rare 17% (`MID_BOSS`: a giant Clefable's / Onix's group, a fancy chest) |
 | Snorlax's Rude Awakening (both) | (no wild Pokémon or chests) | none: the Snack Pack / Dream Eaters drop nothing; Snorlax joins the first time (quest *The Sleeping Giant*) |
@@ -993,6 +994,21 @@ then Up at him opens his menu:
 | Cinnabar Island | 56–60 | Uncommon 30%, Rare 55%, Epic 15% | (as the formula above) |
 
 ---
+
+## Blaine's quiz
+
+`game/world/quiz.py`, `game/scenes/quiz.py`
+
+The Cinnabar Gym has a quiz machine on the walk before each of its three
+waves (`MACHINES`). Up at one asks a question picked for the trip (from
+`QUESTIONS`, 30 of them: types, evolutions and the journey so far; none
+twice in a trip), with three answers. A right answer skips that machine's
+wave; a wrong one leaves it to be fought. Each machine is asked once a
+trip (a new trip, new questions). Fought by three at Lv62/61 with 3 Hyper
+Potions and 2 Max Potions (`tools/balance_sim.py --only "Cinnabar Gym"`):
+every answer right (the Flame Circle alone) wins about 78%, two right (the
+last wave, then the circle) about 63%, none right (all three waves) about
+47%.
 
 ## Fossils
 
@@ -1740,6 +1756,7 @@ always the same spot), with its team in a row.
 | Silph Co. 9F | Rocket Gang (Rocket) | Machoke 50, Primeape 50, Arbok 50 | ₽750 |
 | Silph Co. 9F | Rocket Elite (Rocket) | Persian 51, Hypno 51 | ₽765 |
 | Silph Co. (boss) | Rocket Boss | Persian 54, Nidoking 51, Nidoqueen 51, Kangaskhan 51 | ₽2,524 |
+| Cinnabar Gym (boss) | Flame Circle (Blaine) | Arcanine 63, Rapidash 58, Ninetales 57, Magmar 57 (after the waves its quiz machines don't skip: Growlithe, Vulpix, Ponyta 58; Magmar, Charmeleon, Weezing 59; Rapidash, Ninetales 60; fought by three) | ₽2,821 |
 | Saffron Gym (boss) | Mind Circle (Sabrina) | Alakazam 53, Kadabra 49, Mr. Mime 49, Venomoth 50 (after its two waves: Drowzee 48, Kadabra 47, Hypno 48; Mr. Mime 48, Venomoth 49; fought by three) | ₽2,475 |
 | Fighting Dojo | White Belts (Black Belt) | Machop 50, Mankey 50, Machop 50 | ₽625 |
 | Fighting Dojo | Brown Belts (Black Belt) | Primeape 51, Machoke 50 | ₽625 |

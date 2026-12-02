@@ -36,7 +36,8 @@ you are working on.
   - `world/`: maps (`level.py`), themes, placeholder map art
     (`tileset.py`), towns, routes/instances, the player character,
     progress (`progress.Game`)
-  - `scenes/`: title, map scenes (`overworld.py`, `town.py`, `mart.py`), battle,
+  - `scenes/`: title, map scenes (`overworld.py`, with `map_scene.py` and
+    `map_things.py`; `town.py`, `mart.py`), battle,
     party screen (`summary.py`), pause menu, save/load list
   Dependencies point downwards: scenes → world/mechanics → engine.
 - `docs/mechanics.md` documents every rule and number (stats, levels/XP,
@@ -46,7 +47,9 @@ you are working on.
   `Player.update(dt, Controls(...), level)` and save frames with
   `pygame.image.save()`.
 - The game is a set of scenes (`scene.Scene`): title (`title.py`), maps
-  (`scenes/overworld.MapScene`: towns in `town.py`, Poké Marts in
+  (`scenes/map_scene.MapScene`, the map objects (wild groups, chests, balls,
+  doorways, ladders) in `map_things.py`, both re-exported by `overworld.py`:
+  towns in `town.py`, Poké Marts in
   `mart.py`, instance maps in
   `overworld.py`), battle (`battle.py`) and party screen (`summary.py`).
   A scene switches by setting `next_scene`. Scenes
@@ -572,7 +575,13 @@ you are working on.
   map (`OverworldScene.dig_site`, dug: `Instance.rooms["dig"]`),
   `Dig` the dig's rules and `DigScene` its screen (props `dig_site.png`,
   `helix_fossil.png`, `dome_fossil.png`, `old_amber.png`); quest step kind
-  "dig" (`quests.dug`).
+  "dig" (`quests.dug`). The Cinnabar Gym (route "cinnabar_gym", theme
+  `CINNABAR_GYM`, painted wall and backdrop) is `Route.puzzle` "quiz":
+  `world/quiz.py` holds the questions (`pick`: a trip's, from its seed),
+  `scenes/quiz.QuizHall` the machines on the walk (one per wave, props
+  `quiz_machine.png`; answers kept in `Instance.rooms["quiz"]`) and
+  `QuizPanel` the question; `OverworldScene._start_waves` leaves out the
+  waves whose machine was answered right.
 - The skate road (`Theme.skate`): `level._downhill` steps the ground down
   to the right; `Player.skating` gives the player momentum (`vx`, 1-tile
   steps are ramps) and draws a board under it (`tileset.draw_skateboard`,

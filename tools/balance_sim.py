@@ -214,6 +214,13 @@ STORY = [
     ("Fighting Dojo: Karate Master", "fighting_dojo", (54, 53), False, {"Hyper Potion": 3, "Revive": 1}),
     ("Seafoam Islands: Dewgong's pod", "seafoam_islands", (56, 55), False, {"Hyper Potion": 3, "Max Potion": 2}),
     ("Pokémon Mansion: Burnt Guardians", "pokemon_mansion", (60, 59), False, {"Hyper Potion": 3, "Max Potion": 2}),
+    # (the quiz: every answer wrong fights all three waves; two right, only the last and hardest)
+    ("Cinnabar Gym, all wrong (3 waves + circle)", "cinnabar_gym", (62, 61), False,
+     {"Hyper Potion": 3, "Max Potion": 2}),
+    ("Cinnabar Gym, two right (1 wave + circle)", "cinnabar_gym@2", (62, 61), False,
+     {"Hyper Potion": 3, "Max Potion": 2}),
+    ("Cinnabar Gym, all right (circle only)", "cinnabar_gym@3", (62, 61), False,
+     {"Hyper Potion": 3, "Max Potion": 2}),
 ]
 # How many fight in each story battle: 1 (solo), 2, or 3 from the S.S. Anne on.
 TEAM_SIZE = {"Vermilion Gym (2 waves + battalion)": 3, "Diglett's Cave boss": 3, "Rock Tunnel Hiker Crew": 3,
@@ -223,12 +230,16 @@ TEAM_SIZE = {"Vermilion Gym (2 waves + battalion)": 3, "Diglett's Cave boss": 3,
              "Hidden Spring (Spring Squatters)": 3, "Skate Road: Tony": 3, "Route 15: Thornwood Gang": 3,
              "Fuchsia Gym (2 waves + clan)": 3, "Silph Co.: Rocket Boss": 3,
              "Saffron Gym (2 waves + circle)": 3, "Fighting Dojo: Karate Master": 3,
-             "Seafoam Islands: Dewgong's pod": 3, "Pokémon Mansion: Burnt Guardians": 3}
+             "Seafoam Islands: Dewgong's pod": 3, "Pokémon Mansion: Burnt Guardians": 3,
+             "Cinnabar Gym, all wrong (3 waves + circle)": 3, "Cinnabar Gym, two right (1 wave + circle)": 3,
+             "Cinnabar Gym, all right (circle only)": 3}
 PARTNERS = ["pidgey", "rattata", "nidoran_m", "spearow", "caterpie", "pikachu"]
 
 
 def story_battles(route_key: str, starter: str, levels, solo: bool, talents: bool) -> list:
-    """The battles the route's major fight is made of (gym: waves, then the boss)."""
+    """The battles the route's major fight is made of (gym: waves, then the
+    boss; "<route>@n": its first n waves skipped, as by the Cinnabar Gym's quiz)."""
+    route_key, _, skip = route_key.partition("@")
     route = ROUTES[route_key]
     if route.rooms:  # a dungeon: its room's boss (Mt. Moon's Rocket leader, the S.S. Anne's rival)
         room = next(r for r in route.rooms if r.boss_group)
@@ -236,7 +247,7 @@ def story_battles(route_key: str, starter: str, levels, solo: bool, talents: boo
     if route_key == "nugget_bridge":
         t = next(t for t in route.trainers if t.key == "nugget_rival")
         return [(list(t.team), "Rival", False)]
-    out = [(list(w.team), w.name, False) for w in route.waves]
+    out = [(list(w.team), w.name, False) for w in route.waves[int(skip or 0):]]
     out.append((list(route.boss_group) + (list(route.boss_extra) if not solo else []), route.trainer, True))
     return out
 
@@ -246,7 +257,7 @@ def run_story(runs: int, talents: bool = True) -> None:
     for name, key, (lv, plv), solo, potions in STORY:
         if ONLY and ONLY.lower() not in name.lower():
             continue
-        route = ROUTES[key]
+        route = ROUTES[key.partition("@")[0]]
         rarities = route.boss_loot if hasattr(route, "boss_loot") else None
         rows = []
         size = int(os.environ.get("TEAM", TEAM_SIZE.get(name, 1 if solo else 2)))

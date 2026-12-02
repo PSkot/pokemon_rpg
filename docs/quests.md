@@ -914,7 +914,7 @@ the Route 8 Gate (east).
   painted far layer): a Pokémon Center, a Poké Mart (Full Restores; gear
   counter item level 56–60, Uncommon to Epic), the **Pokémon Lab**
   (*Ancient Pokémon*), the burnt-out **Pokémon Mansion** (*The Pokémon Mansion*)
-  and the **Cinnabar Gym** (Blaine lost its key: later), and the smith.
+  and the **Cinnabar Gym** (*The Volcano Badge*), and the smith.
   Townsfolk: a Growlithe, a Koffing, a Slowbro and a Tentacool.
 - **Rewards:** ₽3,500, 3,300 XP, 2 Hyper Potions, 2 Max Potions and a
   **Rare** gear piece (item level 58).
@@ -942,8 +942,29 @@ the Route 8 Gate (east).
 - **Balance:** a party of three at Lv60/59 with 3 Hyper Potions and 2 Max
   Potions wins about 69% (`tools/balance_sim.py --only Mansion`).
 - **Rewards:** ₽3,800, 3,600 XP, 3 Hyper Potions, 2 Max Potions, 2
-  Revives and an **Epic** gear piece (item level 60). Blaine's gym (next
-  part) still won't open: "Not ready for you yet, kid!"
+  Revives and an **Epic** gear piece (item level 60). Then: Blaine's gym.
+
+### The Volcano Badge
+
+- **Starts:** automatically when *The Pokémon Mansion* is done (the Secret
+  Key opens Blaine's door).
+- **Steps:** Up at the **Cinnabar Gym** (Cinnabar Island): Blaine's hall in
+  the volcano (route "cinnabar_gym", theme `CINNABAR_GYM`, painted wall and
+  backdrop). As in Red/Blue, **quiz machines**: one on the walk before each
+  of the three waves (`puzzle` "quiz", `scenes/quiz.py`; see
+  `mechanics.md`, *Blaine's quiz*). A right answer skips its wave, a wrong
+  one leaves it to fight; new questions each trip. The waves: **Hothead
+  Trainees** (Growlithe, Vulpix, Ponyta 58), **Fire Breathers** (Magmar,
+  Charmeleon, Weezing 59), **Flame Riders** (Rapidash, Ninetales 60); then
+  Blaine's **Flame Circle**, fought by three: a giant **Arcanine 63** with
+  Rapidash 58, Ninetales 57 and Magmar 57. Arcanine: "Blaine wishes you to
+  have the Volcano Badge" (key item; the Secret Key is used up).
+- **Balance:** a party of three at Lv62/61 with 3 Hyper Potions and 2 Max
+  Potions wins about 78% with every answer right, 63% with two, 47% with
+  none.
+- **Rewards:** ₽3,800, 3,600 XP, 3 Hyper Potions, 2 Max Potions, 2 Revives
+  and an **Epic** gear piece (item level 62), on top of the circle's prize
+  and the gym's fancy chest.
 
 ### Ancient Pokémon
 

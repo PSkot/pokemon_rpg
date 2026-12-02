@@ -720,12 +720,77 @@ def check_fossils() -> int:
     return n
 
 
+def check_cinnabar_gym() -> int:
+    """The Cinnabar Gym's quiz: every trip asks different questions, all
+    with three answers and one right; a machine is answered once a trip
+    (kept in the trip); a right answer drops its wave from the arena's
+    chain, a wrong one keeps it; the gym opens with its quest."""
+    import pygame as _pg
+    from game.scenes.overworld import OverworldScene
+    from game.scenes.quiz import QuizPanel
+    from game.world import quests
+    from game.world.instance import ROUTES, Instance
+    from game.world.quiz import MACHINES, QUESTIONS, pick
+    n = 0
+    try:
+        assert len({q for q, *_ in QUESTIONS}) == len(QUESTIONS), "a question twice"
+        for seed in range(50):
+            asked = pick(seed)
+            assert len({q for q, _, _ in asked}) == MACHINES, "the same question twice in a trip"
+            for q, answers, right in asked:
+                assert len(set(answers)) == 3 and 0 <= right < 3, q
+        gym = ROUTES["cinnabar_gym"]
+        assert len(gym.waves) == MACHINES, "a machine per wave"
+        g = new_game()
+        assert not quests.open_for(g, gym.needs), "open before its quest"
+        g.quests["volcano_badge"] = 0
+        assert quests.open_for(g, gym.needs), "shut during its quest"
+        inst = Instance(gym, "cinnabar", seed=9)
+        scene = OverworldScene(inst, g)
+        quiz = scene.quiz
+        assert quiz and all(x < scene.boss.x - 15 * 16 for x in quiz.machines), "machines before the arena"
+        for i, choose_right in enumerate((True, False, True)):
+            scene.panel, scene.queue = None, []
+            scene.player.x = quiz.machines[i]
+            scene.interact()
+            panel = scene.panel
+            assert isinstance(panel, QuizPanel), "no question"
+            _, _, right = quiz.questions[i]
+            target = right if choose_right else (right + 1) % 3
+            for _ in range(target):
+                panel.handle_key(_pg.K_DOWN)
+            panel.handle_key(_pg.K_RETURN)
+            assert panel.handle_key(_pg.K_RETURN), "closing the verdict"
+            frame(scene)
+            assert quiz.answers[i] is choose_right, f"machine {i + 1}"
+        assert inst.rooms["quiz"]["answers"] == [True, False, True], "kept in the trip"
+        again = OverworldScene(inst, g)  # (back in the gym, the same trip: still answered)
+        assert again.quiz.answers == [True, False, True], "forgotten"
+        from game.engine.scene import Scene
+        chain = []
+
+        def battle(_boss, _team, _encounter, name, *_, next_battle=None, **__):
+            chain.append(name)  # (each battle of the chain in turn, as if won)
+            if next_battle:
+                next_battle()
+            return Scene()
+
+        again._battle = battle
+        again._start_waves(again.boss, g.party)
+        assert chain == [gym.waves[1].name, gym.trainer], f"waves fought: {chain}"
+        n += 1
+    except Exception:
+        fail("cinnabar_gym")
+    return n
+
+
 SECTIONS = {
     "imports": check_imports, "places": check_places, "quests": check_quests, "saves": check_saves,
     "items": check_items, "moves": check_moves, "battles": check_battles, "safari": check_safari,
     "puzzles": check_puzzles, "packs": check_packs, "swaps": check_swaps,
     "surf": check_surf, "seafoam": check_seafoam, "cinnabar": check_cinnabar,
     "mansion": check_mansion, "fossils": check_fossils,
+    "cinnabar_gym": check_cinnabar_gym,
 }
 SLOW = {"moves", "battles"}
 
