@@ -227,7 +227,7 @@ SPECIES.update({
     "dratini": _animated("dratini", "Dratini", (41, 64, 45, 50, 50), ('dragon',), exp=67, hit=5),
     "dragonair": _animated("dragonair", "Dragonair", (61, 84, 65, 70, 70), ('dragon',), exp=144, hit=5, size=1.25),
     "dragonite": _placeholder("149_dragonite", "Dragonite", (91, 134, 95, 80, 100), ('dragon', 'flying'), exp=218),
-    "aerodactyl": _placeholder("142_aerodactyl", "Aerodactyl", (80, 105, 65, 130, 60), ('rock', 'flying'), exp=202),
+    "aerodactyl": _animated("aerodactyl", "Aerodactyl", (80, 105, 65, 130, 60), ("rock", "flying"), exp=202, hit=4),
     "magikarp": _placeholder("129_magikarp", "Magikarp", (20, 10, 55, 80, 20), ('water',), exp=20),
     "gyarados": _placeholder("130_gyarados", "Gyarados", (95, 125, 79, 81, 100), ('water', 'flying'), exp=214),
     "lapras": _animated("lapras", "Lapras", (130, 85, 80, 60, 95), ('water', 'ice'), exp=219, hit=4),
@@ -254,10 +254,10 @@ SPECIES.update({
     "pinsir": _animated("pinsir", "Pinsir", (65, 125, 100, 85, 55), ('bug',), exp=200, hit=4),
     "tangela": _animated("tangela", "Tangela", (65, 55, 115, 60, 100), ("grass",), exp=166, hit=4),
     # (the fossils, revived at the Cinnabar Lab)
-    "omanyte": _placeholder("138_omanyte", "Omanyte", (35, 40, 100, 35, 90), ("rock", "water"), exp=120),
-    "omastar": _placeholder("139_omastar", "Omastar", (70, 60, 125, 55, 115), ("rock", "water"), exp=199),
-    "kabuto": _placeholder("140_kabuto", "Kabuto", (30, 80, 90, 55, 45), ("rock", "water"), exp=119),
-    "kabutops": _placeholder("141_kabutops", "Kabutops", (60, 115, 105, 80, 70), ("rock", "water"), exp=201),
+    "omanyte": _animated("omanyte", "Omanyte", (35, 40, 100, 35, 90), ("rock", "water"), exp=120, hit=5),
+    "omastar": _animated("omastar", "Omastar", (70, 60, 125, 55, 115), ("rock", "water"), exp=199, hit=5),
+    "kabuto": _animated("kabuto", "Kabuto", (30, 80, 90, 55, 45), ("rock", "water"), exp=119, hit=5),
+    "kabutops": _animated("kabutops", "Kabutops", (60, 115, 105, 80, 70), ("rock", "water"), exp=201, hit=3),
     # (Cinnabar Island's: the Pokémon Mansion's Fire Pokémon)
     "vulpix": _animated("vulpix", "Vulpix", (38, 41, 40, 65, 65), ("fire",), exp=63, hit=5),
     "ninetales": _placeholder("038_ninetales", "Ninetales", (73, 76, 75, 100, 100), ("fire",), exp=178),

@@ -842,7 +842,9 @@ you are working on.
   redrawn by hand; Kingler's idle is its base with 1 px breathing); and the Pokémon Mansion's Vulpix (36), Ponyta (48), Magmar (56) and Muk (56)
   (picked from candidates; Growlithe, Electabuzz or Grimer as style reference; pixminimax rows
   ending on the base; specks under 5 px cleared; Muk's run row is its walk, its jump squash and
-  stretch frames); Goldeen's, Butterfree's, Raticate's and Nidorino's bases were mirrored, as
+  stretch frames); and the fossils, Omanyte (36), Omastar (48), Kabuto (36), Kabutops (56) and
+  Aerodactyl (64) (Shellder, Kingler or Pidgeot as style reference; pixminimax rows ending on the
+  base; Muk's jump row's hat anchors set by hand); Goldeen's, Butterfree's, Raticate's and Nidorino's bases were mirrored, as
   their candidates faced left; Graveler's whole sheet was mirrored afterwards, as it
   faced left). Placeholder quality: likely to be redone.
 - On maps, every species' sprite is drawn 3 px into the ground like the
