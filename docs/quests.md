@@ -701,17 +701,21 @@ from the Route 11 Gate.
 ### The Safari Zone (Part A: the maze)
 
 A building at Fuchsia City's east end (`inside` "safari"; placeholder art).
-Up at it: pay **₽500** for **600 steps** (`safari.FEE`, `STEPS`; one step
+Up at it: pay **₽500** for **800 steps** (`safari.FEE`, `STEPS`; one step
 per tile walked, shown on screen). At 0 steps: "Ding-dong! Time's up!",
 back outside. Saving inside saves outside (a visit doesn't outlast a save).
 
+- **The desk** says what to do: follow the tracks or the signposts to the
+  heart of the zone, where a prize waits. Following every clue takes about
+  300 steps; a player who explores and misses half the clues finds the
+  heart in about 3 visits of 4.
 - **A maze, rerolled every visit** (`world/safari.py`): every map has a
   door back (left: to the map it was reached from; on the first map,
   out) and up to three doors on. Maps are worked out from the visit's seed
   and the path of doors taken, so going back leads to the same map.
 - **The true path** is 9 maps long; on each of its maps one door leads on
-  along it, and a **clue** points to it: three-toed **tracks** leading to
-  it, or a **signpost** riddle ("The way on is the middle door.", "Not the
+  along it, and a **clue** points to it: big pale three-toed **tracks**
+  leading to it (drawn in front of the player), or a **signpost** riddle ("The way on is the middle door.", "Not the
   first door, nor the last."). No clues anywhere off the true path.
 - **Side branches:** the other doors lead into branches 1–2 maps long that
   end in **dead ends** (no doors on): back out the way you came.

@@ -29,6 +29,7 @@ DOOR_AT = {0: (), 1: (0.9,), 2: (0.62, 0.93), 3: (0.45, 0.7, 0.94)}  # doors on,
 BACK_AT = 0.03                  # the door back
 BUILDING = "Safari Zone"        # its building in Fuchsia City
 TRACK_LENGTH = 6 * TILE         # how far a trail of tracks runs up to its door
+TRACK_FILL, TRACK_EDGE = (238, 222, 176), (92, 64, 40)  # the prints: pale, outlined dark
 GRASS_H = 15                    # px of grass over the ground
 
 _ROUTE = Route("safari", "Safari Zone", safari.ZONES[0].theme, maps=1, towns=("fuchsia", "fuchsia"), wild=False)
@@ -254,20 +255,22 @@ class SafariScene(OverworldScene):
 
     def draw_things(self, layer: pygame.Surface) -> None:
         super().draw_things(layer)
-        if self.tracks:  # three-toed prints leading to the true door
-            a, b = self.tracks
-            for i, x in enumerate(range(round(a), round(b), 13)):
-                y = self.level.ground_y(x) - 1 - (i % 2) * 3
-                pygame.draw.ellipse(layer, (58, 40, 26), (x - 3, y - 2, 7, 4))  # the pad
-                for dx in (-3, 0, 3):  # three toes, pointing on to the door
-                    pygame.draw.circle(layer, (58, 40, 26), (x + 4, y - 3 + dx), 1)
         if self.sign:
             self.sign.draw(layer)
         if self.pickup and not self.pickup.taken:
             self.pickup.draw(layer)
 
     def draw_front(self, layer: pygame.Surface) -> None:
-        """Tall grass, swaying, in front of the player's feet."""
+        """The tracks and tall grass, in front of the player's feet (so the
+        lead Pokémon never hides the trail)."""
+        if self.tracks:  # big pale three-toed prints leading to the true door
+            a, b = self.tracks
+            for i, x in enumerate(range(round(a), round(b), 20)):
+                y = self.level.ground_y(x) + 2 - (i % 2) * 4
+                for colour, grow in ((TRACK_EDGE, 1), (TRACK_FILL, 0)):
+                    pygame.draw.ellipse(layer, colour, (x - 4 - grow, y - 3 - grow, 8 + 2 * grow, 7 + 2 * grow))  # pad
+                    for tx, ty in ((7, -5), (9, 0), (7, 5)):  # three toes, spread, pointing on to the door
+                        pygame.draw.circle(layer, colour, (x + tx, y + ty), 1.5 + grow)
         dark, light = (40, 110, 40), (86, 168, 70)
         for x, lean, phase in self.blades:
             g = self.level.ground_y(x)
@@ -295,7 +298,7 @@ class SafariGate:
         self.options = (("enter", f"Enter ({money_text(safari.FEE)})"), ("", "Not now"))
         self.choice = 0
         self.picked = ""
-        self.rect = pygame.Rect(0, 0, 400, 150)
+        self.rect = pygame.Rect(0, 0, 400, 163)
         self.rect.center = (320, 170)
 
     def handle_key(self, key: int) -> bool:
@@ -319,8 +322,9 @@ class SafariGate:
         r = self.rect
         ui.text(window, "The Safari Zone", (r.x + 12, r.y + 9), ui.YELLOW)
         lines = (f"{safari.STEPS} steps through a maze of wild lands, new every visit.",
-                 "The deeper you go, the rarer the Pokémon. Mind the dead ends,",
-                 f"and read the signs and tracks.   You have {money_text(self.money)}.",
+                 "Follow the Pokémon tracks or the signposts: they lead to the",
+                 "heart of the zone, where a prize waits. Mind the dead ends!",
+                 f"You have {money_text(self.money)}.",
                  self.kudos)
         for i, line in enumerate(lines):
             ui.text(window, line, (r.x + 12, r.y + 29 + i * 13), ui.WHITE, size=22)

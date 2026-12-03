@@ -35,7 +35,7 @@ from dataclasses import dataclass, field, replace
 from .themes import FOREST, MEADOW, PoolEntry, Theme
 
 FEE = 500
-STEPS = 600
+STEPS = 800
 ZONE_MAPS = 3            # doors passed per zone
 TRUE_DEPTH = 9           # the true path's maps after the first (3 zones of 3)
 SIDE_LENGTH = (1, 2)     # a side branch's maps
