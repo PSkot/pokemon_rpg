@@ -499,6 +499,10 @@ def check_surf() -> int:
         assert not quests.open_for(g, sea_route.needs), "route 19 open before the Marsh Badge"
         g.quests["marsh_badge"] = len(quests.QUESTS["marsh_badge"].steps)
         assert quests.open_for(g, sea_route.needs), "route 19 shut after the Marsh Badge"
+        r2 = ROUTES["route_2_north"]  # (Pewter's road down to Diglett's Cave: only after coming through it)
+        assert r2.needs_from == "pewter" and not quests.open_for(g, r2.needs), "route 2 open before the cave"
+        g.quests["digletts_cave"] = len(quests.QUESTS["digletts_cave"].steps)
+        assert quests.open_for(g, r2.needs), "route 2 shut after the cave"
         n += 1
         for theme in (SEA, RIVER):
             for seed in range(4):

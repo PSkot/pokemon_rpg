@@ -406,7 +406,8 @@ you are working on.
   down from Lavender to reach the Snorlax from the east) → route "digletts_cave" (theme `DIGLETTS_CAVE`, 3 maps
   of Diglett/Dugtrio, a giant Dugtrio's band, `MID_BOSS` loot) → stop town
   "route_2" (Oak's aide, a Kadabra: HM05 Flash) → route "route_2_north"
-  (one map, `wild=False`) → Pewter's doorway at col 67. With Flash (quests
+  (one map, `wild=False`; shut from Pewter until quest "digletts_cave" is
+  done, `needs_from="pewter"`) → Pewter's doorway at col 67. With Flash (quests
   "to_rock_tunnel", "rock_tunnel"): Cerulean's doorway at col 89 → route
   "route_9" (2 maps, five bands) → stop town "route_10" (Pokémon Center) →
   route "rock_tunnel" (a dungeon of 3 rooms, theme `ROCK_TUNNEL`,

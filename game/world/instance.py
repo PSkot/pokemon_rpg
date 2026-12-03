@@ -809,7 +809,11 @@ ROUTES = {r.key: r for r in [
               Trainer("dojo_belt_3", "Black Belts", (("machoke", 52), ("primeape", 51), ("hitmonlee", 50)), 0, 25),
           )),
     # Route 2's north end, from the cave up to Pewter City: a short walk.
-    Route("route_2_north", "Route 2", ROUTE_2, maps=1, towns=("pewter", "route_2"), wild=False, cols=40),
+    # Shut from Pewter's side until the player has come through Diglett's
+    # Cave from Route 11 (as in Red/Blue: the cave is reached from the east).
+    Route("route_2_north", "Route 2", ROUTE_2, maps=1, towns=("pewter", "route_2"), wild=False, cols=40,
+          needs=("digletts_cave", "done"), needs_from="pewter",
+          blocked="A ledge of loose rock and fallen trees blocks the road south. There's no way down from here."),
 ]}
 
 

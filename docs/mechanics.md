@@ -1442,7 +1442,8 @@ Lv30: about 82%.
 **Route 2** (`Route` "route_2_north", one short map, 40 tiles, from the
 Route 2 stop at the cave's far end up to Pewter City's doorway by its
 east end): no wild Pokémon (`wild=False`; Gen 1's are far below the
-party by now).
+party by now). Shut from Pewter's side until Diglett's Cave has been
+walked through from Route 11 (quest "digletts_cave" done).
 
 **Route 9** (`Route` "route_9", 2 maps east of Cerulean City, from its
 doorway at the street's east end to the Route 10 Pokémon Center; open
