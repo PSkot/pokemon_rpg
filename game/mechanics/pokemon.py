@@ -186,9 +186,9 @@ SPECIES.update({
     "snorlax": _animated("snorlax", "Snorlax", (160, 110, 65, 30, 65), ("normal",), exp=154, hit=4),
 })
 
-# Placeholders (their icon as a still sprite, until they get a PixelLab
-# sheet): the later forms and strong Pokémon met in the Battle Tower (and
-# Mew's special Pokémon: Dratini, Chansey, Lapras). Gen 1 stats.
+# The later forms and strong Pokémon met in the Battle Tower (and Mew's
+# special Pokémon: Dratini, Chansey, Lapras). Gen 1 stats. Magikarp is still
+# a placeholder (its icon as a still sprite).
 SPECIES.update({
     "arbok": _animated("arbok", "Arbok", (60, 85, 69, 80, 65), ("poison",), exp=147, hit=5),
     "sandslash": _animated("sandslash", "Sandslash", (75, 100, 110, 65, 55), ("ground",), exp=163, hit=4),
@@ -211,25 +211,25 @@ SPECIES.update({
     "electrode": _animated("electrode", "Electrode", (60, 50, 70, 140, 80), ("electric",), exp=150, hit=3),
     "golduck": _animated("golduck", "Golduck", (80, 82, 78, 85, 80), ("water",), exp=174, hit=4),
     "seaking": _animated("seaking", "Seaking", (80, 92, 65, 68, 80), ("water",), exp=170, hit=4),
-    "seadra": _placeholder("117_seadra", "Seadra", (55, 65, 95, 85, 95), ('water',), exp=155),
-    "cloyster": _placeholder("091_cloyster", "Cloyster", (50, 95, 180, 70, 85), ('water', 'ice'), exp=203),
+    "seadra": _animated("seadra", "Seadra", (55, 65, 95, 85, 95), ("water",), exp=155, hit=4),
+    "cloyster": _animated("cloyster", "Cloyster", (50, 95, 180, 70, 85), ("water", "ice"), exp=203, hit=5),
     "venomoth": _animated("venomoth", "Venomoth", (70, 65, 60, 90, 90), ("bug", "poison"), exp=138, hit=4),
     "gloom": _animated("gloom", "Gloom", (60, 65, 70, 40, 85), ("grass", "poison"), exp=132, hit=3),
     "vileplume": _animated("vileplume", "Vileplume", (75, 80, 85, 50, 100), ("grass", "poison"), exp=184, hit=4),
     "weepinbell": _animated("weepinbell", "Weepinbell", (65, 90, 50, 55, 85), ("grass", "poison"), exp=151, hit=5),
     "victreebel": _animated("victreebel", "Victreebel", (80, 105, 65, 70, 100), ("grass", "poison"), exp=191, hit=5),
     "parasect": _animated("parasect", "Parasect", (60, 95, 80, 30, 80), ("bug", "grass"), exp=128, hit=4),
-    "tentacruel": _placeholder("073_tentacruel", "Tentacruel", (80, 70, 65, 100, 120), ('water', 'poison'), exp=205),
+    "tentacruel": _animated("tentacruel", "Tentacruel", (80, 70, 65, 100, 120), ("water", "poison"), exp=205, hit=4),
     "arcanine": _animated("arcanine", "Arcanine", (90, 110, 80, 95, 80), ("fire",), exp=213, hit=4),
     "wigglytuff": _animated("wigglytuff", "Wigglytuff", (140, 70, 45, 45, 50), ("normal",), exp=109, hit=5),
     "clefable": _animated("clefable", "Clefable", (95, 70, 73, 60, 85), ("normal",), exp=129, hit=5),
     "hypno": _animated("hypno", "Hypno", (85, 73, 70, 67, 115), ("psychic",), exp=165, hit=4),
     "dratini": _animated("dratini", "Dratini", (41, 64, 45, 50, 50), ('dragon',), exp=67, hit=5),
     "dragonair": _animated("dragonair", "Dragonair", (61, 84, 65, 70, 70), ('dragon',), exp=144, hit=5, size=1.25),
-    "dragonite": _placeholder("149_dragonite", "Dragonite", (91, 134, 95, 80, 100), ('dragon', 'flying'), exp=218),
+    "dragonite": _animated("dragonite", "Dragonite", (91, 134, 95, 80, 100), ("dragon", "flying"), exp=218, hit=4),
     "aerodactyl": _animated("aerodactyl", "Aerodactyl", (80, 105, 65, 130, 60), ("rock", "flying"), exp=202, hit=4),
     "magikarp": _placeholder("129_magikarp", "Magikarp", (20, 10, 55, 80, 20), ('water',), exp=20),
-    "gyarados": _placeholder("130_gyarados", "Gyarados", (95, 125, 79, 81, 100), ('water', 'flying'), exp=214),
+    "gyarados": _animated("gyarados", "Gyarados", (95, 125, 79, 81, 100), ("water", "flying"), exp=214, hit=4),
     "lapras": _animated("lapras", "Lapras", (130, 85, 80, 60, 95), ('water', 'ice'), exp=219, hit=4),
     "gastly": _animated("gastly", "Gastly", (30, 35, 30, 80, 100), ("ghost", "poison"), exp=95, hit=4),
     "haunter": _animated("haunter", "Haunter", (45, 50, 45, 95, 115), ("ghost", "poison"), exp=126, hit=5),
@@ -242,13 +242,13 @@ SPECIES.update({
     "kangaskhan": _animated("kangaskhan", "Kangaskhan", (105, 95, 80, 90, 40), ("normal",), exp=175, hit=4),
     "tauros": _animated("tauros", "Tauros", (75, 100, 95, 110, 70), ('normal',), exp=211, hit=5),
     "rhyhorn": _animated("rhyhorn", "Rhyhorn", (80, 85, 95, 25, 30), ("ground", "rock"), exp=135, hit=4),
-    "rhydon": _placeholder("112_rhydon", "Rhydon", (105, 130, 120, 40, 45), ('ground', 'rock'), exp=204),
+    "rhydon": _animated("rhydon", "Rhydon", (105, 130, 120, 40, 45), ("ground", "rock"), exp=204, hit=4),
     "exeggcute": _animated("exeggcute", "Exeggcute", (60, 40, 80, 40, 60), ("grass", "psychic"), exp=98, hit=3),
     "exeggutor": _animated("exeggutor", "Exeggutor", (95, 95, 85, 55, 125), ("grass", "psychic"), exp=212, hit=4),
     "hitmonlee": _animated("hitmonlee", "Hitmonlee", (50, 120, 53, 87, 35), ("fighting",), exp=139, hit=4),
     "hitmonchan": _animated("hitmonchan", "Hitmonchan", (50, 105, 79, 76, 35), ("fighting",), exp=140, hit=4),
     "mr_mime": _animated("mr_mime", "Mr. Mime", (40, 45, 65, 90, 100), ("psychic",), exp=136, hit=4),
-    "jynx": _placeholder("124_jynx", "Jynx", (65, 50, 35, 95, 95), ('ice', 'psychic'), exp=137),
+    "jynx": _animated("jynx", "Jynx", (65, 50, 35, 95, 95), ("ice", "psychic"), exp=137, hit=5),
     "electabuzz": _animated("electabuzz", "Electabuzz", (65, 83, 57, 105, 85), ("electric",), exp=156, hit=4),
     "magmar": _animated("magmar", "Magmar", (65, 95, 57, 93, 85), ("fire",), exp=167, hit=4),
     "pinsir": _animated("pinsir", "Pinsir", (65, 125, 100, 85, 55), ('bug',), exp=200, hit=4),

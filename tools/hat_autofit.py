@@ -60,6 +60,8 @@ REFS = {
     "kingler": (33, 42), "articuno": (45, 23),
     "vulpix": (40, 39), "ponyta": (42, 35), "magmar": (35, 24), "muk": (37, 28),
     "omanyte": (33, 42), "omastar": (31, 38), "kabuto": (30, 46), "kabutops": (34, 21), "aerodactyl": (23, 30),
+    "tentacruel": (31, 19), "seadra": (35, 27), "cloyster": (39, 27), "gyarados": (48, 21), "dragonite": (29, 17),
+    "rhydon": (43, 22), "jynx": (27, 25),
     "rapidash": (43, 28), "arcanine": (43, 27), "ninetales": (45, 30),
 }
 
@@ -91,6 +93,7 @@ SCALES = {
     "seel": 0.65, "dewgong": 0.7, "slowpoke": 0.7, "slowbro": 0.75, "krabby": 0.6, "kingler": 0.75, "articuno": 0.7,
     "vulpix": 0.6, "ponyta": 0.65, "magmar": 0.75, "muk": 0.8,
     "omanyte": 0.6, "omastar": 0.7, "kabuto": 0.6, "kabutops": 0.75, "aerodactyl": 0.75,
+    "tentacruel": 0.75, "seadra": 0.65, "cloyster": 0.75, "gyarados": 0.8, "dragonite": 0.8, "rhydon": 0.8, "jynx": 0.65,
     "rapidash": 0.7, "arcanine": 0.75, "ninetales": 0.6,
 }
 

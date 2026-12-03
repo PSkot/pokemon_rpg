@@ -881,6 +881,55 @@
       "2": [[45, 30], [45, 30], [45, 30], [45, 30], [45, 30], [45, 30], [45, 30], [45, 30]],
       "3": [[45, 30], [43, 29], [44, 30], [53, 32], [53, 32]],
       "4": [[49, 35], [48, 6], [48, 3], [45, 20]]
+    },
+    "tentacruel.png": {
+      "0": [[31, 19], [31, 17], [31, 16], [31, 15], [31, 17], [31, 18], [31, 20], [31, 21]],
+      "1": [[31, 20], [31, 18], [31, 16], [31, 14], [31, 15], [31, 17], [31, 19], [31, 21]],
+      "2": [[31, 22], [32, 23], [33, 22], [34, 21], [34, 22], [33, 23], [32, 22], [31, 21]],
+      "3": [[31, 21], [29, 20], [28, 19], [27, 19], [33, 19], [32, 19]],
+      "4": [[32, 22], [31, 13], [31, 9], [31, 14]]
+    },
+    "seadra.png": {
+      "0": [[35, 27], [35, 26], [35, 26], [35, 25], [35, 25], [35, 26], [35, 26], [35, 27]],
+      "1": [[35, 27], [35, 27], [35, 26], [35, 25], [35, 24], [35, 25], [35, 26], [35, 27]],
+      "2": [[34, 26], [34, 26], [35, 26], [36, 27], [35, 27], [34, 26], [34, 26], [36, 27]],
+      "3": [[35, 27], [26, 25], [21, 25], [27, 25], [27, 25], [27, 25]],
+      "4": [[35, 22], [35, 8], [35, 10], [35, 20]]
+    },
+    "cloyster.png": {
+      "0": [[39, 27], [39, 27], [39, 27], [39, 27], [39, 27], [39, 27], [39, 27], [39, 27]],
+      "1": [[39, 27], [38, 25], [38, 22], [38, 19], [38, 20], [38, 23], [39, 26], [39, 27]],
+      "2": [[39, 27], [39, 24], [39, 21], [39, 17], [39, 19], [39, 22], [39, 26], [39, 27]],
+      "3": [[39, 27], [39, 27], [39, 27], [38, 27], [46, 27], [50, 27], [42, 34]],
+      "4": [[39, 24], [38, 17], [40, 18], [39, 25]]
+    },
+    "gyarados.png": {
+      "0": [[48, 21], [47, 21], [47, 20], [47, 19], [47, 19], [48, 20], [49, 21], [48, 21]],
+      "1": [[48, 21], [48, 21], [48, 20], [48, 19], [48, 19], [48, 19], [48, 20], [48, 21]],
+      "2": [[49, 21], [49, 20], [49, 19], [49, 17], [48, 18], [48, 19], [48, 20], [48, 21]],
+      "3": [[48, 21], [39, 12], [37, 11], [35, 11], [51, 18], [50, 22]],
+      "4": [[49, 28], [48, 12], [48, 11], [48, 19]]
+    },
+    "dragonite.png": {
+      "0": [[29, 17], [29, 17], [29, 17], [29, 17], [29, 17], [29, 17], [29, 17], [29, 17]],
+      "1": [[29, 16], [29, 14], [29, 13], [29, 12], [29, 13], [29, 14], [29, 16], [29, 17]],
+      "2": [[29, 17], [29, 16], [29, 14], [29, 13], [29, 14], [29, 15], [29, 16], [29, 17]],
+      "3": [[29, 17], [23, 17], [21, 17], [31, 17], [37, 26], [37, 26]],
+      "4": [[25, 11], [25, 9], [27, 11], [29, 17]]
+    },
+    "rhydon.png": {
+      "0": [[43, 22], [43, 22], [43, 21], [43, 20], [43, 20], [43, 21], [43, 22], [43, 22]],
+      "1": [[43, 22], [44, 21], [45, 21], [46, 22], [46, 22], [45, 21], [44, 21], [43, 22]],
+      "2": [[43, 20], [46, 19], [48, 19], [50, 19], [50, 20], [47, 20], [45, 21], [43, 22]],
+      "3": [[43, 22], [42, 23], [41, 24], [40, 24], [52, 24], [50, 24]],
+      "4": [[49, 37], [49, 22], [48, 13], [44, 15]]
+    },
+    "jynx.png": {
+      "0": [[27, 25], [26, 25], [25, 25], [25, 25], [26, 25], [27, 25], [28, 25], [28, 25]],
+      "1": [[28, 25], [28, 24], [28, 24], [28, 25], [28, 25], [28, 24], [28, 24], [28, 25]],
+      "2": [[27, 25], [26, 25], [26, 25], [25, 25], [25, 25], [26, 25], [27, 25], [28, 25]],
+      "3": [[28, 25], [28, 25], [27, 25], [27, 26], [29, 26], [32, 26], [32, 26]],
+      "4": [[25, 30], [27, 9], [28, 6], [28, 25]]
     }
   },
   "sheets": {
@@ -892,7 +941,7 @@
       }
     },
     "hats_new.png": {
-      "scale": {"bulbasaur": 0.7, "ivysaur": 0.85, "venusaur": 1.0, "charmander": 0.65, "charmeleon": 0.7, "charizard": 0.8, "squirtle": 0.7, "wartortle": 0.8, "blastoise": 0.9, "pidgey": 0.6, "pidgeotto": 0.75, "pidgeot": 0.8, "spearow": 0.6, "fearow": 0.6, "rattata": 0.6, "caterpie": 0.6, "metapod": 0.65, "weedle": 0.6, "kakuna": 0.65, "pikachu": 0.7, "geodude": 0.8, "onix": 0.9, "diglett": 0.65, "sandshrew": 0.7, "ekans": 0.6, "jigglypuff": 0.85, "zubat": 0.6, "paras": 0.6, "clefairy": 0.8, "oddish": 0.6, "bellsprout": 0.6, "abra": 0.65, "venonat": 0.7, "goldeen": 0.6, "staryu": 0.6, "starmie": 0.7, "horsea": 0.6, "shellder": 0.65, "psyduck": 0.65, "butterfree": 0.65, "beedrill": 0.65, "raticate": 0.65, "nidorina": 0.7, "nidorino": 0.7, "kadabra": 0.7, "meowth": 0.65, "mankey": 0.7, "machop": 0.7, "tentacool": 0.65, "growlithe": 0.7, "raichu": 0.75, "voltorb": 0.6, "magnemite": 0.6, "drowzee": 0.7, "dugtrio": 0.6, "kangaskhan": 0.85, "arbok": 0.7, "sandslash": 0.7, "nidoqueen": 0.8, "nidoking": 0.8, "koffing": 0.8, "grimer": 0.7, "golbat": 0.65, "persian": 0.65, "primeape": 0.85, "machoke": 0.7, "graveler": 0.9, "magneton": 0.6, "electrode": 0.85, "golduck": 0.7, "seaking": 0.65, "venomoth": 0.6, "gloom": 0.8, "vileplume": 1.0, "weepinbell": 0.7, "victreebel": 0.8, "parasect": 0.8, "wigglytuff": 0.85, "clefable": 0.8, "hypno": 0.7, "gastly": 0.8, "haunter": 0.75, "cubone": 0.7, "marowak": 0.7, "rhyhorn": 0.8, "exeggcute": 0.6, "exeggutor": 0.9, "electabuzz": 0.75, "tangela": 0.85, "snorlax": 1.0, "weezing": 0.9, "chansey": 0.9, "scyther": 0.75, "tauros": 0.8, "pinsir": 0.8, "dratini": 0.7, "dragonair": 0.75, "lapras": 0.75, "nidoran_f": 0.65, "nidoran_m": 0.6, "mr_mime": 0.6, "alakazam": 0.65, "hitmonchan": 0.6, "machamp": 0.75, "hitmonlee": 0.65, "golem": 0.7, "gengar": 0.85, "seel": 0.65, "dewgong": 0.7, "slowpoke": 0.7, "slowbro": 0.75, "krabby": 0.6, "kingler": 0.75, "articuno": 0.7, "vulpix": 0.6, "ponyta": 0.65, "magmar": 0.75, "muk": 0.8, "omanyte": 0.6, "omastar": 0.7, "kabuto": 0.6, "kabutops": 0.75, "aerodactyl": 0.75, "rapidash": 0.7, "arcanine": 0.75, "ninetales": 0.6},
+      "scale": {"bulbasaur": 0.7, "ivysaur": 0.85, "venusaur": 1.0, "charmander": 0.65, "charmeleon": 0.7, "charizard": 0.8, "squirtle": 0.7, "wartortle": 0.8, "blastoise": 0.9, "pidgey": 0.6, "pidgeotto": 0.75, "pidgeot": 0.8, "spearow": 0.6, "fearow": 0.6, "rattata": 0.6, "caterpie": 0.6, "metapod": 0.65, "weedle": 0.6, "kakuna": 0.65, "pikachu": 0.7, "geodude": 0.8, "onix": 0.9, "diglett": 0.65, "sandshrew": 0.7, "ekans": 0.6, "jigglypuff": 0.85, "zubat": 0.6, "paras": 0.6, "clefairy": 0.8, "oddish": 0.6, "bellsprout": 0.6, "abra": 0.65, "venonat": 0.7, "goldeen": 0.6, "staryu": 0.6, "starmie": 0.7, "horsea": 0.6, "shellder": 0.65, "psyduck": 0.65, "butterfree": 0.65, "beedrill": 0.65, "raticate": 0.65, "nidorina": 0.7, "nidorino": 0.7, "kadabra": 0.7, "meowth": 0.65, "mankey": 0.7, "machop": 0.7, "tentacool": 0.65, "growlithe": 0.7, "raichu": 0.75, "voltorb": 0.6, "magnemite": 0.6, "drowzee": 0.7, "dugtrio": 0.6, "kangaskhan": 0.85, "arbok": 0.7, "sandslash": 0.7, "nidoqueen": 0.8, "nidoking": 0.8, "koffing": 0.8, "grimer": 0.7, "golbat": 0.65, "persian": 0.65, "primeape": 0.85, "machoke": 0.7, "graveler": 0.9, "magneton": 0.6, "electrode": 0.85, "golduck": 0.7, "seaking": 0.65, "venomoth": 0.6, "gloom": 0.8, "vileplume": 1.0, "weepinbell": 0.7, "victreebel": 0.8, "parasect": 0.8, "wigglytuff": 0.85, "clefable": 0.8, "hypno": 0.7, "gastly": 0.8, "haunter": 0.75, "cubone": 0.7, "marowak": 0.7, "rhyhorn": 0.8, "exeggcute": 0.6, "exeggutor": 0.9, "electabuzz": 0.75, "tangela": 0.85, "snorlax": 1.0, "weezing": 0.9, "chansey": 0.9, "scyther": 0.75, "tauros": 0.8, "pinsir": 0.8, "dratini": 0.7, "dragonair": 0.75, "lapras": 0.75, "nidoran_f": 0.65, "nidoran_m": 0.6, "mr_mime": 0.6, "alakazam": 0.65, "hitmonchan": 0.6, "machamp": 0.75, "hitmonlee": 0.65, "golem": 0.7, "gengar": 0.85, "seel": 0.65, "dewgong": 0.7, "slowpoke": 0.7, "slowbro": 0.75, "krabby": 0.6, "kingler": 0.75, "articuno": 0.7, "vulpix": 0.6, "ponyta": 0.65, "magmar": 0.75, "muk": 0.8, "omanyte": 0.6, "omastar": 0.7, "kabuto": 0.6, "kabutops": 0.75, "aerodactyl": 0.75, "rapidash": 0.7, "arcanine": 0.75, "ninetales": 0.6, "tentacruel": 0.75, "seadra": 0.65, "cloyster": 0.75, "gyarados": 0.8, "dragonite": 0.8, "rhydon": 0.8, "jynx": 0.65},
       "smooth": true,
       "keep": [16, 17, 19, 20, 24, 26, 27, 28, 29, 31, 32, 36, 37, 38, 39, 40, 41, 42, 43, 45, 56, 61, 62, 63],
       "hats": {

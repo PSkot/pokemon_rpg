@@ -857,7 +857,9 @@ you are working on.
   candidates faced left) and Rapidash (56), Growlithe and Ponyta as style references, and Ninetales (56; Vulpix's;
   regenerated facing right, its run row is its walk); Goldeen's, Butterfree's, Raticate's and Nidorino's bases were mirrored, as
   their candidates faced left; Graveler's whole sheet was mirrored afterwards, as it
-  faced left). Placeholder quality: likely to be redone.
+  faced left); and the last stand-ins, Tentacruel, Seadra, Cloyster, Gyarados, Dragonite, Rhydon and
+  Jynx (48–64 px bases picked from candidates, Tentacool, Horsea, Shellder, Dragonair, Rhyhorn or Mr. Mime
+  as style reference; pixminimax rows ending on the base). Placeholder quality: likely to be redone.
 - On maps, every species' sprite is drawn 3 px into the ground like the
   player's (`player.FOOT_SINK`: the sheets' feet are at a 3/4 angle), so
   townsfolk and wild packs stand in the grass, not on top of it; props
