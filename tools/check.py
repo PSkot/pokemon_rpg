@@ -363,28 +363,42 @@ def check_puzzles() -> int:
 
 
 def check_packs() -> int:
-    """Running from a pack puts the player back on the side they met it
-    from, clear of it, with it ready to fight again (no running past)."""
+    """Running from a pack removes it (as if beaten); running from the boss
+    puts the player back on the side they met it from, clear of it, with
+    it ready to fight again (no running past)."""
     from game.scenes.overworld import OverworldScene
     from game.world.instance import ROUTES, Instance
     n = 0
+    ran = type("Ran", (), {"won": False, "lost": False})()
     for key in ("route_1", "route_12", "route_15", "rock_tunnel"):
+        try:
+            route = ROUTES[key]
+            scene = OverworldScene(Instance(route, route.towns[0]), new_game())
+            wild = next(w for w in scene.wild if w is not scene.boss)
+            scene.place_player(wild.x)
+            scene._fight(wild)
+            scene._after_battle(wild, ran)
+            assert wild not in scene.wild, f"{key}: the pack is still there"
+            n += 1
+        except Exception:
+            fail(f"running from a pack on {key}")
         for side in (-1, 1):
             try:
-                route = ROUTES[key]
                 scene = OverworldScene(Instance(route, route.towns[0]), new_game())
-                wild = next(w for w in scene.wild if w is not scene.boss)
-                scene.place_player(wild.x + side * 4)
-                scene._fight(wild)
-                ran = type("Ran", (), {"won": False, "lost": False})()
-                scene._after_battle(wild, ran)
+                boss = scene.boss
+                if boss is None:
+                    continue
+                scene.place_player(boss.x + side * 4)
+                scene._fight(boss)
+                scene._after_battle(boss, ran)
                 body = scene.player.body_rect
-                assert not wild.touches(body, scene.level), f"{key}: still in the pack"
-                assert (scene.player.x - wild.x) * side > 0, f"{key}: put on the far side"
-                assert wild.armed, f"{key}: pack not ready to fight"
+                assert boss in scene.wild, f"{key}: the boss is gone"
+                assert not boss.touches(body, scene.level), f"{key}: still in the boss group"
+                assert (scene.player.x - boss.x) * side > 0, f"{key}: put on the far side"
+                assert boss.armed, f"{key}: boss not ready to fight"
                 n += 1
             except Exception:
-                fail(f"running from a pack on {key} (side {side})")
+                fail(f"running from the boss on {key} (side {side})")
     for repel in (False, True):  # a Repel: weaker wild packs let the player through (and it wears off)
         try:
             route = ROUTES["route_1"]

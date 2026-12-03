@@ -441,8 +441,10 @@ class OverworldScene(MapScene):
                 self._boss_beaten()
                 self.show_event(quests.defeat(self.game, route.key))
             saves.autosave(self)
-        elif not battle.lost:  # ran away: back off the way they came, and it's waiting there
+        elif not battle.lost and wild is self.boss:  # ran from the boss: back off, it's still in the way
             self._back_off(wild)
+        elif not battle.lost:  # ran from a pack: it's gone, as if beaten (no rewards)
+            self.wild.remove(wild)
         else:
             town = TOWNS[self.game.town]
             if self.instance.route.tower:
