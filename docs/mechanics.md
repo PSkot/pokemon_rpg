@@ -1077,12 +1077,14 @@ ends with the score (Enter or a tap goes back to the map).
   A perfect bot scores 50–67; doing nothing, 0.
 - **Rodeo** (Tauros; `safari_games_2.py`): ride a bucking Tauros. Its
   tilt (−1 to 1) pulls itself further (×1.6) and bucks kick it every
-  0.5–1.1 s, harder and more often as it goes; lean against it
-  (Left/Right, or touch and hold either half of the screen: 3.2 a second²).
-  Each second within 0.4 of level scores +1, within 0.15 +2 (the balance
-  bar: yellow, green); at 1 you're thrown: −4, and 1.2 s to climb back on.
-  A bot that leans against tilt and spin scores 19–45 (33 on average); a
-  sloppy one about 10; doing nothing, about 1.
+  0.5–1.1 s (0.25 s less by the end), 0.4–0.8 tilt/s at first and ×1.4 by
+  the end (`BUCK`, `BUCK_GROWTH`); lean against it (Left/Right, or touch
+  and hold either half of the screen: 3.2 a second²). Each second within
+  0.4 of level scores +1, within 0.15 +2 (the balance bar: yellow, green;
+  60 at most); at 1 you're thrown: −4, and 1.2 s to climb back on. A bot
+  that leans against tilt and spin, seeing it 0.2 s late (a quick player),
+  scores 28–49 (40 on average); 0.3 s late, about 15 (0–33); reacting
+  instantly, 57–60; doing nothing, about 1.
 - **Pinch!** (Pinsir): logs roll along a run at the height of Pinsir's
   horns, 150 px/s at first and 260 at the end, one every 0.6–1.0 s
   (0.3 less by the end): a log (64%), a big log (14%) or a Geodude (22%).

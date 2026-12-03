@@ -32,6 +32,8 @@ REMOUNT = 1.2                # seconds back on the ground
 LEAN = 3.2                   # tilt/s² your leaning pushes
 TIP = 1.6                    # how strongly a tilt pulls itself further (it's unstable)
 THROWN_COST = 4
+BUCK = (0.4, 0.8)            # a buck's kick (tilt/s) at the start
+BUCK_GROWTH = 0.4            # ... and how much harder by the end (×1.4)
 
 
 class Rodeo(MiniGame):
@@ -65,7 +67,7 @@ class Rodeo(MiniGame):
         self.next_buck -= dt
         if self.next_buck <= 0:  # a buck: a kick to one side, harder as it goes
             self.next_buck = self.rng.uniform(0.5, 1.1) - 0.25 * progress
-            self.spin += self.rng.choice((-1, 1)) * self.rng.uniform(0.7, 1.2) * (1 + 0.8 * progress)
+            self.spin += self.rng.choice((-1, 1)) * self.rng.uniform(*BUCK) * (1 + BUCK_GROWTH * progress)
         self.spin += (TIP * self.tilt - LEAN * self._lean()) * dt
         self.spin *= 1 - 0.8 * dt  # (some damping)
         self.tilt += self.spin * dt
