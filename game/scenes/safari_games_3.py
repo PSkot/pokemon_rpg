@@ -296,6 +296,7 @@ ROCKS = {"small": (12, 0.3, 1), "medium": (17, 0.6, 2), "big": (23, 0.85, 4)}  #
 BUMP_COST, BOUNCE_COST = 2, 1
 BOUNCE_BACK = 100        # px a boulder hit too weakly bounces back
 STUN_TIME = 0.6
+CLEAR_AFTER_BUMP = 100   # after a bump, the next boulder is pushed back to this far beyond the reach
 ROCK_SPEED = (80, 140)   # px/s at the start, at the end
 ROCK_EVERY = (1.1, 1.7)  # seconds between boulders at the start...
 ROCK_SOONER = 0.3        # ... and this much less by the end
@@ -332,10 +333,10 @@ class RockSmash(MiniGame):
         return k if k <= 1 else 2 - k
 
     def _press(self) -> None:
-        if self.stun or self.dash:
-            return
-        if self.charging is None:
+        if self.charging is None:  # (even while stunned or dashing: the meter starts filling)
             self.charging = 0.0
+            return
+        if self.stun or self.dash:  # (no smashing while dazed)
             return
         power, self.charging = self.power, None
         self.dash = 0.18
@@ -373,6 +374,12 @@ class RockSmash(MiniGame):
             self.rocks.remove(rock)
             self.stun, self.charging = STUN_TIME, None
             self.pop(RHYHORN_X, SMASH_Y - 60, -BUMP_COST)
+            # The others roll back a little: time to get up and charge again.
+            if self.rocks:
+                nearest = min(r[1] - ROCKS[r[0]][0] for r in self.rocks)
+                push = max(0.0, RHYHORN_X + REACH + CLEAR_AFTER_BUMP - nearest)
+                for r in self.rocks:
+                    r[1] += push
         for b in self.bits:
             b[3] += 600 * dt
             b[0] += b[2] * dt
@@ -386,6 +393,11 @@ class RockSmash(MiniGame):
         zone.fill((255, 230, 90, 110))
         canvas.blit(zone, (RHYHORN_X, SMASH_Y + 3))
         shake = round(math.sin(self.t * 50) * 2) if self.stun else 0
+        if self.stun:  # dazed: stars circling its head
+            for k in range(3):
+                a = self.t * 8 + k * 2.1
+                pygame.draw.circle(canvas, (255, 230, 90), (round(RHYHORN_X - 30 + 16 * math.cos(a)),
+                                                            round(SMASH_Y - 62 + 5 * math.sin(a))), 3)
         forward = round(18 * math.sin(math.pi * self.dash / 0.18)) if self.dash else 0
         crouch = round(self.power * 3)
         canvas.blit(self.rhyhorn, self.rhyhorn.get_rect(bottomright=(RHYHORN_X + forward + shake, SMASH_Y + 2 + crouch)))

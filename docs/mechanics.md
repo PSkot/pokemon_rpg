@@ -1112,9 +1112,12 @@ ends with the score (Enter or a tap goes back to the map).
   press again to smash the nearest boulder within 70 px of the horn. A
   charge of at least 0.3 / 0.6 / 0.85 smashes a small / medium / big one:
   +1 / +2 / +4; too weak, −1 and it bounces back 100 px (time to charge
-  again). One that reaches Rhyhorn: −2, and it's stunned for 0.6 s. A bot
+  again). One that reaches Rhyhorn: −2, and it's dazed for 0.6 s (stars:
+  no smashing, but a press starts the charge), and the other boulders roll
+  back so the nearest is 100 px beyond the reach (`CLEAR_AFTER_BUMP`). A bot
   timing both presses perfectly scores 27–54 (40 on average); with human
-  timing errors (σ 40 ms) about 39, (σ 70 ms) about 30; mashing, 0.
+  timing errors (σ 40 ms) about 38, (σ 70 ms) about 31 (at worst ~15 in
+  1 game in 10); mashing, 0.
 - **Upstream** (Dratini): Dratini sinks (300 px/s²) unless you press
   (Space, Up, or a tap: each sends it up at 140 px/s, about 33 px). Rock
   pairs come every 1.3–1.7 s (0.4 less by the end) with a gap of 104 px
