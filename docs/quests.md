@@ -701,7 +701,7 @@ from the Route 11 Gate.
 ### The Safari Zone (Part A: the maze)
 
 A building at Fuchsia City's east end (`inside` "safari"; placeholder art).
-Up at it: pay **₽500** for **800 steps** (`safari.FEE`, `STEPS`; one step
+Up at it: pay **₽500** for **600 steps** (`safari.FEE`, `STEPS`; one step
 per tile walked, shown on screen). At 0 steps: "Ding-dong! Time's up!",
 back outside. Saving inside saves outside (a visit doesn't outlast a save).
 
