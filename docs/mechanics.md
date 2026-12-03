@@ -1105,15 +1105,16 @@ ends with the score (Enter or a tap goes back to the map).
   tap the nest): an awake egg (62%) +1, a cracked golden one (10%) +3, a
   sleeping one (28%) −2; an empty nest −1. A quick, careful bot scores
   51–66, a slower one about 40, one that bops everything about 27.
-- **Rock Smash** (Rhyhorn): boulders roll at Rhyhorn (90 px/s at first,
-  180 at the end; one every 1.0–1.6 s, 0.45 less by the end): small (45%),
+- **Rock Smash** (Rhyhorn): boulders roll at Rhyhorn (80 px/s at first,
+  140 at the end; one every 1.1–1.7 s, 0.3 less by the end): small (45%),
   medium (35%) or big (20%). Press (Space, Enter, Up, or a tap) to start
-  charging: the meter fills in 0.8 s, then falls back and fills again; press
-  again to smash the nearest boulder within 70 px of the horn. A charge of
-  at least 0.3 / 0.6 / 0.85 smashes a small / medium / big one: +1 / +2 /
-  +4; too weak, −1 and it bounces back. One that reaches Rhyhorn: −2, and
-  it's stunned for 0.6 s. A well-timed bot scores 27–50 (38 on average);
-  mashing, 0.
+  charging: the meter fills in 0.65 s, then falls back and fills again;
+  press again to smash the nearest boulder within 70 px of the horn. A
+  charge of at least 0.3 / 0.6 / 0.85 smashes a small / medium / big one:
+  +1 / +2 / +4; too weak, −1 and it bounces back 100 px (time to charge
+  again). One that reaches Rhyhorn: −2, and it's stunned for 0.6 s. A bot
+  timing both presses perfectly scores 27–54 (40 on average); with human
+  timing errors (σ 40 ms) about 39, (σ 70 ms) about 30; mashing, 0.
 - **Upstream** (Dratini): Dratini sinks (300 px/s²) unless you press
   (Space, Up, or a tap: each sends it up at 140 px/s, about 33 px). Rock
   pairs come every 1.3–1.7 s (0.4 less by the end) with a gap of 104 px

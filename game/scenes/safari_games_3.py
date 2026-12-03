@@ -291,10 +291,14 @@ SMASH_KEYS = (pygame.K_SPACE, pygame.K_RETURN, pygame.K_z, pygame.K_UP)
 RHYHORN_X = 120          # its horn's tip
 SMASH_Y = 300            # the ground the boulders roll on
 REACH = 70               # px in front of the horn a charge reaches
-CHARGE_TIME = 0.8        # seconds from empty to full (then it falls back: it's timing, not holding)
+CHARGE_TIME = 0.65       # seconds from empty to full (then it falls back: it's timing, not holding)
 ROCKS = {"small": (12, 0.3, 1), "medium": (17, 0.6, 2), "big": (23, 0.85, 4)}  # radius, charge needed, points
 BUMP_COST, BOUNCE_COST = 2, 1
+BOUNCE_BACK = 100        # px a boulder hit too weakly bounces back
 STUN_TIME = 0.6
+ROCK_SPEED = (80, 140)   # px/s at the start, at the end
+ROCK_EVERY = (1.1, 1.7)  # seconds between boulders at the start...
+ROCK_SOONER = 0.3        # ... and this much less by the end
 
 
 class RockSmash(MiniGame):
@@ -347,7 +351,7 @@ class RockSmash(MiniGame):
                 self.bits.append([rock[1], SMASH_Y - radius, self.rng.uniform(-60, 160), self.rng.uniform(-240, -80),
                                   0.0, (120, 110, 100)])
         else:  # not hard enough: it bounces back a little
-            rock[1] += 40
+            rock[1] += BOUNCE_BACK
             self.pop(rock[1], SMASH_Y - 2 * radius - 14, -BOUNCE_COST)
 
     def play(self, dt: float) -> None:
@@ -358,10 +362,10 @@ class RockSmash(MiniGame):
             self.charging += dt
         self.next_rock -= dt
         if self.next_rock <= 0:
-            self.next_rock = self.rng.uniform(1.0, 1.6) - 0.45 * progress
+            self.next_rock = self.rng.uniform(*ROCK_EVERY) - ROCK_SOONER * progress
             size = self.rng.choices(tuple(ROCKS), weights=(45, 35, 20))[0]
             self.rocks.append([size, W + 30.0, 0.0])
-        speed = 90 + 90 * progress
+        speed = ROCK_SPEED[0] + (ROCK_SPEED[1] - ROCK_SPEED[0]) * progress
         for rock in self.rocks:
             rock[1] -= speed * dt
             rock[2] += speed * dt / ROCKS[rock[0]][0]
