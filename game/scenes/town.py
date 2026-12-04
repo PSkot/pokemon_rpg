@@ -261,6 +261,8 @@ class TownScene(MapScene):
             if quests.step(self.game, building.tree) is None and not DEV.open_doors:  # (no Cut yet)
                 gym = self._route_in(building)
                 self.show(quest_ui.Dialogue([("", gym.blocked if gym else building.note)]))
+            elif not hms.can_cut(self.game) and not DEV.open_doors:  # (Cut, but no Cascade Badge)
+                self.show(quest_ui.Dialogue([("", hms.NO_CUT_BADGE)]))
             else:  # cut it down, once and for all
                 self.game.trainers.add(self._tree_key(building))
                 lead = self.game.party[0].name

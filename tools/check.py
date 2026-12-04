@@ -661,6 +661,36 @@ def check_route_21() -> int:
     return n
 
 
+def check_cut() -> int:
+    """Cut needs the Cascade Badge outside battle (as in Red/Blue): with Cut
+    but not the badge, the tree over the Vermilion Gym's door stays."""
+    from game.scenes.town import TownScene
+    from game.world import hms, quests
+    from game.world.towns import TOWNS
+    n = 0
+    try:
+        town = TOWNS["vermilion"]
+        gym = next(b for b in town.buildings if b.tree)
+        for badge in (False, True):
+            g = new_game()
+            for key, quest in quests.QUESTS.items():
+                if key not in ("thunder_badge", "cascade_badge"):
+                    g.quests[key] = len(quest.steps)
+            g.quests["thunder_badge"] = 0
+            if badge:
+                g.quests["cascade_badge"] = len(quests.QUESTS["cascade_badge"].steps)
+            assert hms.can_cut(g) == badge, "can_cut"
+            scene = TownScene(g, town)
+            scene.place_player(gym.x + 8)
+            assert scene._building_at_player() is gym, "not at the gym"
+            scene.interact()
+            assert scene._tree_at(gym) != badge, f"tree {'stays' if badge else 'cut'} with badge={badge}"
+        n += 1
+    except Exception:
+        fail("cut")
+    return n
+
+
 def check_mansion() -> int:
     """The Pokémon Mansion: its statues and gates always let the Secret Key
     be reached (in a few throws) and never trap the player; every floor
@@ -868,6 +898,7 @@ SECTIONS = {
     "surf": check_surf, "seafoam": check_seafoam, "cinnabar": check_cinnabar,
     "mansion": check_mansion, "fossils": check_fossils,
     "cinnabar_gym": check_cinnabar_gym, "route_21": check_route_21,
+    "cut": check_cut,
 }
 SLOW = {"moves", "battles"}
 

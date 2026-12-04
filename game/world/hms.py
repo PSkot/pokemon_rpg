@@ -10,12 +10,19 @@ Surf: Water Pokémon learn Surf, and water maps (`Theme.sea`) can be
 crossed: on the water the party's first Water Pokémon carries the player
 (it shows instead of the lead, `MapScene.update`). Without a Water
 Pokémon in the party, there's no going on the water.
+
+Cut (HM01, a key item from the S.S. Anne): as in Red/Blue, it can only be
+used outside battle with the Cascade Badge (`can_cut`), so Misty can't be
+skipped: the tree over the Vermilion Gym's door stays until then.
 """
 
 from ..mechanics.pokemon import Monster
 from ..mechanics.talents import MAX_EQUIPPED
 
 SURF_ITEM = "HM03 Surf"
+CUT_BADGE = "cascade_badge"  # (the quest that gives it)
+NO_CUT_BADGE = ("Cut needs the Cascade Badge to be used outside battle. The Cerulean Gym's leader, Misty, "
+                "gives it.")
 # HM -> (its move's key, the type that learns it)
 HMS = {SURF_ITEM: ("surf", "water")}
 
@@ -59,6 +66,12 @@ def can_surf(game) -> str:
     if not surfer(game):
         return "The water is deep. You need a Water Pokémon in your team to Surf."
     return ""
+
+
+def can_cut(game) -> bool:
+    """Whether Cut can be used on the map (the Cascade Badge is won)."""
+    from . import quests
+    return quests.is_done(game, CUT_BADGE)
 
 
 def use(game, item: str) -> str:

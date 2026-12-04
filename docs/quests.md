@@ -391,9 +391,11 @@ yet.
 
 - **Starts:** automatically when quest 13 is done (with HM01 Cut).
 - **Steps:** a small tree grows over the **Vermilion Gym**'s door
-  (`Building.tree`; Up before Cut: "It would have to be cut down"). The
-  first Up once the quest has started cuts it down for good ("<lead> used
-  Cut!"); then Up walks the gym. Defeat the **Thunder Battalion**, the
+  (`Building.tree`; Up before Cut: "It would have to be cut down"). As in
+  Red/Blue, Cut needs the **Cascade Badge** to be used outside battle
+  (`hms.can_cut`; without it Up says so), so Misty can't be skipped. The
+  first Up once the quest has started (with the badge) cuts it down for
+  good ("<lead> used Cut!"); then Up walks the gym. Defeat the **Thunder Battalion**, the
   third of three waves, fought by **three** Pokémon the player picks
   (`Route.wave_team` = 3): Privates (Pikachu, Voltorb, Magnemite 27),
   Sergeants (Magnemite, Voltorb, Pikachu 28), then the battalion: Raichu 31,

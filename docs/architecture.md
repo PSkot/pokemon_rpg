@@ -385,7 +385,8 @@ you are working on.
   `Room.folk` (townsfolk in a dungeon room, `OverworldScene._talk`) and
   gives HM01 Cut; `Route.needs` "active": shut once the ship has sailed).
   Then quest "thunder_badge": the Vermilion Gym's door has a small tree
-  (`Building.tree`, `props/cut_tree.png`; the first Up once the quest has
+  (`Building.tree`, `props/cut_tree.png`; it needs the Cascade Badge too,
+  `hms.can_cut`; the first Up once the quest has
   started cuts it, kept in `Game.trainers` "cut:<town>/<building>"); route
   "vermilion_gym" (`VERMILION_GYM`, built: steel; the Thunder Battalion's
   waves of Pikachu, Voltorb, Magnemite, then Raichu's band; `wave_team=3`,
