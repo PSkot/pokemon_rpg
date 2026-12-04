@@ -1,7 +1,8 @@
 """The Cinnabar Gym's quiz machines (`Route.puzzle` "quiz", questions in
 world/quiz.py), after Blaine's quiz in Red/Blue: one machine on the walk
-before each of the gym's waves. Up at one asks its question; a right
-answer skips its wave (`skipped`), a wrong one leaves it to be fought.
+before each of the gym's waves. Up at one asks its question; every wave
+is fought, but a right answer sends its wave in one Pokémon short
+(`wave_team`), a wrong one leaves it whole.
 Each machine is asked once a trip (`Instance.rooms["quiz"]`: the answers
 so far, None for unasked).
 """
@@ -40,9 +41,13 @@ class QuizHall:
     def machine_at(self, x: float) -> int | None:
         return next((i for i, mx in enumerate(self.machines) if abs(x - mx) < REACH), None)
 
-    def skipped(self, wave: int) -> bool:
-        """Whether wave `wave` (its machine's index) is skipped: answered right."""
-        return wave < len(self.answers) and self.answers[wave] is True
+    def wave_team(self, wave: int, team) -> list:
+        """Wave `wave`'s team (its machine's index): answered right, its last
+        Pokémon stays out of the fight (never its only one)."""
+        team = list(team)
+        if wave < len(self.answers) and self.answers[wave] is True and len(team) > 1:
+            team = team[:-1]
+        return team
 
     def draw(self, layer: pygame.Surface, t: float) -> None:
         for i, x in enumerate(self.machines):
@@ -52,7 +57,7 @@ class QuizHall:
             if answer is None:  # a "?" over it, bobbing
                 y = box.top - 8 + round(2 * math.sin(t * 4 + i))
                 color = (255, 220, 90)
-            else:  # a lamp: green (its wave skipped) or red (to be fought)
+            else:  # a lamp: green (its wave one short) or red (to be fought)
                 y = box.top - 6
                 color = RIGHT if answer else WRONG
             glow = pygame.Surface((14, 14), pygame.SRCALPHA)
@@ -110,7 +115,7 @@ class QuizPanel:
         if self.picked is None:
             hint = "Up/Down: choose   Enter: answer"
         elif self.picked == self.right:
-            hint = "Correct! Its wave steps aside. (Enter)"
+            hint = "Correct! Its wave fights one short. (Enter)"
         else:
-            hint = "Wrong! That wave will fight you. (Enter)"
+            hint = "Wrong! Its wave fights at full strength. (Enter)"
         ui.text(window, hint, (self.RECT.right - 12, self.RECT.bottom - 18), ui.GREY, size=20, align="right")

@@ -956,8 +956,9 @@ the Route 8 Gate (east).
   the volcano (route "cinnabar_gym", theme `CINNABAR_GYM`, painted wall and
   backdrop). As in Red/Blue, **quiz machines**: one on the walk before each
   of the three waves (`puzzle` "quiz", `scenes/quiz.py`; see
-  `mechanics.md`, *Blaine's quiz*). A right answer skips its wave, a wrong
-  one leaves it to fight; new questions each trip. The waves: **Hothead
+  `mechanics.md`, *Blaine's quiz*). Every wave is fought: a right answer
+  sends its wave in one Pokémon short, a wrong one leaves it whole; new
+  questions each trip. The waves: **Hothead
   Trainees** (Growlithe, Vulpix, Ponyta 58), **Fire Breathers** (Magmar,
   Charmeleon, Weezing 59), **Flame Riders** (Rapidash, Ninetales 60); then
   Blaine's **Flame Circle**, fought by three: a giant **Arcanine 63** with

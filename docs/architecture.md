@@ -581,8 +581,9 @@ you are working on.
   `world/quiz.py` holds the questions (`pick`: a trip's, from its seed),
   `scenes/quiz.QuizHall` the machines on the walk (one per wave, props
   `quiz_machine.png`; answers kept in `Instance.rooms["quiz"]`) and
-  `QuizPanel` the question; `OverworldScene._start_waves` leaves out the
-  waves whose machine was answered right.
+  `QuizPanel` the question; `OverworldScene._start_waves` fights every
+  wave, those whose machine was answered right one Pokémon short
+  (`QuizHall.wave_team`).
 - The skate road (`Theme.skate`): `level._downhill` steps the ground down
   to the right; `Player.skating` gives the player momentum (`vx`, 1-tile
   steps are ramps) and draws a board under it (`tileset.draw_skateboard`,

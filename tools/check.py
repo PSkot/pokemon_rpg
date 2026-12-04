@@ -758,8 +758,8 @@ def check_fossils() -> int:
 def check_cinnabar_gym() -> int:
     """The Cinnabar Gym's quiz: every trip asks different questions, all
     with three answers and one right; a machine is answered once a trip
-    (kept in the trip); a right answer drops its wave from the arena's
-    chain, a wrong one keeps it; the gym opens with its quest."""
+    (kept in the trip); every wave is fought, a right answer's one
+    Pokémon short; the gym opens with its quest."""
     import pygame as _pg
     from game.scenes.overworld import OverworldScene
     from game.scenes.quiz import QuizPanel
@@ -805,14 +805,15 @@ def check_cinnabar_gym() -> int:
         chain = []
 
         def battle(_boss, _team, _encounter, name, *_, next_battle=None, **__):
-            chain.append(name)  # (each battle of the chain in turn, as if won)
+            chain.append((name, len(_encounter)))  # (each battle of the chain in turn, as if won)
             if next_battle:
                 next_battle()
             return Scene()
 
         again._battle = battle
         again._start_waves(again.boss, g.party)
-        assert chain == [gym.waves[1].name, gym.trainer], f"waves fought: {chain}"
+        expect = [(w.name, len(w.team) - (i != 1)) for i, w in enumerate(gym.waves)]
+        assert chain == expect + [(gym.trainer, len(gym.boss_group))], f"waves fought: {chain}"
         n += 1
     except Exception:
         fail("cinnabar_gym")

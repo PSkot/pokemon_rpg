@@ -1764,7 +1764,7 @@ always the same spot), with its team in a row.
 | Silph Co. 9F | Rocket Gang (Rocket) | Machoke 50, Primeape 50, Arbok 50 | ₽750 |
 | Silph Co. 9F | Rocket Elite (Rocket) | Persian 51, Hypno 51 | ₽765 |
 | Silph Co. (boss) | Rocket Boss | Persian 54, Nidoking 51, Nidoqueen 51, Kangaskhan 51 | ₽2,524 |
-| Cinnabar Gym (boss) | Flame Circle (Blaine) | Arcanine 63, Rapidash 58, Ninetales 57, Magmar 57 (after the waves its quiz machines don't skip: Growlithe, Vulpix, Ponyta 58; Magmar, Charmeleon, Weezing 59; Rapidash, Ninetales 60; fought by three) | ₽2,821 |
+| Cinnabar Gym (boss) | Flame Circle (Blaine) | Arcanine 63, Rapidash 58, Ninetales 57, Magmar 57 (after three waves, each one Pokémon short if its quiz machine was answered right: Growlithe, Vulpix, Ponyta 58; Magmar, Charmeleon, Weezing 59; Rapidash, Ninetales 60; fought by three) | ₽2,821 |
 | Saffron Gym (boss) | Mind Circle (Sabrina) | Alakazam 53, Kadabra 49, Mr. Mime 49, Venomoth 50 (after its two waves: Drowzee 48, Kadabra 47, Hypno 48; Mr. Mime 48, Venomoth 49; fought by three) | ₽2,475 |
 | Fighting Dojo | White Belts (Black Belt) | Machop 50, Mankey 50, Machop 50 | ₽625 |
 | Fighting Dojo | Brown Belts (Black Belt) | Primeape 51, Machoke 50 | ₽625 |

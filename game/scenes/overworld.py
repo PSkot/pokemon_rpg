@@ -247,8 +247,8 @@ class OverworldScene(MapScene):
         """Quiz machine `i` (the Cinnabar Gym): its question, once a trip."""
         quiz = self.quiz
         if quiz.answers[i] is not None:
-            line = ("The machine's screen reads: CORRECT! Its wave has stepped aside." if quiz.answers[i] else
-                    "The machine's screen reads: WRONG! Its wave is waiting for you in the arena.")
+            line = ("The machine's screen reads: CORRECT! Its wave will fight one short." if quiz.answers[i] else
+                    "The machine's screen reads: WRONG! Its wave waits in the arena at full strength.")
             self.show(quest_ui.Dialogue([("", line)]))
             return
 
@@ -638,8 +638,9 @@ class OverworldScene(MapScene):
         after another (no healing in between), fought by `team` alone. Losing
         any of them is losing the gym; the last one is the boss battle."""
         route = self.instance.route
-        waves = [(w.name, list(w.team), w.prize) for i, w in enumerate(route.waves)
-                 if not (self.quiz and self.quiz.skipped(i))]  # (the Cinnabar Gym: a right answer skips its wave)
+        # (the Cinnabar Gym: a right answer sends its wave in one Pokémon short)
+        waves = [(w.name, self.quiz.wave_team(i, w.team) if self.quiz else list(w.team), w.prize)
+                 for i, w in enumerate(route.waves)]
         waves += [(self.trainer, boss.encounter, route.prize)]
 
         def battle(i: int) -> BattleScene:
