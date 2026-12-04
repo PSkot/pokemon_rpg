@@ -1001,8 +1001,9 @@ then Up at him opens his menu:
 
 The Cinnabar Gym has a quiz machine on the walk before each of its three
 waves (`MACHINES`). Up at one asks a question picked for the trip (from
-`QUESTIONS`, 30 of them: types, evolutions and the journey so far; none
-twice in a trip), with three answers. Every wave is fought, then the
+`QUESTIONS`, 30 hard ones: type matchups on this world's chart (4× and ¼×
+hits, immunities, Gen 1 quirks), dual types, evolution levels and base
+stats; none twice in a trip), with three answers. Every wave is fought, then the
 Flame Circle: a right answer sends its machine's wave in one Pokémon short
 (its last-listed), a wrong one leaves it whole. Each machine is asked once
 a trip (a new trip, new questions). Fought by three at Lv62/61 with 3 Hyper
