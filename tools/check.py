@@ -352,7 +352,7 @@ def check_puzzles() -> int:
                                 if f % 25 == 0:
                                     scene.jump = True
                                 scene.update(DT)
-                            free = boulder.rect.left > ladder.x + 12 or boulder.rect.right < ladder.x - 12
+                            free = boulder.clear and abs(boulder.ladder - ladder.x) < 1
                             assert free == strength, f"{key}/{room.key}: ladder free {free} with strength {strength}"
                             n += 1
                         except Exception:

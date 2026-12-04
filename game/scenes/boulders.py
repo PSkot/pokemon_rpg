@@ -66,6 +66,14 @@ class Boulder:
         self.slide = 0.0      # seconds left of the slide being drawn
         self.slide_from = 0   # columns it slid (drawn offset fades from this)
         self.push = 0.0
+        self.ladder = 0.0     # the x of the ladder it sits over
+        self.cleared = False  # (said once it's off the ladder)
+
+    @property
+    def clear(self) -> bool:
+        """Off its ladder, with room to climb down beside it."""
+        r = self.rect
+        return r.left > self.ladder + 12 or r.right < self.ladder - 12
 
     @property
     def rows(self) -> range:
@@ -108,6 +116,7 @@ class BoulderField:
         for i, x in enumerate(xs):
             col = _spot(level, int(x // TILE))
             b = Boulder(col, level.surface[int(x // TILE)], seed * 31 + i)
+            b.ladder = x
             self.boulders.append(b)
             self._carve(b, SOLID)
         self.toast, self.toast_t = "", 0.0
@@ -138,6 +147,7 @@ class BoulderField:
             self._carve(b, EMPTY)
             b.col = col
             self._carve(b, SOLID)
+            b.cleared = b.clear
 
     @property
     def cols(self) -> list[int]:
@@ -166,9 +176,14 @@ class BoulderField:
                 if self._can_move(b, pressing):
                     self.move(b, pressing)
                     b.slide, b.slide_from = SLIDE_TIME, -pressing
-                    if not self.told:
+                    if b.clear and not b.cleared:
+                        self._say("The boulder rolled off a ladder! The way down is open.")
+                        b.cleared = self.told = True
+                    elif not self.told:
                         self._say(f"{lead} used Strength! It can move boulders.")
                         self.told = True
+                elif b.clear:
+                    self._say("It won't go any further, but the ladder is clear. (Up: climb down.)")
                 else:
                     self._say("The boulder won't go any further this way.")
 
