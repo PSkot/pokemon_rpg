@@ -454,7 +454,7 @@ you are working on.
   the office's boss guards its back door out (Silph Co., quest "silph_co",
   works the same way: `SILPH_CO`; a room can have its own painted wall and
   battle backdrop, `Room.wall`, as its President's office does; Strength's
-  boulders, `Room.boulders`, `scenes/boulders.BoulderField`: solid tiles
+  boulders, `Room.boulders`, `scenes/boulders.BoulderField`: solid tiles (low enough to jump over; a covered ladder can't be used)
   carved in and moved a column at a time, over a ladder to a bonus room
   with its own `pool`, `boss_scale`, `boss_chest` and `boss_loot`; the
 

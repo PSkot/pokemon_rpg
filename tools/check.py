@@ -17,7 +17,8 @@ Sections:
 - battles: a few battles played out round by round to a win or a loss;
 - safari: every Safari minigame plays to the end;
 - puzzles: the Saffron Gym's warp pads always lead through to the arena;
-  Strength's boulders push off their ladders (and don't without it);
+  Strength's boulders push off their ladders (and don't without it), and
+  can be jumped over either way;
 - packs: running from a pack puts the player back where they came from;
   a Repel lets the player through weaker wild packs;
 - swaps: each swap quest plays through, and nobody's gear is lost.
@@ -347,6 +348,10 @@ def check_puzzles() -> int:
                             scene = OverworldScene(Instance(route, route.towns[1], index=i), g)
                             boulder = scene.boulders.boulders[0]
                             ladder = next(t for s, t in scene.stairs if s.to == target)
+                            for x in (boulder.rect.left - 11, boulder.rect.right + 11):  # (no reaching past it)
+                                scene.place_player(x, -1 if x > boulder.rect.right else 1)
+                                at = scene._stair_at_player()
+                                assert not (at and at[0].to == target), f"{key}/{room.key}: ladder reached past the boulder"
                             scene.place_player(boulder.rect.left - 24)
                             for f in range(300):
                                 if f % 25 == 0:
@@ -354,6 +359,18 @@ def check_puzzles() -> int:
                                 scene.update(DT)
                             free = boulder.clear and abs(boulder.ladder - ladder.x) < 1
                             assert free == strength, f"{key}/{room.key}: ladder free {free} with strength {strength}"
+                            # ... and, pushed or not, a full jump gets over it: it never shuts the room
+                            held = touch.pressed
+                            touch.pressed = lambda: type("Held", (), {
+                                "__getitem__": lambda self, k: k in (pg.K_RIGHT, pg.K_SPACE)})()
+                            scene.wild = []
+                            scene.place_player(boulder.rect.left - 24)
+                            for f in range(240):
+                                if f % 20 == 0:
+                                    scene.jump = True
+                                scene.update(DT)
+                            touch.pressed = held
+                            assert scene.player.x > boulder.rect.right, f"{key}/{room.key}: stuck behind the boulder"
                             n += 1
                         except Exception:
                             fail(f"boulder {key}/{room.key} (strength {strength})")

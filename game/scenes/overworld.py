@@ -211,7 +211,8 @@ class OverworldScene(MapScene):
     def _stair_at_player(self) -> tuple[Stair, Doorway | Ladder] | None:
         """The (open) stair or doorway of a dungeon room the player stands at."""
         return next(((stair, thing) for stair, thing in self.stairs
-                     if not thing.sealed and self.player.body_rect.colliderect(thing.rect)), None)
+                     if not thing.sealed and self.player.body_rect.colliderect(thing.rect)
+                     and not (self.boulders and self.boulders.covers(thing.x))), None)
 
     def _folk_at_player(self):
         """(folk, x) of who the player stands next to, if anyone."""

@@ -1,7 +1,8 @@
 """Strength's boulders (HM04 Strength, from the Safari Zone Warden): big
 boulders in dungeon rooms (`Room.boulders`), sitting over a ladder to a
-bonus room. A boulder is `WIDTH` × `HEIGHT` tiles of solid rock, too tall
-to jump. With Strength in the bag, walking into one and keeping on
+bonus room. A boulder is `WIDTH` × `HEIGHT` tiles of solid rock: a full
+jump gets on top and over it (it never shuts the way on through a room),
+but a ladder under it can't be reached. With Strength in the bag, walking into one and keeping on
 pushing (`PUSH_TIME`) slides it a tile along the ground; it won't climb a
 step or squeeze under a ledge. Without it, it won't budge. Where each one
 has been pushed is kept in the room's state for the trip (so coming back
@@ -17,7 +18,7 @@ import pygame
 
 from ..world.level import EMPTY, SOLID, TILE, Level
 
-WIDTH, HEIGHT = 4, 4   # tiles (a jump reaches just under 4 tiles)
+WIDTH, HEIGHT = 4, 3   # tiles (a jump reaches just under 4: over it, never stuck behind it)
 PUSH_TIME = 0.35       # seconds of pushing per tile
 SLIDE_TIME = 0.22      # seconds a slide takes (drawn; the rock is already there)
 TOAST_TIME = 2.6
@@ -95,7 +96,7 @@ def _spot(level: Level, ladder: int) -> int:
         return all(0 <= c < level.cols and level.surface[c] == ground for c in range(c0, c1))
 
     best, best_room = ladder - WIDTH // 2, -1
-    for col in range(ladder - WIDTH + 1, ladder + 1):
+    for col in range(ladder - WIDTH + 2, ladder):  # (over it, from both sides: no reaching it past an edge)
         if not flat(col, col + WIDTH):
             continue
         for push in (1, -1):  # pushed right (stand on its left), or left
@@ -148,6 +149,10 @@ class BoulderField:
             b.col = col
             self._carve(b, SOLID)
             b.cleared = b.clear
+
+    def covers(self, x: float) -> bool:
+        """Whether a boulder still sits on the ladder at `x`."""
+        return any(abs(b.ladder - x) < 1 and not b.clear for b in self.boulders)
 
     @property
     def cols(self) -> list[int]:
