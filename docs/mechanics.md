@@ -1002,13 +1002,13 @@ then Up at him opens his menu:
 The Cinnabar Gym has a quiz machine on the walk before each of its three
 waves (`MACHINES`). Up at one asks a question picked for the trip (from
 `QUESTIONS`, 30 of them: types, evolutions and the journey so far; none
-twice in a trip), with three answers. A right answer skips that machine's
-wave; a wrong one leaves it to be fought. Each machine is asked once a
-trip (a new trip, new questions). Fought by three at Lv62/61 with 3 Hyper
+twice in a trip), with three answers. Every wave is fought, then the
+Flame Circle: a right answer sends its machine's wave in one Pokémon short
+(its last-listed), a wrong one leaves it whole. Each machine is asked once
+a trip (a new trip, new questions). Fought by three at Lv62/61 with 3 Hyper
 Potions and 2 Max Potions (`tools/balance_sim.py --only "Cinnabar Gym"`):
-every answer right (the Flame Circle alone) wins about 78%, two right (the
-last wave, then the circle) about 63%, none right (all three waves) about
-47%.
+every answer right wins about 69%, the first two right about 57%, none
+right about 47%.
 
 ## Fossils
 

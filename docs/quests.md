@@ -965,7 +965,7 @@ the Route 8 Gate (east).
   Rapidash 58, Ninetales 57 and Magmar 57. Arcanine: "Blaine wishes you to
   have the Volcano Badge" (key item; the Secret Key is used up).
 - **Balance:** a party of three at Lv62/61 with 3 Hyper Potions and 2 Max
-  Potions wins about 78% with every answer right, 63% with two, 47% with
+  Potions wins about 69% with every answer right, 57% with two, 47% with
   none.
 - **Rewards:** ₽3,800, 3,600 XP, 3 Hyper Potions, 2 Max Potions, 2 Revives
   and an **Epic** gear piece (item level 62), on top of the circle's prize
