@@ -620,6 +620,47 @@ def check_cinnabar() -> int:
     return n
 
 
+def check_route_21() -> int:
+    """Route 21: Cinnabar Island's east edge to Pallet Town's west, shut from
+    Pallet until the Volcano Badge; its quest starts with the badge and ends
+    when it's walked through; island groups are its grass's Pokémon, the
+    water's the sea's."""
+    from game.world import quests
+    from game.world.instance import ROUTES, Instance
+    from game.world.towns import TOWNS
+    n = 0
+    try:
+        sea = ROUTES["route_21"]
+        assert sea.theme.sea and sea.towns == ("cinnabar", "pallet"), "route"
+        assert TOWNS["cinnabar"].exit_to(sea.key) == "right" and TOWNS["pallet"].exit_to(sea.key) == "left"
+        assert sea.needs_from == "pallet", "Cinnabar's end is always open"
+        g = new_game()
+        for key, quest in quests.QUESTS.items():
+            if key not in ("volcano_badge", "route_21"):
+                g.quests[key] = len(quest.steps)
+        g.quests["volcano_badge"] = 0
+        assert not quests.open_for(g, sea.needs), "open from Pallet before the Volcano Badge"
+        quests.step_forward(g, "volcano_badge")
+        assert quests.open_for(g, sea.needs), "shut after the Volcano Badge"
+        assert quests.is_active(g, "route_21"), "its quest starts with the Volcano Badge"
+        quests.cleared(g, "route_21")
+        assert quests.is_done(g, "route_21"), "walking it through finishes its quest"
+        shore = {e.species for e in sea.theme.shore_pool}
+        water = {e.species for e in sea.theme.pool}
+        lands = wets = 0
+        for seed in range(6):
+            for i in range(sea.maps):
+                level = Instance(sea, "cinnabar", seed=seed, index=i).level()
+                for spawn in level.spawns:
+                    assert {sp for sp, _ in spawn.encounter} <= (shore if spawn.land else water), "wrong pool"
+                    lands, wets = lands + spawn.land, wets + (not spawn.land)
+        assert lands and wets, f"islands {lands}, water {wets}"
+        n += 1
+    except Exception:
+        fail("route_21")
+    return n
+
+
 def check_mansion() -> int:
     """The Pokémon Mansion: its statues and gates always let the Secret Key
     be reached (in a few throws) and never trap the player; every floor
@@ -826,7 +867,7 @@ SECTIONS = {
     "puzzles": check_puzzles, "packs": check_packs, "swaps": check_swaps,
     "surf": check_surf, "seafoam": check_seafoam, "cinnabar": check_cinnabar,
     "mansion": check_mansion, "fossils": check_fossils,
-    "cinnabar_gym": check_cinnabar_gym,
+    "cinnabar_gym": check_cinnabar_gym, "route_21": check_route_21,
 }
 SLOW = {"moves", "battles"}
 

@@ -50,6 +50,7 @@ class Spawn:
     x: float
     feet_y: float
     encounter: list[tuple[str, int]]
+    land: bool = False  # on dry ground (a water map's island: `Theme.shore_pool`)
 
 
 @dataclass
@@ -215,16 +216,17 @@ def _pick(rng: random.Random, weighted):
     return rng.choices([i for i, _ in weighted], weights=[w for _, w in weighted])[0]
 
 
-def encounter(theme: Theme, rng: random.Random) -> list[tuple[str, int]]:
-    """A random group of wild Pokémon from the theme's pool."""
+def encounter(theme: Theme, rng: random.Random, land: bool = False) -> list[tuple[str, int]]:
+    """A random group of wild Pokémon from the theme's pool (an island's own, on land)."""
     size = _pick(rng, theme.group_sizes)
-    entries = [_pick(rng, [(e, e.weight) for e in theme.pool]) for _ in range(size)]
+    pool = theme.pool_at(land)
+    entries = [_pick(rng, [(e, e.weight) for e in pool]) for _ in range(size)]
     return [(e.species, rng.randint(*e.levels)) for e in entries]
 
 
-def extra_member(theme: Theme, rng: random.Random) -> tuple[str, int]:
+def extra_member(theme: Theme, rng: random.Random, land: bool = False) -> tuple[str, int]:
     """One more wild Pokémon from the theme's pool (a bigger group)."""
-    e = _pick(rng, [(e, e.weight) for e in theme.pool])
+    e = _pick(rng, [(e, e.weight) for e in theme.pool_at(land)])
     return e.species, rng.randint(*e.levels)
 
 
@@ -289,10 +291,14 @@ def generate(theme: Theme, seed: int, final: bool = False, cols: int | None = No
     # Wild Pokémon, spread out along the ground.
     col = FLAT_ENDS + rng.randint(4, 8)
     while col < cols - end:
-        x = col * TILE + TILE / 2
-        group = encounter(theme, rng)
-        if clear(col):
-            level.spawns.append(Spawn(x, surface[col] * TILE, group))
+        at = col
+        if theme.shore_pool and water[col]:  # (an island close by: there, in its grass)
+            near = [c for c in range(col - 2, col + 3) if 0 <= c < cols and not water[c] and clear(c)]
+            at = min(near, key=lambda c: abs(c - col), default=col)
+        land = not water[at]
+        group = encounter(theme, rng, land)
+        if clear(at):
+            level.spawns.append(Spawn(at * TILE + TILE / 2, surface[at] * TILE, group, land))
         col += rng.randint(9, 16)
 
     # Chests: on platforms when there are some (a reward for the climb).

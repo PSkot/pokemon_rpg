@@ -563,7 +563,11 @@ you are working on.
   from the Seafoam Islands stop's right edge) leads on to Cinnabar Island
   (town "cinnabar", theme `CINNABAR`: a sea theme with a painted far
   layer, `far/cinnabar.png`, drawn instead of `_open_sea`'s water; its
-  buildings `pokemon_mansion.png` 160×160 and `cinnabar_lab.png`). The Pokémon Mansion (`world/cinnabar.py`,
+  buildings `pokemon_mansion.png` 160×160 and `cinnabar_lab.png`).
+  Route 21 (theme `ROUTE_21`, Cinnabar's right edge → Pallet's left) has
+  grassy islands: `Theme.shore_pool` is where a water map's groups on
+  land come from (`Spawn.land`; `level.generate` moves a group onto an
+  island within 2 tiles), and `tileset._tuft` draws its tall grass. The Pokémon Mansion (`world/cinnabar.py`,
   joining `ROUTES` like the sea routes) is a dungeon whose rooms have
   `Room.puzzle` "statues": `world/mansion.py` holds each floor's gates,
   statues and journal pages (`LAYOUTS`, flat spots via `Layout.spots`) and

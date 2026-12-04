@@ -971,6 +971,25 @@ the Route 8 Gate (east).
   and an **Epic** gear piece (item level 62), on top of the circle's prize
   and the gym's fancy chest.
 
+### The Way Home
+
+- **Starts:** automatically when *The Volcano Badge* is done.
+- **Before:** Route 21 is shut from Pallet Town's end (Pallet's Pidgey:
+  "Far too rough for anyone short of seven badges!"; `needs`
+  ("volcano_badge", "done"), `needs_from` "pallet"); from Cinnabar Island
+  it's always open.
+- **Steps:** Surf **Route 21** north (route "route_21", theme `ROUTE_21`:
+  the sea's Pokémon at Lv58–62, Tangela, Pidgeotto, Pidgeot and Raticate on
+  its grassy islands; 2 maps), from Cinnabar Island's right edge to Pallet
+  Town's left, and out at the far end (a "clear" step: flying home doesn't
+  count). Bands: **Tangled Lines** (Tangela 61, Seaking 61, Tentacruel 60)
+  and **Pallet Paddlers** (Starmie 62, Seadra 61) on the first map;
+  **Bald Brawlers** (Primeape 62, Machoke 61, Raticate 61), **Homeward
+  Tide** (Cloyster 62, Tentacruel 61, Kingler 61) and **The Big One**
+  (Gyarados 63, Seaking 61) on the second.
+- **Rewards:** ₽3,900, 3,700 XP, 3 Hyper Potions, 2 Max Potions and a
+  **Rare** gear piece (item level 62). Then: the Viridian Gym.
+
 ### Ancient Pokémon
 
 - **Starts:** automatically when *Cinnabar Island* is done.

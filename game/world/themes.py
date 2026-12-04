@@ -96,6 +96,9 @@ class Theme:
     # (world/hms.py); `water` is its colours (top, deep).
     sea: bool = False
     water: tuple[Color, Color] = ((72, 152, 216), (30, 70, 140))
+    # A water map's islands: wild groups standing on land come from here
+    # instead of `pool` (Route 21's Tangela grass); () = `pool` everywhere.
+    shore_pool: tuple[PoolEntry, ...] = ()
     # px a wild group's back row stands above the ground (overworld._lay_out);
     # 0 where a bright far wall would show the gap (the Seafoam Islands).
     back_row_lift: int = 5
@@ -107,7 +110,16 @@ class Theme:
     @property
     def levels(self) -> Range:
         """The lowest and highest level its Pokémon come at (chests' item levels)."""
-        return min(e.levels[0] for e in self.pool), max(e.levels[1] for e in self.pool)
+        return min(e.levels[0] for e in self.all_pool), max(e.levels[1] for e in self.all_pool)
+
+    @property
+    def all_pool(self) -> tuple[PoolEntry, ...]:
+        """Every wild Pokémon met here: the water's and the islands'."""
+        return self.pool + self.shore_pool
+
+    def pool_at(self, land: bool) -> tuple[PoolEntry, ...]:
+        """Where a wild group's Pokémon come from: an island's own, or the pool."""
+        return self.shore_pool if land and self.shore_pool else self.pool
 
 
 # The meadow: Route 1 (and the look of towns). Its Pokémon are Route 1's
@@ -530,6 +542,20 @@ ROUTE_20 = replace(SEA, key="route_20", name="Route 20", pool=tuple(
 # Pokémon five levels up on Route 19's.
 ROUTE_20_WEST = replace(SEA, key="route_20_west", name="Route 20", pool=tuple(
     replace(e, levels=(e.levels[0] + 5, e.levels[1] + 5)) for e in SEA_POOL))
+
+# Route 21 (Cinnabar Island north to Pallet Town): the sea's Pokémon eight
+# levels up on Route 19's, and on its grassy islands, as in Red/Blue,
+# Tangela with Pidgeotto, Pidgeot and Raticate (`Theme.shore_pool`).
+ROUTE_21 = replace(
+    SEA, key="route_21", name="Route 21", decor="route_21",
+    palette=replace(SEA.palette, top=(112, 176, 72), top_dark=(80, 140, 52), top_light=(156, 206, 104)),
+    pool=tuple(replace(e, levels=(e.levels[0] + 8, e.levels[1] + 8)) for e in SEA_POOL),
+    shore_pool=(
+        PoolEntry("tangela", 40, (58, 61)),
+        PoolEntry("pidgeotto", 25, (58, 61)),
+        PoolEntry("raticate", 20, (59, 62)),
+        PoolEntry("pidgeot", 15, (60, 62)),
+    ))
 
 # Cinnabar Island (a town: its pool is never met): the sandy shore, with the
 # island's volcano painted behind it (`far/cinnabar.png`).

@@ -160,6 +160,15 @@ def _shell(s, x, y, rng, p):
     pygame.draw.line(s, (150, 104, 90), (x, y - 3), (x, y - 1))
 
 
+def _tuft(s, x, y, rng, p):
+    """A clump of tall grass (Route 21's grassy islands)."""
+    for dx in range(-6, 7, 2):
+        h = rng.randint(7, 11) - abs(dx) // 2
+        tip = x + dx + rng.choice((-1, 0, 1))
+        pygame.draw.line(s, p.top_dark if dx % 4 else p.top, (x + dx, y + 1), (tip, y - h))
+        s.set_at((tip, y - h), p.top_light)
+
+
 def _moonstone(s, x, y, rng, p):
     """A faint violet glint (Mt. Moon)."""
     pygame.draw.polygon(s, (150, 130, 210), [(x - 2, y), (x + 2, y), (x + 1, y - 5), (x - 1, y - 5)])
@@ -222,6 +231,7 @@ DECOR = {  # theme -> [(chance per ground tile, draw)] (code-drawn themes; the m
     "digletts_cave": [(0.08, _rock)],  # (dirt the Diglett dug out)
     "tower_1": [], "tower_2": [], "tower_3": [], "tower_4": [], "tower_5": [],
     "sea": [(0.10, _rock), (0.06, _shell)],
+    "route_21": [(1.0, _tuft)],
     "seafoam": [(0.08, _ice), (0.05, _rock)],
     "celadon_gym": [(0.10, _flower)],  # (flowers in the moss)  # (the Battle Tower's polished floors)
 }

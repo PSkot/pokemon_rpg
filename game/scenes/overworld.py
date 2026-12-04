@@ -80,7 +80,7 @@ class OverworldScene(MapScene):
             for i, spawn in enumerate(level.spawns):
                 for _ in range(chances):
                     if i not in placed and rng.random() < EXTRA_FOE_CHANCE:
-                        spawn.encounter = list(spawn.encounter) + [extra_member(level.theme, rng)]
+                        spawn.encounter = list(spawn.encounter) + [extra_member(level.theme, rng, spawn.land)]
         self.wild = []
         for i, spawn in enumerate(level.spawns):
             trainer = placed.get(i)

@@ -1472,6 +1472,20 @@ QUESTS = {q.key: q for q in [
                  ("gear", None, "Epic", 62)),
         done_dialogue=(("", "Seven badges. Only the Viridian Gym is left..."),),
     ),
+    # Route 21, as in Red/Blue: the sea road north from Cinnabar Island home
+    # to Pallet Town, and on to Viridian City's gym, the last.
+    Quest(
+        "route_21", "The Way Home",
+        "Seven badges. The last gym is back where it all began, in Viridian City. Route 21 runs north from "
+        "Cinnabar Island across the sea to Pallet Town: surf it home.",
+        requires=("volcano_badge",),
+        steps=(Step("clear", "route_21", "Surf Route 21 north from Cinnabar Island to Pallet Town"),),
+        money=3900, xp=3700,
+        rewards=(("medicine", "Hyper Potion", 3), ("medicine", "Max Potion", 2), ("gear", None, "Rare", 62)),
+        done_dialogue=(("", "Pallet Town. It looks smaller than you remember."),
+                       ("", "Up the road, past Route 1, the Viridian Gym is waiting. Its leader has been away "
+                            "a long time...")),
+    ),
     # Fossils (world/fossils.py): the Cinnabar Lab's scientist hands over an
     # Excavation Kit; glinting rocks turn up in old caves (Mt. Moon always
     # holds a fossil); the Lab revives what's dug up.

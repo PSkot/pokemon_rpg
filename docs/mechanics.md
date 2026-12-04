@@ -1170,6 +1170,12 @@ never on the water (only on land or platforms).
 10, Seadra 5, Seaking 5 at Lv52–54. Route 20 (`themes.ROUTE_20`): the
 same, two levels up (Lv52–56). Route 20's west half, on to Cinnabar
 Island (`themes.ROUTE_20_WEST`): five levels up on Route 19's (Lv55–59).
+Route 21, Cinnabar Island north to Pallet Town (`themes.ROUTE_21`): the
+sea's Pokémon eight levels up on Route 19's (Lv58–62) in the water; on
+its grassy islands (`Theme.shore_pool`: any group standing on land, and
+a water group within 2 tiles of an island moves onto it, so about half
+are on land) Tangela (weight 40) and Pidgeotto 25 at Lv58–61, Raticate 20
+at Lv59–62, Pidgeot 15 at Lv60–62.
 
 **The Seafoam Islands' Pokémon** (`themes.SEAFOAM`): Seel (weight 25),
 Slowpoke 15, Krabby 15, Shellder 10 at Lv53–56; Zubat 10 at Lv53–55;

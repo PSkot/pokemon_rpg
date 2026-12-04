@@ -1015,7 +1015,7 @@ STORY_ORDER = ("route_1", "route_22", "viridian_forest", "route_3", "mt_moon_cav
                "route_25", "route_5_south", "underground_path", "route_6_south", "route_11", "digletts_cave",
                "route_9", "rock_tunnel", "route_8", "underground_west", "route_16", "route_12", "skate_road", "route_18_east",
                "route_13", "route_14", "route_15", "silph_co", "route_19", "route_20", "seafoam_islands",
-               "route_20_west")
+               "route_20_west", "route_21")
 
 
 def from_route(first: str, route: str) -> bool:
@@ -1143,7 +1143,7 @@ class Instance:
             level.folk_cols = [stair_col(at, level.cols) for at, _ in room.folk]
             rng = random.Random(self.seed * 101 + self.index)
             for spawn in level.spawns:
-                spawn.encounter = encounter(self.theme, rng)
+                spawn.encounter = encounter(self.theme, rng, spawn.land)
             if level.boss:
                 level.boss.encounter = list(room.boss_group)
             if layout_of(room.puzzle):

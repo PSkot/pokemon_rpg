@@ -1,6 +1,7 @@
 """The sea routes south and west of Fuchsia City (Red/Blue's Routes 19
 and 20) and the Seafoam Islands' ice caves between them and Cinnabar
-Island, and Route 20's west half on to Cinnabar Island. They join `instance.ROUTES` (imported at the end of instance.py).
+Island, Route 20's west half on to Cinnabar Island, and Route 21 north
+from there home to Pallet Town. They join `instance.ROUTES` (imported at the end of instance.py).
 
 The Seafoam Islands are a dungeon (as Mt. Moon) that comes out where it
 went in: its deepest room's doorway leads back to the stop it was entered
@@ -10,7 +11,7 @@ from ("seafoam"), which walks it through (`Instance.through`, quest step
 
 from ..mechanics.loot import MID_BOSS
 from .instance import ROUTES, Room, Route, Stair, Trainer
-from .themes import ROUTE_20, ROUTE_20_WEST, SEA, SEAFOAM, PoolEntry
+from .themes import ROUTE_20, ROUTE_20_WEST, ROUTE_21, SEA, SEAFOAM, PoolEntry
 
 ROUTES.update({r.key: r for r in [
     # Route 19 (Red/Blue's sea route south of Fuchsia), once the Marsh
@@ -94,5 +95,23 @@ ROUTES.update({r.key: r for r in [
               Trainer("route_20w_swimmer_2", "Starfall", (("starmie", 60), ("staryu", 58), ("staryu", 58)), 1, 5),
               Trainer("route_20w_fisher", "Volcanic Haul", (("kingler", 60), ("seaking", 59), ("cloyster", 59)),
                       1, 35),
+          )),
+    # Route 21, as in Red/Blue: Surf north from Cinnabar Island home to
+    # Pallet Town (quest "route_21", once the Volcano Badge is won), past
+    # grassy islands where Tangela live (`Theme.shore_pool`). Shut from
+    # Pallet's end until then. Fishermen, Swimmers and a Cue Ball as bands,
+    # level with a party fresh from Blaine's gym.
+    Route("route_21", "Route 21", ROUTE_21, maps=2, towns=("cinnabar", "pallet"),
+          needs=("volcano_badge", "done"), needs_from="pallet",
+          blocked="A Pidgey perched on the jetty flaps at you. \"Coo! The sea south of here runs all the way to "
+                  "Cinnabar Island. Far too rough for anyone short of seven badges!\"",
+          trainers=(
+              Trainer("route_21_fisher_1", "Tangled Lines", (("tangela", 61), ("seaking", 61), ("tentacruel", 60)),
+                      0, 35),
+              Trainer("route_21_swimmer_1", "Pallet Paddlers", (("starmie", 62), ("seadra", 61)), 0, 5),
+              Trainer("route_21_cue_ball", "Bald Brawlers", (("primeape", 62), ("machoke", 61), ("raticate", 61)), 1, 25),
+              Trainer("route_21_swimmer_2", "Homeward Tide", (("cloyster", 62), ("tentacruel", 61), ("kingler", 61)),
+                      1, 5),
+              Trainer("route_21_fisher_2", "The Big One", (("gyarados", 63), ("seaking", 61)), 1, 35),
           )),
 ]})

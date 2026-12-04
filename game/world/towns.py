@@ -152,7 +152,7 @@ TOWNS = {t.key: t for t in [
         Building("Your House", (HOUSES, 0), 7),
         Building("Rival's House", (HOUSES, 1), 18),
         Building("Professor Oak's Lab", (FUNCTIONAL, 3), 29),
-    ), exits=(("right", "route_1"),), home_col=10, board_col=15,
+    ), exits=(("left", "route_21"), ("right", "route_1")), home_col=10, board_col=15,
        folk=(Folk("pallet_pidgey", "Pidgey", "pidgey", 41, (
            "Coo! Professor Oak's lab is just up the road.",
            "Route 1 is to the east. The grass there is full of Pidgey like me!",
@@ -684,7 +684,7 @@ TOWNS = {t.key: t for t in [
         Building("Pokémon Mansion", (POKEMON_MANSION, 0), 47,
                  note="The Pokémon Mansion. Burnt out years ago. Something moves behind the windows."),
         Building("Cinnabar Gym", (FUNCTIONAL, 1), 68),
-    ), exits=(("left", "route_20_west"),), home_col=10, theme=CINNABAR_LOOK,
+    ), exits=(("left", "route_20_west"), ("right", "route_21")), home_col=10, theme=CINNABAR_LOOK,
        mart=("Super Potion", "Hyper Potion", "Max Potion", "Full Restore", "Revive", "Full Heal", "Escape Rope",
              "Burn Heal", "Ice Heal", "Awakening", "Paralyze Heal", "Super Repel", "Max Repel"),
        gear=((56, 60), (("Uncommon", 30), ("Rare", 55), ("Epic", 15))),
@@ -705,7 +705,7 @@ TOWNS = {t.key: t for t in [
                "Blooop. The sea round the island is warm from the volcano. Best swimming in Kanto.",
                "Seafoam's that way, back east. Cold, cold, cold. I don't go there. Blooop.",
            )),
-           smith(84),
+           smith(78),
        )),
     # Bill's Sea Cottage at the end of Route 25. Bill got mixed up with a
     # Clefairy in his teleporter (quest "bill").
