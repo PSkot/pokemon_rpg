@@ -992,6 +992,34 @@ the Route 8 Gate (east).
 - **Rewards:** ₽3,900, 3,700 XP, 3 Hyper Potions, 2 Max Potions and a
   **Rare** gear piece (item level 62). Then: the Viridian Gym.
 
+### The Earth Badge
+
+- **Starts:** automatically once all seven other badges are won (its
+  `requires` lists every badge quest, the Cascade Badge too). Route 21
+  isn't needed: flying back to Viridian City is fine.
+- **Before:** the **Viridian Gym**'s door is locked: "Gym Leader: away on
+  business. Challengers must hold seven badges." and how many are still
+  missing (`{missing}` in `Route.blocked`, `quests.blocked_text`).
+- **Steps:** Up at the Viridian Gym (Viridian City): route
+  "viridian_gym", theme `VIRIDIAN_GYM` (a hall of earth and stone). As in
+  Red/Blue its floor is a maze of **spinner pads**, the Rocket Hideout's,
+  harder (`Route.puzzle` "spinners:viridian", see `mechanics.md`). Then
+  the arena, fought by three: **Earth Shakers** (Dugtrio, Marowak 59),
+  **Rock Crushers** (Rhyhorn, Graveler 60), then the **Rocket Boss**: a
+  giant **Persian 65**, Rhydon 60, Nidoking 59, Nidoqueen 59. The gym's
+  leader is the Boss of Team Rocket, met in the Hideout and at Silph Co.
+  (Gen 1's Giovanni, with his Ground types); beaten a third time, he gives
+  the **Earth Badge** (key item) and disbands Team Rocket.
+- **Balance:** a party of three at Lv64/63 with 3 Hyper Potions and 2 Max
+  Potions wins about 63% (`tools/balance_sim.py --only "Viridian Gym"`):
+  about 94% led by Squirtle's line, 50% by Bulbasaur's, 45% by
+  Charmander's; Ground types ignore Electric Pokémon, so who's picked
+  matters.
+- **Rewards:** ₽4,200, 4,000 XP, 3 Hyper Potions, 3 Max Potions, 2
+  Revives, a Full Restore and an **Epic** gear piece (item level 66), on
+  top of the Boss's prize and the gym's fancy chest. Afterwards the gym
+  stands empty. Then: the road to the Pokémon League (later).
+
 ### Ancient Pokémon
 
 - **Starts:** automatically when *Cinnabar Island* is done.

@@ -1582,6 +1582,18 @@ up to (a full jump is under 4).
   field (walking off lands on back-arrows that return you to a launch).
 - No Pokémon, chests or platforms stand in the puzzle (2 tiles clear
   either side); the floor's Rocket bands are before and after it.
+- **The Viridian Gym's floor** (`Route.puzzle` "spinners:viridian", the
+  same pads, 84 tiles, the whole walk to the arena): four stages, each from
+  a launch pad the floor's back-arrows return to, so a wrong move costs
+  the stage, not the hall. Its tricks: a back-conveyor on the catwalk to
+  clear with a running jump (stepping on it flings you off the catwalk's
+  start); a forward conveyor that is the way on (it flings you onto the
+  next launch); gaps that drop you onto back-arrows; and the running leap
+  off the end. The shortest way through is 11 moves (B2F's is 5, B3F's 7).
+- `tools/spinner_solver.py` (run by `tools/check.py` "spinners") plays every
+  layout with `Player.update` and `SpinnerFloor`: from every resting spot
+  it tries walks, runs and jumps (from a standstill or a run-up, short or
+  full), and checks the far side is reachable and no spot is a trap.
 
 **The Celadon Gym's spores** (`Route.puzzle` "spores",
 `scenes/spores.SporeGarden`): Erika's greenhouse is a longer walk (60

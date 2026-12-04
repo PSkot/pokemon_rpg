@@ -471,7 +471,10 @@ you are working on.
   (`Room.puzzle` "spinners:<key>": `world/spinners.py` has the layouts,
   as strings, and carves the catwalk into the generated room;
   `scenes/spinners.SpinnerFloor` carries and launches the player through
-  `MapScene.steer`/`moved` hooks and `Controls.carried`). The Battle Tower (`world/tower.py`, `scenes/battle_tower.py`;
+  `MapScene.steer`/`moved` hooks and `Controls.carried`; a whole route can
+  have one too, `Route.puzzle`, as the Viridian Gym, `world/viridian.py`:
+  carved by `Instance.level`; `tools/spinner_solver.py` checks every layout
+  with the real physics). The Battle Tower (`world/tower.py`, `scenes/battle_tower.py`;
   `Building.inside` "tower", open after `tower.OPENS_AFTER` "rainbow_badge"
   or in dev mode): post-story content. Its lobby (`TowerLobbyScene`,
   `rooms/tower_*.png`) has Mew floating, drawn 2× (`props/mew.png`), with
@@ -787,7 +790,8 @@ you are working on.
   mirrored to localStorage like saves; key "touch").
 - `tools/` holds standalone helper scripts. `tools/balance_sim.py` simulates battles
   for balance (the story's major fights at the expected levels, with or
-  without talents; 1v1 duels between every line; greedy party AI). `tools/anim_viewer.py` uses only
+  without talents; 1v1 duels between every line; greedy party AI). `tools/spinner_solver.py` plays
+  the spinner floors through (see `mechanics.md`). `tools/anim_viewer.py` uses only
   the standard library (it renders an HTML page and opens it in the browser).
 - Firefox on this machine is a snap and cannot open files under `/tmp`;
   write files it needs to open inside the project (e.g. `build/`).

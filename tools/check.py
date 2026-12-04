@@ -691,6 +691,71 @@ def check_cut() -> int:
     return n
 
 
+def check_viridian_gym() -> int:
+    """The Viridian Gym: shut (saying how many badges are missing) until all
+    seven others are won, the Cascade Badge too; its quest then starts on its
+    own and opens it; the spinner floor is carved the same every trip, with
+    the arena past it; beating the Boss gives the Earth Badge."""
+    from game.scenes.overworld import OverworldScene
+    from game.world import quests
+    from game.world.instance import ROUTES, Instance
+    from game.world.level import PLATFORM
+    from game.world.spinners import LAYOUTS, START_COL, catwalk_row
+    from game.world.tower import BADGES
+    n = 0
+    try:
+        gym = ROUTES["viridian_gym"]
+        g = new_game()
+        for key, quest in quests.QUESTS.items():
+            if key not in BADGES and key != "route_21":
+                g.quests[key] = len(quest.steps)
+        for b in BADGES[:7]:
+            if b != "cascade_badge":
+                g.quests[b] = len(quests.QUESTS[b].steps)
+        assert not quests.is_active(g, "earth_badge") and not quests.open_for(g, gym.needs), "open at six badges"
+        text = quests.blocked_text(g, gym)
+        assert "1 more badge." in text, text
+        g.quests["cascade_badge"] = 0
+        quests.step_forward(g, "cascade_badge")  # (the seventh badge: its quest starts on its own)
+        assert quests.is_active(g, "earth_badge"), "its quest didn't start with the seventh badge"
+        assert quests.open_for(g, gym.needs), "shut during its quest"
+        layout = LAYOUTS["viridian"]
+        for seed in (1, 7, 42):
+            scene = OverworldScene(Instance(gym, "viridian", seed=seed), g)
+            level = scene.level
+            row = catwalk_row(level)
+            cat = [level.grid[row][START_COL + i] == PLATFORM for i in range(layout.cols)]
+            assert cat == [c != " " for c in layout.catwalk], f"catwalk (seed {seed})"
+            floor = {level.surface[START_COL + i] for i in range(-2, layout.cols + 2)}
+            assert len(floor) == 1, f"the floor isn't flat (seed {seed})"
+            assert scene.spinners and scene.boss, "spinners and the arena"
+            assert scene.boss.x > (START_COL + layout.cols + 4) * 16, "the arena overlaps the floor"
+        event = quests.defeat(g, "viridian_gym")
+        assert quests.is_done(g, "earth_badge") and "Earth Badge" in g.bag.key_items, "the Earth Badge"
+        assert event
+        n += 1
+    except Exception:
+        fail("viridian_gym")
+    return n
+
+
+def check_spinners() -> int:
+    """Every spinner floor can be got through and never traps the player
+    (tools/spinner_solver.py, played with the game's physics)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import spinner_solver
+    from game.world.spinners import LAYOUTS
+    n = 0
+    for key in LAYOUTS:
+        try:
+            through, traps = spinner_solver.solve(*spinner_solver.level_for(key))
+            assert through and not traps, f"{key}: through {through}, traps {traps}"
+            n += 1
+        except Exception:
+            fail(f"spinners {key}")
+    return n
+
+
 def check_mansion() -> int:
     """The Pokémon Mansion: its statues and gates always let the Secret Key
     be reached (in a few throws) and never trap the player; every floor
@@ -898,9 +963,9 @@ SECTIONS = {
     "surf": check_surf, "seafoam": check_seafoam, "cinnabar": check_cinnabar,
     "mansion": check_mansion, "fossils": check_fossils,
     "cinnabar_gym": check_cinnabar_gym, "route_21": check_route_21,
-    "cut": check_cut,
+    "cut": check_cut, "viridian_gym": check_viridian_gym, "spinners": check_spinners,
 }
-SLOW = {"moves", "battles"}
+SLOW = {"moves", "battles", "spinners"}
 
 
 def main() -> int:

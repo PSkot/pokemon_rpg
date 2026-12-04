@@ -44,7 +44,7 @@ Read only what the task needs:
   `pygame.image.save()`.
 - `tools/`: standalone helpers (`check.py` headless smoke test of
   places, quests, saves, items, moves, battles; `balance_sim.py` battle balance,
-  `talent_docs.py` regenerates `docs/talents.md`, `hat_autofit.py` /
+  `talent_docs.py` regenerates `docs/talents.md`, `spinner_solver.py` plays spinner floors through, `hat_autofit.py` /
   `hat_viewer.py`, `anim_viewer.py`).
 
 ## Rules

@@ -1,5 +1,6 @@
-"""The Rocket Hideout's spinner floors (`Room.puzzle` "spinners:<key>"),
-after Red/Blue's arrow-tile mazes, turned on their side.
+"""The spinner floors of the Rocket Hideout (`Room.puzzle`
+"spinners:<key>") and the Viridian Gym (`Route.puzzle`), after Red/Blue's
+arrow-tile mazes, turned on their side.
 
 A stretch of the room is the puzzle: the floor is covered in pads, and a
 catwalk (one-way platforms, too high to jump up to) runs over it, with
@@ -16,9 +17,10 @@ pads (`floor`) and the catwalk (`catwalk`).
     (space)  no catwalk there
 
 The arrow fields are too wide to jump over, and every arrow points
-somewhere you can get out of: no layout can trap the player (checked with
-a solver when they were made). The way through takes the catwalk, the
-right gaps, and a running jump off its end.
+somewhere you can get out of: no layout can trap the player
+(`tools/spinner_solver.py` plays them with the game's physics; `tools/check.py`
+runs it). The way through takes the catwalk, the right gaps, and a running
+jump off its end.
 """
 
 from dataclasses import dataclass
@@ -65,6 +67,20 @@ LAYOUTS = {
                    "...."),
         catwalk=_row("  ", "=" * 5, "  ", "=" * 5, " " * 5, "=" * 6, ">" * 3, " ", "=" * 6, "<" * 4, " ",
                      "=" * 3, " " * 9),
+    ),
+    # The Viridian Gym: four stages, each from a launch pad that the
+    # floor's back-arrows return to (a checkpoint: a wrong move costs the
+    # stage, not the hall). Up, over a gap, and a running jump clean over
+    # a back-conveyor (stepping on it flings you off the catwalk's start);
+    # over a second gap, then the forward conveyor, which looks like a trap
+    # and is the way on: it flings you onto the next launch. Over another
+    # back-conveyor and a gap, and the last leap off the catwalk's end has
+    # to be a running one: anything short lands on back-arrows.
+    "viridian": Layout(
+        floor=_row("..", "^", "<" * 14, ">" * 5, "^", "<" * 19, "o", "^", "<" * 9, ">" * 6, "^", "<" * 16,
+                   ">" * 4, "o", "..."),
+        catwalk=_row("  ", "=" * 7, "  ", "=" * 5, "<" * 4, "=" * 7, "  ", "=" * 7, ">" * 3, "  ", "=" * 9,
+                     "<" * 3, "=" * 12, "  ", "=" * 4, " " * 13),
     ),
 }
 

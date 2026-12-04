@@ -1486,6 +1486,34 @@ QUESTS = {q.key: q for q in [
                        ("", "Up the road, past Route 1, the Viridian Gym is waiting. Its leader has been away "
                             "a long time...")),
     ),
+    # The Viridian Gym, as in Red/Blue: the last gym, open once the other
+    # seven badges are won, and its leader is the Boss of Team Rocket.
+    Quest(
+        "earth_badge", "The Earth Badge",
+        "With seven badges won, the Viridian Gym has opened its doors at last. Its leader has been away a long "
+        "time. Nobody in Viridian City will say where. Its floor, they say, spins you round and round.",
+        requires=("boulder_badge", "cascade_badge", "thunder_badge", "rainbow_badge", "soul_badge", "marsh_badge",
+                  "volcano_badge"),
+        steps=(Step("defeat", "viridian_gym", "Cross the spinner floor of the Viridian Gym and defeat its leader "
+                                              "(Viridian City)",
+                    dialogue=(("Persian", "Mrrrow... So it's you. Again."),
+                              ("Persian", "Yes. The leader of this gym and the Boss of Team Rocket are one and "
+                                          "the same. Did you never wonder where I went between our meetings?"),
+                              ("Persian", "Three times you've beaten me. The Hideout. Silph Co. And now my own "
+                                          "gym. A Boss who can't win has no gang to lead."),
+                              ("Persian", "Take the Earth Badge. You've earned it. As of today, Team Rocket is "
+                                          "finished."),
+                              ("", "You received the Earth Badge!"),
+                              ("Persian", "As for me... I'll train alone, somewhere far away. Until we meet "
+                                          "again."),
+                              ("", "The Persian pads out of the gym, and doesn't look back.")),
+                    gives=("Earth Badge",)),),
+        money=4200, xp=4000,
+        rewards=(("medicine", "Hyper Potion", 3), ("medicine", "Max Potion", 3), ("medicine", "Revive", 2),
+                 ("medicine", "Full Restore", 1), ("gear", None, "Epic", 66)),
+        done_dialogue=(("", "Eight badges. All of Kanto's gyms are beaten."),
+                       ("", "West of Viridian City, past Route 22, the road to the Pokémon League lies open..."),),
+    ),
     # Fossils (world/fossils.py): the Cinnabar Lab's scientist hands over an
     # Excavation Kit; glinting rocks turn up in old caves (Mt. Moon always
     # holds a fossil); the Lab revives what's dug up.

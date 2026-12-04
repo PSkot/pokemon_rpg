@@ -397,6 +397,10 @@ def blocked_text(game, route) -> str:
     """What a shut `route`'s doorway (or building) says."""
     if route.blocked_done and route.needs and is_done(game, route.needs[0]):
         return route.blocked_done
+    if "{missing}" in route.blocked:  # (the Viridian Gym: how many badges still to win)
+        from .tower import BADGES
+        missing = sum(not is_done(game, b) for b in BADGES[:7])
+        return route.blocked.replace("{missing}", f"{missing} more badge{'s' if missing != 1 else ''}")
     return route.blocked
 
 

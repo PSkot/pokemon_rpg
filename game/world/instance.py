@@ -185,7 +185,8 @@ class Route:
     # the Old Pidgeot's own Pidgeot). It fights, and goes back afterwards.
     wave_loan: tuple[str, int] = ()
     wave_loan_below: int = 0
-    puzzle: str = ""  # a puzzle on the way to the arena: "trash_cans" (the Vermilion Gym, scenes/power_grid.py)
+    puzzle: str = ""  # a puzzle on the way to the arena: "trash_cans" (the Vermilion Gym, scenes/power_grid.py),
+    #                   "spinners:<layout>" (the Viridian Gym, world/spinners.py), ...
     tower: int = 0    # a Battle Tower floor (world/tower.py): its number
     sky: bool = False  # its battles are sky battles (mechanics/sky.py: the Sky Trial)
     folk: str = ""                      # walked by talking to this townsfolk (a trial), not a doorway
@@ -1153,6 +1154,8 @@ class Instance:
                          cols=self.route.cols or None)
         if level.boss and self.route.boss_group:
             level.boss.encounter = list(self.route.boss_group)
+        if layout_of(self.route.puzzle):  # (a whole hall of spinners: the Viridian Gym)
+            carve(level, layout_of(self.route.puzzle))
         return level
 
 
@@ -1195,4 +1198,4 @@ ROUTES.update({r.key: r for r in [
         "Graveler: Grrrock. Deep into the tunnel. Stay close. Well, I'll stay close."),
 ]})
 
-from . import cinnabar, sea_routes, tower  # noqa: E402,F401  (the sea routes, Cinnabar's and the Battle Tower's floors join ROUTES)
+from . import cinnabar, sea_routes, tower, viridian  # noqa: E402,F401  (the sea routes, Cinnabar's, the Viridian Gym and the Battle Tower's floors join ROUTES)

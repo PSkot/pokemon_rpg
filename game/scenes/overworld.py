@@ -129,7 +129,7 @@ class OverworldScene(MapScene):
         # The Celadon Gym's drifting spore clouds.
         # (the Power Plant's loose sparks work the same way; both need the arena's boss)
         # The Rocket Hideout's spinner floors.
-        layout = layout_of(instance.room.puzzle) if instance.room else None
+        layout = layout_of(instance.room.puzzle if instance.room else route.puzzle)
         self.spinners = SpinnerFloor(level, layout) if layout else None
         self.spores = (SporeGarden(level, random.Random(instance.seed), sparks=route.puzzle == "sparks")
                        if route.puzzle in ("spores", "sparks") and level.boss else None)

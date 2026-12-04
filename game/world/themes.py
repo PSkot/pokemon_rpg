@@ -857,6 +857,26 @@ CINNABAR_GYM = Theme(
     built=True,
 )
 
+# The Viridian Gym (quest "earth_badge"): the last gym, Team Rocket's
+# Boss's: a dim hall of packed earth and stone, its floor a maze of spinner
+# pads (world/spinners.py). (Code-drawn for now: painted art to come.)
+VIRIDIAN_GYM = Theme(
+    "viridian_gym", "Viridian Gym",
+    Palette(fill=(88, 66, 48), fill_dark=(60, 44, 32), fill_light=(120, 92, 66),
+            top=(150, 120, 86), top_dark=(116, 90, 64), top_light=(186, 156, 116),
+            platform=(120, 46, 46), platform_dark=(78, 28, 30), platform_light=(170, 80, 70)),
+    pool=(PoolEntry("dugtrio", 1, (62, 64)),),
+    backdrop=Backdrop(sky_top=(34, 24, 18), sky_bottom=(84, 60, 40), hills=((70, 50, 34), (60, 44, 30)),
+                      field_far=(140, 110, 78), field_near=(118, 90, 62), stripe=(128, 100, 70),
+                      shadow=(70, 52, 36)),
+    ceiling=True,
+    art="cave",
+    cave=CaveLook(sky_top=(30, 22, 16), sky_bottom=(70, 50, 34), far_rock=(52, 38, 28), near_rock=(44, 32, 24),
+                  glow=None, near_rocks=False),
+    doorway="",
+    built=True,
+)
+
 # Lavender Town's Pokémon Tower: a hall of graves, seven floors high: dim
 # violet stone, candles and gravestones (painted wall and backdrop). Its
 # ghosts (Gastly, Haunter) and the Cubone that mourn there.

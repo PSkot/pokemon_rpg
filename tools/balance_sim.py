@@ -221,6 +221,7 @@ STORY = [
      {"Hyper Potion": 3, "Max Potion": 2}),
     ("Cinnabar Gym, all right (3 short waves + circle)", "cinnabar_gym@3", (62, 61), False,
      {"Hyper Potion": 3, "Max Potion": 2}),
+    ("Viridian Gym (2 waves + Rocket Boss)", "viridian_gym", (64, 63), False, {"Hyper Potion": 3, "Max Potion": 2}),
 ]
 # How many fight in each story battle: 1 (solo), 2, or 3 from the S.S. Anne on.
 TEAM_SIZE = {"Vermilion Gym (2 waves + battalion)": 3, "Diglett's Cave boss": 3, "Rock Tunnel Hiker Crew": 3,
@@ -232,7 +233,7 @@ TEAM_SIZE = {"Vermilion Gym (2 waves + battalion)": 3, "Diglett's Cave boss": 3,
              "Saffron Gym (2 waves + circle)": 3, "Fighting Dojo: Karate Master": 3,
              "Seafoam Islands: Dewgong's pod": 3, "Pokémon Mansion: Burnt Guardians": 3,
              "Cinnabar Gym, all wrong (3 full waves + circle)": 3, "Cinnabar Gym, two right (2 short waves + circle)": 3,
-             "Cinnabar Gym, all right (3 short waves + circle)": 3}
+             "Cinnabar Gym, all right (3 short waves + circle)": 3, "Viridian Gym (2 waves + Rocket Boss)": 3}
 PARTNERS = ["pidgey", "rattata", "nidoran_m", "spearow", "caterpie", "pikachu"]
 
 
