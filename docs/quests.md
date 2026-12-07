@@ -1001,7 +1001,7 @@ the Route 8 Gate (east).
   business. Challengers must hold seven badges." and how many are still
   missing (`{missing}` in `Route.blocked`, `quests.blocked_text`).
 - **Steps:** Up at the Viridian Gym (Viridian City): route
-  "viridian_gym", theme `VIRIDIAN_GYM` (a hall of earth and stone). As in
+  "viridian_gym", theme `VIRIDIAN_GYM` (sandstone hung with dark red banners: painted wall and backdrop). As in
   Red/Blue its floor is a maze of **spinner pads**, the Rocket Hideout's,
   harder (`Route.puzzle` "spinners:viridian", see `mechanics.md`). Then
   the arena, fought by three: **Earth Shakers** (Dugtrio, Marowak 59),

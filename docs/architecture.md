@@ -899,7 +899,7 @@ you are working on.
   320×132 Pixellab paintings drawn 2× over the battle area (meadow, forest,
   route_3, pewter_gym, mt_moon, cerulean_gym, underground, ss_anne,
   vermilion_gym, digletts_cave, rock_tunnel, celadon_gym, fuchsia_gym,
-  silph_co, silph_office, saffron_gym, fighting_dojo, seafoam, tower_1..5; underground and ss_anne shifted up 14 px, their floor extended; seafoam shifted up 18 px, its nearest floor stretched to fill; likewise pokemon_mansion 14 px, saffron_gym 18, silph_office 9, vermilion_gym and tower_3 6: the floor starts by about row 74, above the back row's feet at row 79), their ground starting high enough for the
+  silph_co, silph_office, saffron_gym, fighting_dojo, seafoam, viridian_gym, tower_1..5; underground and ss_anne shifted up 14 px, their floor extended; seafoam shifted up 18 px, its nearest floor stretched to fill; likewise pokemon_mansion 14 px, saffron_gym 18, silph_office 9, vermilion_gym and tower_3 6: the floor starts by about row 74, above the back row's feet at row 79), their ground starting high enough for the
   back row (about 40% down: a map's side-view wall art won't do, the
   Pokémon would float in front of it); a theme without one would be drawn in code from the
   `Backdrop` colours.
@@ -917,7 +917,7 @@ you are working on.
   the title and save line readable).
 - Cave walls (`assets/sprites/pixellab/walls/`, `CaveLook.wall`): 320×180
   paintings of Mt. Moon's, the Pewter Gym's, the Cerulean Gym's, the
-  Underground Path's, the S.S. Anne's, the Vermilion Gym's, Diglett's Cave's, Rock Tunnel's, the Celadon Gym's, the Seafoam Islands' (cropped of PixelLab's black bars, stretched back to 180 px tall) and the Battle Tower's far wall, drawn 2×,
+  Underground Path's, the S.S. Anne's, the Vermilion Gym's, Diglett's Cave's, Rock Tunnel's, the Celadon Gym's, the Seafoam Islands' (cropped of PixelLab's black bars, stretched back to 180 px tall), the Viridian Gym's and the Battle Tower's far wall, drawn 2×,
   mirrored every other copy, dimmed (`dim`); the code-drawn rock in front
   stays (`near_rocks`, off in the gym).
 - `assets/sprites/pokemon_icons/` holds reference icons. Species without a
