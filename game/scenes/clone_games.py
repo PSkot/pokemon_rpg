@@ -8,8 +8,8 @@ lights in a diamond flash a sequence, which the player repeats with the
 arrow keys (or by tapping the lights) before each press's time runs out.
 
 Avalanche (Strength): boulders fall down four lanes; the player smashes
-each with its lane's arrow key (or a tap on the lane) as it crosses the
-line. Too many misses (let through, or pressed with nothing there) fail.
+each with its lane's arrow key (or a tap on the lane, or on its big
+button under the board, for both thumbs) as it crosses the line. Too many misses (let through, or pressed with nothing there) fail.
 
 `make` builds the one a special calls for.
 """
@@ -19,6 +19,7 @@ import random
 
 import pygame
 
+from .. import settings
 from ..engine import ui
 from ..mechanics import clones
 
@@ -57,13 +58,13 @@ def _light_rect(d: str) -> pygame.Rect:
     return r
 
 
-def _arrow(surface: pygame.Surface, d: str, center: tuple[int, int], color) -> None:
+def _arrow(surface: pygame.Surface, d: str, center: tuple[int, int], color, scale: float = 1.0) -> None:
     x, y = center
-    s = 6
-    points = {"up": [(x - s, y + 3), (x + s, y + 3), (x, y - 5)],
-              "down": [(x - s, y - 3), (x + s, y - 3), (x, y + 5)],
-              "left": [(x + 3, y - s), (x + 3, y + s), (x - 5, y)],
-              "right": [(x - 3, y - s), (x - 3, y + s), (x + 5, y)]}[d]
+    s, a, b = 6 * scale, 3 * scale, 5 * scale
+    points = {"up": [(x - s, y + a), (x + s, y + a), (x, y - b)],
+              "down": [(x - s, y - a), (x + s, y - a), (x, y + b)],
+              "left": [(x + a, y - s), (x + a, y + s), (x - b, y)],
+              "right": [(x - a, y - s), (x - a, y + s), (x + b, y)]}[d]
     pygame.draw.polygon(surface, color, points)
 
 
@@ -223,7 +224,8 @@ class Blackout:
 # ------------------------------------------------------------------ Avalanche
 
 LANES = ("left", "down", "up", "right")  # (left to right, as on a dance pad)
-LANE_W = 34
+LANE_COLORS = ((90, 150, 250), (100, 210, 120), (250, 170, 70), (240, 100, 170))  # each lane and its button
+LANE_W = 40
 TRACK_TOP = 50
 HIT_Y = 214          # the line the boulders are smashed on
 BOULDER_R = 12
@@ -243,6 +245,21 @@ def _target_rect(i: int) -> pygame.Rect:
     r = pygame.Rect(0, 0, LIGHT, LIGHT)
     r.center = (_lane_x(i), HIT_Y)
     return r
+
+
+# Big buttons under the board, over the battle's menu windows (for thumbs
+# on a touch screen: Left and Down on the left, Up and Right on the right).
+BUTTONS_Y = 268      # (the field ends at 264)
+BUTTON_SIZE = (140, 84)
+BUTTON_X = (12, 160, 340, 488)
+
+
+def _button_rect(i: int) -> pygame.Rect:
+    return pygame.Rect((BUTTON_X[i], BUTTONS_Y), BUTTON_SIZE)
+
+
+def _dim(color, f: float = 0.4):
+    return tuple(round(c * f) for c in color)
 
 
 class Boulder:
@@ -340,18 +357,26 @@ class Avalanche:
             self.press(LANES.index(KEYS[key]))
 
     def tap(self, pos: tuple[float, float]) -> None:
+        """A tap on a lane, or on its big button under the board."""
         for i in range(4):
             lane = pygame.Rect(0, TRACK_TOP, LANE_W, HIT_Y + LIGHT - TRACK_TOP)
             lane.centerx = _lane_x(i)
-            if lane.collidepoint(pos):
+            if lane.collidepoint(pos) or _button_rect(i).inflate(8, 8).collidepoint(pos):
                 self.press(i)
+                return
+
+    @property
+    def _fade(self) -> float:
+        """How much the board shows, 0 … 1 (it fades away after a success)."""
+        if self.phase == "play":
+            return min(1.0, self.time / 0.5)
+        return max(0.0, 1 - self.t / RESULT_TIME * 1.4) if self.success else 1.0
 
     # ----------------------------------------------------------- drawing
 
     def draw(self, canvas: pygame.Surface) -> None:
         w = canvas.get_width()
-        fade = min(1.0, self.time / 0.5) if self.phase == "play" else max(0.0, 1 - self.t / RESULT_TIME * 1.4) \
-            if self.success else 1.0
+        fade = self._fade
         shade = pygame.Surface((w, self.field_h), pygame.SRCALPHA)
         shade.fill(DUST + (round(130 * fade),))
         canvas.blit(shade, (0, 0))
@@ -364,18 +389,20 @@ class Avalanche:
         track = pygame.Rect(0, TRACK_TOP - 12, LANE_W * 4 + 8, HIT_Y - TRACK_TOP + 12 + LIGHT)
         track.centerx = PAD_CENTER[0] + dx
         pygame.draw.rect(layer, TRACK + (200,), track, border_radius=6)
-        for i in range(1, 4):
-            x = _lane_x(i) - LANE_W // 2 + dx
-            pygame.draw.line(layer, (60, 50, 44, 255), (x, track.y + 4), (x, track.bottom - 4))
+        for i in range(4):  # each lane faintly in its colour
+            lane = pygame.Rect(0, track.y + 4, LANE_W - 2, track.h - 8)
+            lane.centerx = _lane_x(i) + dx
+            mix = tuple(round(t + (c - t) * 0.16) for t, c in zip(TRACK, LANE_COLORS[i]))
+            pygame.draw.rect(layer, mix + (230,), lane, border_radius=4)
         for i, d in enumerate(LANES):
             r = _target_rect(i).move(dx, 0)
             lit = self.flash_colors[i] if self.flashes[i] else None
             if lit:
                 for g in range(3, 0, -1):
                     pygame.draw.circle(layer, lit + (40,), r.center, LIGHT // 2 + g * 4)
-            pygame.draw.rect(layer, (lit or OFF) + (255,), r, border_radius=6)
-            pygame.draw.rect(layer, (90, 84, 130, 255), r, 1, border_radius=6)
-            _arrow(layer, d, r.center, (40, 30, 10) if lit else (130, 124, 176))
+            pygame.draw.rect(layer, (lit or _dim(LANE_COLORS[i])) + (255,), r, border_radius=6)
+            pygame.draw.rect(layer, LANE_COLORS[i] + (255,), r, 1, border_radius=6)
+            _arrow(layer, d, r.center, (40, 30, 10) if lit else LANE_COLORS[i])
         for b in self.boulders:
             if b.state == "smashed":
                 continue
@@ -400,9 +427,20 @@ class Avalanche:
         canvas.blit(layer, (0, 0))
 
     def draw_overlay(self, window: pygame.Surface) -> None:
+        if self._fade > 0:  # the big buttons, over the menu windows (drawn here, on top of their text)
+            panel = pygame.Surface((settings.LOGICAL_SIZE[0], 96), pygame.SRCALPHA)
+            panel.fill((8, 8, 24, 255))
+            for i, d in enumerate(LANES):
+                r = _button_rect(i).move(0, -BUTTONS_Y + 2)
+                lit = self.flash_colors[i] if self.flashes[i] else None
+                pygame.draw.rect(panel, lit or _dim(LANE_COLORS[i], 0.35), r, border_radius=12)
+                pygame.draw.rect(panel, LANE_COLORS[i], r, 2, border_radius=12)
+                _arrow(panel, d, r.center, (40, 30, 10) if lit else LANE_COLORS[i], scale=3)
+            panel.set_alpha(round(255 * self._fade))
+            ui.blit_scaled(window, panel, (0, BUTTONS_Y - 4))
         y = TRACK_TOP - 12 - 22
         if self.phase == "play":
-            text = "Smash them on the line: arrow keys or tap" if self.time >= RUMBLE_TIME else "The ceiling rumbles!"
+            text = "Smash them on the line: arrow keys or the buttons" if self.time >= RUMBLE_TIME else "The ceiling rumbles!"
             ui.text(window, text, (PAD_CENTER[0], y), LIT, size=24, align="center")
             ui.text(window, f"{self.smashed}/{len(self.boulders)}", (PAD_CENTER[0] + LANE_W * 2 + 22, HIT_Y - 6),
                     ui.WHITE, size=22)
