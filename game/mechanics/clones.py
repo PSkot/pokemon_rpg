@@ -58,11 +58,15 @@ class Special:
     hm: str          # who can answer it (`can_use`)
     charge: str      # "{user} is ..." shown when it starts charging
     fail: str        # shown when it hits the party
+    answered: str    # shown when it's answered ("{user}": the replica)
 
 
 SPECIALS = {
     "blackout": Special("blackout", "Blackout", "flash", "{user} drinks in the light! The cave grows dark...",
-                        "The darkness crashes over your party!"),
+                        "The darkness crashes over your party!", "The light breaks through! {user} is Broken!"),
+    "avalanche": Special("avalanche", "Avalanche", "strength", "{user} pounds the cave wall! The ceiling rumbles...",
+                         "The rocks come crashing down on your party!",
+                         "The boulders are smashed to gravel! {user} is Broken!"),
 }
 
 
@@ -81,6 +85,33 @@ INPUT_TIME = 1.4
 SPEED_MIN, SPEED_MAX = 0.75, 1.5
 
 
-def input_time(answer_speed: float, clone_speed: float) -> float:
+def speed_factor(answer_speed: float, clone_speed: float) -> float:
+    """The answerer's Speed over the replica's, between SPEED_MIN and
+    SPEED_MAX: how much more time (or leeway) its challenge gives."""
     ratio = answer_speed / clone_speed if clone_speed else SPEED_MAX
-    return INPUT_TIME * max(SPEED_MIN, min(SPEED_MAX, ratio))
+    return max(SPEED_MIN, min(SPEED_MAX, ratio))
+
+
+def input_time(factor: float) -> float:
+    """Blackout: seconds for each press."""
+    return INPUT_TIME * factor
+
+
+# Avalanche (Strength): boulders fall down 4 lanes; the player smashes each
+# with its lane's arrow as it crosses the line, within HIT_WINDOW seconds
+# either side (× the speed factor). A boulder let through, or a press with
+# no boulder there, is a miss; MAX_MISSES are allowed (one more fails).
+HIT_WINDOW = 0.14
+MAX_MISSES = 2
+BOULDER_GAP = (0.4, 0.75)  # seconds between one boulder and the next (at random)
+
+
+def boulder_count(level: int) -> int:
+    """Avalanche: how many boulders (8 + level ÷ 10, between 8 and 16: 12 at Lv45)."""
+    return max(8, min(16, 8 + level // 10))
+
+
+def fall_time(level: int) -> float:
+    """Avalanche: seconds a boulder takes to fall to the line (1.8 − level ×
+    0.015, at least 0.9: 1.13 s at Lv45)."""
+    return max(0.9, 1.8 - level * 0.015)

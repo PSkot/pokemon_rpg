@@ -2044,7 +2044,11 @@ with a glowing outline). `Monster.clone` is the key of its special.
 
 | Special | HM | Challenge |
 | --- | --- | --- |
-| Blackout | Flash | The field goes dark. 4 lights flash a sequence (each lit 0.5 s, 0.15 s apart; never 3 of one in a row), then the player repeats it with the arrow keys or by tapping the lights. Length: 3 + level ÷ 15, between 4 and 8 (6 at Lv45). Each press must come within 1.4 s × the answerer's Speed ÷ the replica's (×0.75 to ×1.5). A wrong light or running out of time misses. |
+| Blackout | Flash | The field goes dark. 4 lights flash a sequence (each lit 0.5 s, 0.15 s apart; never 3 of one in a row), then the player repeats it with the arrow keys or by tapping the lights. Length: 3 + level ÷ 15, between 4 and 8 (6 at Lv45). Each press must come within 1.4 s × the speed factor. A wrong light or running out of time misses. |
+| Avalanche | Strength | Boulders fall down 4 lanes (Left, Down, Up, Right); each is smashed with its lane's arrow key (or a tap on the lane) within ±0.14 s × the speed factor of crossing the line. Boulders: 8 + level ÷ 10, between 8 and 16 (12 at Lv45), 0.4–0.75 s apart after a 1.2 s rumble; each takes 1.8 − level × 0.015 s to fall (at least 0.9 s: 1.13 s at Lv45). A boulder let through or a press with no boulder at the line is a miss: 2 misses are allowed, the 3rd fails. |
+
+The **speed factor** is the answerer's Speed ÷ the replica's, between ×0.75
+and ×1.5.
 
 ### Who can use an HM
 

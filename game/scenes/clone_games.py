@@ -6,6 +6,12 @@ played over the battle field (`BattleScene.challenge`): each has
 Blackout (Flash): the field goes dark but for the answerer's light; four
 lights in a diamond flash a sequence, which the player repeats with the
 arrow keys (or by tapping the lights) before each press's time runs out.
+
+Avalanche (Strength): boulders fall down four lanes; the player smashes
+each with its lane's arrow key (or a tap on the lane) as it crosses the
+line. Too many misses (let through, or pressed with nothing there) fail.
+
+`make` builds the one a special calls for.
 """
 
 import math
@@ -212,3 +218,208 @@ class Blackout:
             color = WRONG if self.phase == "result" and not self.success else LIT
             ui.text(window, text, (PAD_CENTER[0], PAD_CENTER[1] - PAD_SPREAD - LIGHT // 2 - 26), color,
                     size=28, align="center")
+
+
+# ------------------------------------------------------------------ Avalanche
+
+LANES = ("left", "down", "up", "right")  # (left to right, as on a dance pad)
+LANE_W = 34
+TRACK_TOP = 50
+HIT_Y = 214          # the line the boulders are smashed on
+BOULDER_R = 12
+DUST = (40, 30, 22)
+TRACK = (18, 14, 12)
+ROCK = (128, 118, 106)
+ROCK_DARK = (78, 70, 62)
+ROCK_LIGHT = (176, 166, 150)
+RUMBLE_TIME = 1.2    # the ceiling rumbling, before the first boulder can arrive
+
+
+def _lane_x(i: int) -> int:
+    return round(PAD_CENTER[0] + (i - 1.5) * LANE_W)
+
+
+def _target_rect(i: int) -> pygame.Rect:
+    r = pygame.Rect(0, 0, LIGHT, LIGHT)
+    r.center = (_lane_x(i), HIT_Y)
+    return r
+
+
+class Boulder:
+    def __init__(self, lane: int, arrive: float):
+        self.lane, self.arrive = lane, arrive  # its lane, and when (challenge time) it reaches the line
+        self.state = ""  # "" falling, "smashed" or "missed"
+        n = 8
+        self.shape = [(math.cos(a) * r, math.sin(a) * r) for a, r in
+                      ((i / n * math.tau, BOULDER_R * random.uniform(0.8, 1.05)) for i in range(n))]
+
+
+class Avalanche:
+    """Strength's answer to Avalanche: smash the boulders as they cross the line."""
+
+    def __init__(self, answerer: str, count: int, fall_time: float, window: float, field_h: int):
+        self.answerer = answerer
+        self.fall_time = fall_time  # seconds from the top of the track to the line
+        self.window = window        # ± seconds a press smashes a boulder
+        self.field_h = field_h
+        self.boulders: list[Boulder] = []
+        t, last = RUMBLE_TIME + fall_time * 0.4, -1
+        for _ in range(count):
+            lane = random.choice([i for i in range(4) if i != last] if random.random() < 0.7 else range(4))
+            self.boulders.append(Boulder(lane, t))
+            last = lane
+            t += random.uniform(*clones.BOULDER_GAP)
+        self.time = 0.0             # since the start
+        self.phase = "play"
+        self.t = 0.0                # time in the result phase
+        self.misses = 0
+        self.flashes = [0.0] * 4    # per lane: time left lit by a press ...
+        self.flash_colors = [LIT] * 4
+        self.chips: list[list[float]] = []  # flying bits of rock: x, y, vx, vy, life
+        self.shake = 0.0
+        self.success = False
+        self.done = False
+
+    @property
+    def smashed(self) -> int:
+        return sum(1 for b in self.boulders if b.state == "smashed")
+
+    def _y(self, b: Boulder) -> float:
+        return HIT_Y - (b.arrive - self.time) / self.fall_time * (HIT_Y - TRACK_TOP)
+
+    def _miss(self, lane: int) -> None:
+        self.misses += 1
+        self.flashes[lane], self.flash_colors[lane] = 0.3, WRONG
+        self.shake = 0.25
+        if self.misses > clones.MAX_MISSES:
+            self._finish(False)
+
+    def _finish(self, success: bool) -> None:
+        self.success, self.phase, self.t = success, "result", 0.0
+
+    def update(self, dt: float) -> None:
+        self.time += dt
+        self.shake = max(0.0, self.shake - dt)
+        self.flashes = [max(0.0, f - dt) for f in self.flashes]
+        for c in self.chips:
+            c[0] += c[2] * dt
+            c[1] += c[3] * dt
+            c[3] += 400 * dt
+            c[4] -= dt
+        self.chips = [c for c in self.chips if c[4] > 0]
+        if self.phase == "result":
+            self.t += dt
+            self.done = self.t >= RESULT_TIME
+            return
+        for b in self.boulders:
+            if not b.state and self.time > b.arrive + self.window:
+                b.state = "missed"
+                self._miss(b.lane)
+                if self.phase == "result":
+                    return
+        if all(b.state for b in self.boulders):
+            self._finish(True)
+
+    def press(self, lane: int) -> None:
+        if self.phase != "play" or self.time < RUMBLE_TIME:
+            return
+        near = [b for b in self.boulders if not b.state and b.lane == lane and abs(self.time - b.arrive) <= self.window]
+        if not near:
+            self._miss(lane)
+            return
+        b = min(near, key=lambda b: abs(self.time - b.arrive))
+        b.state = "smashed"
+        self.flashes[lane], self.flash_colors[lane] = PRESS_FLASH, LIT
+        for _ in range(9):
+            a = random.uniform(math.pi * 1.05, math.pi * 1.95)
+            v = random.uniform(60, 150)
+            self.chips.append([_lane_x(lane), HIT_Y, math.cos(a) * v, math.sin(a) * v, random.uniform(0.3, 0.6)])
+
+    def handle_key(self, key: int) -> None:
+        if key in KEYS:
+            self.press(LANES.index(KEYS[key]))
+
+    def tap(self, pos: tuple[float, float]) -> None:
+        for i in range(4):
+            lane = pygame.Rect(0, TRACK_TOP, LANE_W, HIT_Y + LIGHT - TRACK_TOP)
+            lane.centerx = _lane_x(i)
+            if lane.collidepoint(pos):
+                self.press(i)
+
+    # ----------------------------------------------------------- drawing
+
+    def draw(self, canvas: pygame.Surface) -> None:
+        w = canvas.get_width()
+        fade = min(1.0, self.time / 0.5) if self.phase == "play" else max(0.0, 1 - self.t / RESULT_TIME * 1.4) \
+            if self.success else 1.0
+        shade = pygame.Surface((w, self.field_h), pygame.SRCALPHA)
+        shade.fill(DUST + (round(130 * fade),))
+        canvas.blit(shade, (0, 0))
+        if fade <= 0:
+            return
+        dx = round(math.sin(self.time * 80) * 3) if self.shake else 0
+        if self.phase == "play" and self.time < RUMBLE_TIME:
+            dx = round(math.sin(self.time * 60) * 2)
+        layer = pygame.Surface(canvas.get_size(), pygame.SRCALPHA)
+        track = pygame.Rect(0, TRACK_TOP - 12, LANE_W * 4 + 8, HIT_Y - TRACK_TOP + 12 + LIGHT)
+        track.centerx = PAD_CENTER[0] + dx
+        pygame.draw.rect(layer, TRACK + (200,), track, border_radius=6)
+        for i in range(1, 4):
+            x = _lane_x(i) - LANE_W // 2 + dx
+            pygame.draw.line(layer, (60, 50, 44, 255), (x, track.y + 4), (x, track.bottom - 4))
+        for i, d in enumerate(LANES):
+            r = _target_rect(i).move(dx, 0)
+            lit = self.flash_colors[i] if self.flashes[i] else None
+            if lit:
+                for g in range(3, 0, -1):
+                    pygame.draw.circle(layer, lit + (40,), r.center, LIGHT // 2 + g * 4)
+            pygame.draw.rect(layer, (lit or OFF) + (255,), r, border_radius=6)
+            pygame.draw.rect(layer, (90, 84, 130, 255), r, 1, border_radius=6)
+            _arrow(layer, d, r.center, (40, 30, 10) if lit else (130, 124, 176))
+        for b in self.boulders:
+            if b.state == "smashed":
+                continue
+            y = self._y(b)
+            if y < TRACK_TOP - BOULDER_R or y > self.field_h:
+                continue
+            x = _lane_x(b.lane) + dx
+            points = [(x + px, y + py) for px, py in b.shape]
+            pygame.draw.polygon(layer, (ROCK_DARK if b.state else ROCK) + (255,), points)
+            pygame.draw.polygon(layer, ROCK_DARK + (255,), [(x + px * 0.9, y + py * 0.9 + 2) for px, py in b.shape
+                                                            if py > 0] + [(x - BOULDER_R * 0.8, y + 2)])
+            pygame.draw.polygon(layer, (40, 34, 30, 255), points, 1)
+            pygame.draw.circle(layer, ROCK_LIGHT + (255,), (round(x - 3), round(y - 4)), 3)
+        for x, y, _, _, life in self.chips:
+            pygame.draw.rect(layer, ROCK_LIGHT + (round(255 * min(1, life * 3)),), (round(x) - 1, round(y) - 1, 3, 3))
+        # Misses left: a pip each (grey once used).
+        for i in range(clones.MAX_MISSES + 1):
+            used = i >= clones.MAX_MISSES + 1 - self.misses
+            pygame.draw.circle(layer, ((70, 60, 56) if used else LIT) + (255,),
+                               (track.right + 10, track.y + 8 + i * 12), 4)
+        layer.set_alpha(round(255 * fade))
+        canvas.blit(layer, (0, 0))
+
+    def draw_overlay(self, window: pygame.Surface) -> None:
+        y = TRACK_TOP - 12 - 22
+        if self.phase == "play":
+            text = "Smash them on the line: arrow keys or tap" if self.time >= RUMBLE_TIME else "The ceiling rumbles!"
+            ui.text(window, text, (PAD_CENTER[0], y), LIT, size=24, align="center")
+            ui.text(window, f"{self.smashed}/{len(self.boulders)}", (PAD_CENTER[0] + LANE_W * 2 + 22, HIT_Y - 6),
+                    ui.WHITE, size=22)
+        elif self.t < RESULT_TIME * 0.7:
+            text = ("Every boulder smashed!" if self.success and not self.misses
+                    else "Held them back!" if self.success else "Crushed!")
+            ui.text(window, text, (PAD_CENTER[0], y), LIT if self.success else WRONG, size=28, align="center")
+
+
+def make(special: str, answerer, clone, field_h: int):
+    """The challenge that answers `special` (a key of clones.SPECIALS):
+    `answerer` and `clone` are the two Combatants."""
+    factor = clones.speed_factor(answerer.speed, clone.speed)
+    level = clone.monster.level
+    if special == "avalanche":
+        return Avalanche(answerer.label, clones.boulder_count(level), clones.fall_time(level),
+                         clones.HIT_WINDOW * factor, field_h)
+    body = answerer.body_rect
+    return Blackout(answerer.label, (round(answerer.draw_x), body.centery), clones.sequence_length(level),
+                    clones.input_time(factor), field_h)

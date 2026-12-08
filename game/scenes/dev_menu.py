@@ -524,18 +524,25 @@ class PokemonMaker:
 
 # Replica teams to test the specials on (mechanics/clones.py), at the
 # party's highest level, in Rock Tunnel's cave.
-CLONE_LAB = (("blackout", ("alakazam",)), ("blackout", ("gengar", "hypno")),
-             ("blackout", ("electrode", "kadabra", "magneton")))
+CLONE_LAB = (
+    (("alakazam", "blackout"),),
+    (("gengar", "blackout"), ("hypno", "blackout")),
+    (("electrode", "blackout"), ("kadabra", "blackout"), ("magneton", "blackout")),
+    (("machamp", "avalanche"),),
+    (("golem", "avalanche"), ("onix", "avalanche")),
+    (("rhydon", "avalanche"), ("primeape", "avalanche"), ("graveler", "avalanche")),
+    (("alakazam", "blackout"), ("machamp", "avalanche")),
+)  # teams: (species, special) per replica
 
 
 def clone_lab_entries() -> list[Entry]:
     from ..mechanics.clones import HM_NAMES, SPECIALS
     from ..mechanics.pokemon import SPECIES
     entries = []
-    for i, (special, team) in enumerate(CLONE_LAB):
-        names = "Replica " + " + ".join(SPECIES[k].name for k in team)
-        s = SPECIALS[special]
-        entries.append((str(i), names, ui.WHITE, f"{s.name} ({HM_NAMES[s.hm]})"))
+    for i, team in enumerate(CLONE_LAB):
+        names = "Replica " + " + ".join(SPECIES[k].name for k, _ in team)
+        specials = dict.fromkeys(SPECIALS[special] for _, special in team)
+        entries.append((str(i), names, ui.WHITE, ", ".join(f"{s.name} ({HM_NAMES[s.hm]})" for s in specials)))
     return entries
 
 
@@ -546,11 +553,12 @@ def clone_lab(scene, picked: str):
     from ..world.themes import ROCK_TUNNEL
     from .battle import BattleScene
     game = scene.game
-    special, team = CLONE_LAB[int(picked)]
     level = max(m.level for m in game.party)
-    enemies = [Monster.create(k, level, talents="half") for k in team]
-    for e in enemies:
-        e.clone = special
+    enemies = []
+    for species, special in CLONE_LAB[int(picked)]:
+        enemy = Monster.create(species, level, talents="half")
+        enemy.clone = special
+        enemies.append(enemy)
     party = quests.fighters(game)
     return BattleScene(scene, party, enemies, game.bag, backdrop=ROCK_TUNNEL.backdrop, drops=False)
 

@@ -561,8 +561,8 @@ you are working on.
   `special_ready` / `broken`; `_telegraph` at a round's end,
   `_clone_action` puts an `Action(special="fire"|"reel")` in the round,
   `_perform` hands it to `_special` (menu "answer" to pick who answers,
-  then `self.challenge`). A challenge (`scenes/clone_games.py`, e.g.
-  `Blackout`) is drawn over the field and takes keys and taps until
+  then `self.challenge`). A challenge (`scenes/clone_games.py`:
+  `Blackout`, `Avalanche`; `make` picks the special's) is drawn over the field and takes keys and taps until
   `done`; `clone_fx.draw` draws a replica's sprite (tint, sheen, glow).
 - The sea routes (`world/sea_routes.py`, joining `ROUTES` from the end of
   instance.py like the Battle Tower): Route 19, Route 20 (theme

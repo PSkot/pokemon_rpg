@@ -115,10 +115,7 @@ class CloneBattle:
             self.message = f"{answerer.label} answers with {hm}!"
             yield ANSWER_TIME
             self.message = ""
-            body = answerer.body_rect
-            self.challenge = clone_games.Blackout(
-                answerer.label, (round(answerer.draw_x), body.centery), clones.sequence_length(user.monster.level),
-                clones.input_time(answerer.speed, user.speed), PANEL_Y)
+            self.challenge = clone_games.make(special.key, answerer, user, PANEL_Y)
             while not self.challenge.done:
                 yield 0.02
             success = self.challenge.success
@@ -126,7 +123,7 @@ class CloneBattle:
             answerer.step_goal = 0.0
         standing = [c for c in [*self.party, user] if c.alive]
         if success:
-            yield from self._broken(user)
+            yield from self._broken(user, special)
         else:
             yield from self._unleashed(special)
         user.step_goal = 0.0
@@ -136,7 +133,7 @@ class CloneBattle:
             if not c.alive:
                 yield from self._faint(c)
 
-    def _broken(self, user):
+    def _broken(self, user, special):
         from .battle import HIT_TIME
         amount = min(user.monster.hp, max(1, round(user.monster.max_hp * clones.BREAK_DAMAGE)))
         user.monster.hp -= amount
@@ -146,7 +143,7 @@ class CloneBattle:
         user.expose_share = max(user.expose_share, clones.BREAK_EXPOSE)
         self._popup(user, str(amount), ui.WHITE)
         self._popup(user, "BROKEN", TAG_COLOR, offset=(0, -14), delay=0.3)
-        self.message = f"The light breaks through! {user.label} is Broken!"
+        self.message = special.answered.format(user=user.label)
         yield OUTCOME_TIME
 
     def _unleashed(self, special):

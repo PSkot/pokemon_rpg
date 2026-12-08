@@ -22,8 +22,8 @@ Sections:
 - packs: running from a pack puts the player back where they came from;
   a Repel lets the player through weaker wild packs;
 - swaps: each swap quest plays through, and nobody's gear is lost;
-- clones: a replica's Blackout answered, missed and unanswerable, and the
-  Clone Lab's teams.
+- clones: a replica's Blackout and Avalanche answered, missed and
+  unanswerable, and the Clone Lab's teams.
 
 Prints one line per section and every failure with its traceback; exits
 non-zero if anything failed.
@@ -971,21 +971,23 @@ def check_cinnabar_gym() -> int:
 
 
 def check_clones() -> int:
-    """Replicas' Blackout: answered (Broken), missed, and with nobody to
-    answer it; the answer menu when several can; the Clone Lab's teams."""
+    """Replicas' Blackout and Avalanche: answered (Broken), missed, and
+    with nobody to answer it; the answer menu when several can; the Clone
+    Lab's teams."""
     import pygame
     from game.mechanics import clones
     from game.mechanics.pokemon import SPECIES, Monster
     from game.scenes import battle as B
+    from game.scenes.clone_games import LANES
     from game.scenes.dev_menu import CLONE_LAB, clone_lab
     from game.engine.scene import Scene
     n = 0
     keys = {"up": pygame.K_UP, "down": pygame.K_DOWN, "left": pygame.K_LEFT, "right": pygame.K_RIGHT}
 
-    def play(party_keys, answer: str):
+    def play(party_keys, answer: str, special: str = "blackout"):
         party = [Monster.create(k, 40) for k in party_keys]
-        enemy = Monster.create("alakazam", 40)
-        enemy.clone = "blackout"
+        enemy = Monster.create("alakazam" if special == "blackout" else "machamp", 40)
+        enemy.clone = special
         b = _battle(party, [enemy])
         user = b.enemies[0]
         user.special_ready = True
@@ -997,7 +999,12 @@ def check_clones() -> int:
             if b.menu == "answer":
                 b.handle_event(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN))
             c = b.challenge
-            if c and c.phase == "input" and answer != "slow":
+            if special == "avalanche" and c and c.phase == "play" and answer != "slow":
+                due = [x for x in c.boulders if not x.state and abs(c.time - x.arrive) < DT]
+                for x in due:  # ("wrong": the lane to its right)
+                    lane = x.lane if answer == "right" else (x.lane + 1) % 4
+                    b.handle_event(pygame.event.Event(pygame.KEYDOWN, key=keys[LANES[lane]]))
+            elif c and getattr(c, "phase", "") == "input" and answer != "slow":
                 d = c.sequence[c.entered] if answer == "right" else next(
                     x for x in clones_dirs if x != c.sequence[c.entered])
                 b.handle_event(pygame.event.Event(pygame.KEYDOWN, key=keys[d]))
@@ -1025,6 +1032,16 @@ def check_clones() -> int:
         n += 1
     except Exception:
         fail("clones: Blackout")
+    try:
+        b, user, before, hp = play(("golem", "pikachu"), "right", "avalanche")
+        assert user.broken == 1 and [c.monster.hp for c in b.party] == before, "avalanche answered: not Broken"
+        n += 1
+        for answer in ("wrong", "slow"):
+            b, user, before, hp = play(("golem", "machoke"), answer, "avalanche")
+            assert not user.broken and all(c.monster.hp < h for c, h in zip(b.party, before)), f"avalanche {answer}"
+            n += 1
+    except Exception:
+        fail("clones: Avalanche")
     from game.world.progress import Game
     g = Game.new("charmander")
     g.party = [Monster.create("pikachu", 30)]

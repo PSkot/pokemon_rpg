@@ -2210,10 +2210,15 @@ class BattleScene(CloneBattle, Scene):
                 color = ui.YELLOW if c in aimed else ui.WHITE
                 row_h = self._enemy_row_h
                 y, size = ENEMY_WINDOW.y + PAD + i * row_h, 28 if row_h == ROW_H else 24 if row_h == 15 else 21
-                ui.text(window, c.label, (ENEMY_WINDOW.x + 12, y), color, size=size)
+                hp = f"{math.ceil(c.shown_hp)}/{c.monster.max_hp}"
+                # A long name (a replica's) shrinks to end before its HP.
+                room = (ENEMY_WINDOW.w - ENEMY_HP_X - 18) * settings.SCALE - ui.font(size - 6).size(hp)[0]
+                name_size = size
+                while name_size > 16 and ui.font(name_size).size(c.label)[0] > room:
+                    name_size -= 1
+                ui.text(window, c.label, (ENEMY_WINDOW.x + 12, y + (size - name_size) / 3), color, size=name_size)
                 # Its HP left, between the name and the level (draining with the bar).
-                ui.text(window, f"{math.ceil(c.shown_hp)}/{c.monster.max_hp}", (ENEMY_WINDOW.right - ENEMY_HP_X, y + 2),
-                        ui.GREY, size=size - 6, align="right")
+                ui.text(window, hp, (ENEMY_WINDOW.right - ENEMY_HP_X, y + 2), ui.GREY, size=size - 6, align="right")
                 if c.status:  # in place of the level
                     ui.badge_text(window, STATUSES[c.status].abbrev, self._enemy_badge_pos(i, row_h))
                 else:
