@@ -739,7 +739,8 @@ you are working on.
   trees part), an item maker (`scenes/dev_menu.ItemMaker`: any gear with
   chosen rarity/level/affixes and random/min/max values, or "Random gear":
   any droppable piece, or one slot's, rolled at a chosen rarity and level;
-  medicine; key items), Teleport (`dev_menu.destinations` / `teleport`:
+  medicine; key items), Add Pokémon (`dev_menu.PokemonMaker`: any species at a
+  chosen level, `Game.add_member`), Teleport (`dev_menu.destinations` / `teleport`:
   every town, route, gym, dungeon, trial and recruitment ground, and a
   fresh Safari visit; from map scenes only), Clone Lab (`dev_menu.CLONE_LAB` / `clone_lab`: a battle
   against a team of replicas, back to the map after) and Quests (`dev_menu.QuestTool`:

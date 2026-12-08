@@ -1963,6 +1963,10 @@ The bag keeps the gems (`Bag.gems`, shown in the Key items pocket), and
   need them aren't done.
 - **Teleport** (Left/Right: town, Enter: go) takes the party to any town,
   arriving as after fainting (healed; it becomes the town you wake up in).
+- **Add Pokémon** adds any species in the game at a chosen level (1–100;
+  it starts at the party's highest), with no talents picked and no gear,
+  to the party if it has room, else the reserve (`dev_menu.PokemonMaker`;
+  a letter jumps to the next name starting with it).
 - **Clone Lab** starts a battle against a team of replicas (see
   *Replicas*) at the party's highest level, in Rock Tunnel's cave, with no
   drops (`dev_menu.CLONE_LAB`).

@@ -19,6 +19,7 @@ import pygame
 
 from .. import settings
 from ..dev import PASSWORD
+from ..mechanics.pokemon import MAX_LEVEL
 from ..engine import ui
 from ..mechanics.items import (AFFIX_BY_NAME, EFFECT_CHANCE, EFFECT_COLOR, GEAR_EFFECTS, ITEMS, KEY_ITEMS, STACKING, MEDICINE, RARITIES, SLOT_NAMES, SLOTS,
                                Bag, Gear, Roll, affixes_for, level_factor, mod_text)
@@ -435,6 +436,88 @@ def teleport(game, where: str):
     if route.building or route.folk:
         return OverworldScene(Instance(route, route.towns[0]), game)
     return OverworldScene(Instance(route, route.towns[1], came_from=route.towns[0]), game)
+
+
+# ------------------------------------------------------------ Add Pokémon
+
+class PokemonMaker:
+    """Any Pokémon in the game, at a chosen level, joins the player (the
+    party if it has room, else the reserve), with no talents picked and
+    no gear. The list is in Pokédex order; a letter jumps to the next
+    species starting with it. Enter picks one, then Left/Right (±1) and
+    Up/Down (±10) set its level and Enter adds it."""
+
+    def __init__(self, game):
+        from ..mechanics.pokemon import SPECIES
+        from ..mechanics.type_chart import name as type_name
+        self.game = game
+        self.picker = Picker("Add Pokémon (dev mode)", [
+            (key, sp.name, ui.WHITE, " / ".join(type_name(t) for t in sp.types)) for key, sp in SPECIES.items()], None)
+        self.species: str | None = None  # picked: now choosing its level
+        self.level = max((m.level for m in game.party), default=5)
+        self.message = ""
+        self.closed = False
+
+    def handle_event(self, event: pygame.event.Event) -> None:
+        if event.type != pygame.KEYDOWN:
+            return
+        key = event.key
+        if self.species is None:
+            letter = event.unicode.lower() if event.unicode and event.unicode.isalpha() else ""
+            if letter and key not in (pygame.K_x, pygame.K_z):  # (X: back, Z: pick)
+                entries = self.picker.entries
+                for i in range(1, len(entries) + 1):
+                    j = (self.picker.choice + i) % len(entries)
+                    if entries[j][1].lower().startswith(letter):
+                        self.picker.choice = j
+                        self.picker.top = max(0, min(j - VISIBLE // 2, len(entries) - VISIBLE))
+                        break
+                return
+            self.picker.handle_key(key)
+            if self.picker.cancelled:
+                self.closed = True
+            elif self.picker.done:
+                self.species, self.message = self.picker.picked, ""
+                self.picker.done = False
+            return
+        step = {pygame.K_LEFT: -1, pygame.K_RIGHT: 1, pygame.K_DOWN: -10, pygame.K_UP: 10}.get(key)
+        if step:
+            self.level = max(1, min(MAX_LEVEL, self.level + step))
+        elif key in CONFIRM_KEYS:
+            self._add()
+        elif key in BACK_KEYS:
+            self.species = None
+
+    def _add(self) -> None:
+        from ..mechanics.pokemon import Monster
+        from ..world import quests
+        monster = Monster.create(self.species, self.level)
+        where = self.game.add_member(monster, quests.active_limit(self.game))
+        self.message = f"{monster.name} Lv{self.level} joined the {where}."
+        self.species = None
+
+    def draw_overlay(self, window: pygame.Surface) -> None:
+        box = pygame.Surface(RECT.size, pygame.SRCALPHA)
+        ui.window_box(box, box.get_rect())
+        self.picker.draw(box)
+        ui.blit_scaled(window, box, RECT.topleft)
+        self.picker.draw_overlay(window)
+        bottom = RECT.bottom - PAD - ROW_H
+        if self.species:
+            from ..mechanics.pokemon import SPECIES
+            panel = pygame.Rect(0, 0, 300, PAD * 2 + ROW_H * 2)
+            panel.center = RECT.center
+            layer = pygame.Surface(panel.size, pygame.SRCALPHA)
+            ui.window_box(layer, layer.get_rect())
+            ui.blit_scaled(window, layer, panel.topleft)
+            ui.text(window, f"{SPECIES[self.species].name}   Lv < {self.level} >", (panel.centerx, panel.y + PAD),
+                    ui.YELLOW, align="center")
+            ui.text(window, "Left/Right: ±1   Up/Down: ±10   Enter: add   X: back",
+                    (panel.centerx, panel.y + PAD + ROW_H + 2), ui.GREY, size=18, align="center")
+        elif self.message:
+            ui.text(window, self.message, (RECT.x + 22, bottom), ui.YELLOW, size=22)
+        else:
+            ui.text(window, "Type a letter to jump to a name", (RECT.x + 22, bottom), ui.GREY, size=20)
 
 
 # ---------------------------------------------------------------- Clone Lab

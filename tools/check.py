@@ -207,6 +207,18 @@ def check_items() -> int:
             n += 1
         except Exception:
             fail(f"item {item}")
+    try:  # dev mode's Add Pokémon: every species, into the party then the reserve
+        from game.scenes.dev_menu import PokemonMaker
+        from game.world import quests
+        g = new_game()
+        maker = PokemonMaker(g)
+        for key, *_ in maker.picker.entries:
+            maker.species, maker.level = key, 37
+            maker._add()
+            n += 1
+        assert len(g.party) == quests.active_limit(g) and g.reserve[-1].level == 37
+    except Exception:
+        fail("Add Pokémon")
     return n
 
 

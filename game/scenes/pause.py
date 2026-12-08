@@ -9,7 +9,7 @@ from ..mechanics.items import money_text
 from ..saves import LoadError
 from .controls_menu import ControlsMenu
 from .bag import BagScreen
-from .dev_menu import ItemMaker, PasswordPrompt, Picker, QuestTool, clone_lab, clone_lab_entries, destinations, teleport
+from .dev_menu import ItemMaker, PasswordPrompt, Picker, PokemonMaker, QuestTool, clone_lab, clone_lab_entries, destinations, teleport
 from ..world.towns import TOWNS
 from .quest_ui import QuestLog
 from .town_map import TownMap
@@ -19,7 +19,7 @@ from .save_menu import DELETE_PILL, NEW_SAVE, SaveList
 PAD = 9
 ROW_H = 19
 OPTIONS = ["Resume", "Save game", "Load game", "Dev mode", "Quit game"]
-DEV_OPTIONS = ["XP boost", "God mode", "Skip packs", "Open all", "Add item", "Teleport", "Quests", "Clone Lab"]  # shown under "Dev mode" while it's on
+DEV_OPTIONS = ["XP boost", "God mode", "Skip packs", "Open all", "Add item", "Add Pokémon", "Teleport", "Quests", "Clone Lab"]  # shown under "Dev mode" while it's on
 CONFIRM_KEYS = (pygame.K_RETURN, pygame.K_SPACE, pygame.K_z)
 BACK_KEYS = (pygame.K_ESCAPE, pygame.K_x, pygame.K_BACKSPACE)  # resume (B on touch screens)
 WIDTH = 216
@@ -59,6 +59,7 @@ class PauseMenu:
         self.loaded = None  # the scene of a loaded save, to switch to
         self.saves: SaveList | None = None  # the save or load list, when open
         self.items: ItemMaker | None = None  # dev mode's item maker, when open
+        self.maker: PokemonMaker | None = None  # dev mode: Add Pokémon, when open
         self.password: PasswordPrompt | None = None  # asked before dev mode first switches on
         self.log: QuestLog | None = None     # the quest log, when open
         self.town_map: TownMap | None = None  # the Town Map, when open
@@ -102,7 +103,7 @@ class PauseMenu:
     def _available(self, option: str) -> bool:
         return {"Save game": self.save_point is not None,
                 "Teleport": self.save_point is not None, "Quests": self.save_point is not None,
-                "Clone Lab": self.save_point is not None,
+                "Clone Lab": self.save_point is not None, "Add Pokémon": self.save_point is not None,
                 "Add item": self.bag is not None}.get(option, True)
 
     def open_bag(self) -> None:
@@ -134,7 +135,7 @@ class PauseMenu:
             return f"Skip packs: {'On' if DEV.skip else 'Off'}"
         if option == "Open all":
             return f"Open all: {'On' if DEV.open_all else 'Off'}"
-        if option in ("Add item", "Controls", "Teleport", "Quests", "Clone Lab"):
+        if option in ("Add item", "Add Pokémon", "Controls", "Teleport", "Quests", "Clone Lab"):
             return f"{option}..."
         return option
 
@@ -157,6 +158,11 @@ class PauseMenu:
             self.items.handle_event(event)
             if self.items.closed:
                 self.items = None
+            return
+        if self.maker:
+            self.maker.handle_event(event)
+            if self.maker.closed:
+                self.maker = None
             return
         if self.teleport:
             if event.type == pygame.KEYDOWN:
@@ -232,6 +238,11 @@ class PauseMenu:
                     self.items = ItemMaker(self.bag)
                 else:
                     self.message = "No bag to add to here."
+            elif option == "Add Pokémon":
+                if self.save_point:
+                    self.maker = PokemonMaker(self.save_point.game)
+                else:
+                    self.message = "Not during a battle."
             elif option in ("Teleport", "Quests", "Clone Lab"):
                 if not self.save_point:
                     self.message = "Not during a battle."
@@ -305,6 +316,9 @@ class PauseMenu:
             return
         if self.items:
             self.items.draw_overlay(window)
+            return
+        if self.maker:
+            self.maker.draw_overlay(window)
             return
         picker = self.teleport or self.lab
         if picker:
