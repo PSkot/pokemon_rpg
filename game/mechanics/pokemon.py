@@ -11,6 +11,7 @@ from ..engine import hats
 from ..engine.animation import Animation, load_sheet
 from .items import SLOTS, Gear, boosted
 from .moves import Move
+from .clones import CLONE_HP, CLONE_STATS
 from .talent_core import HM_MOVES
 from .talents import MAX_EQUIPPED, TALENT_MODS, TREES, TalentTree, _selects, apply_changes, stand_in_tree
 from .status import SLEEP_ROUNDS, STATUSES
@@ -437,6 +438,7 @@ class Monster:
     scale: int = 1  # drawn this many times bigger (bosses); not saved
     loan: str = ""  # on loan from townsfolk: the swap quest's key (world/swaps.py)
     hms: list[str] = field(default_factory=list)  # HM moves it was taught (talent_core.HM_MOVES keys)
+    clone: str = ""  # a replica (clones.py): its special's key; stronger stats; not saved
 
     def __post_init__(self):
         if self.hp < 0:
@@ -653,26 +655,30 @@ class Monster:
             total += self.talent(mod)
         return total
 
-    # Stats without gear.
+    def _cloned(self, stat: int) -> int:
+        return round(stat * CLONE_STATS) if self.clone else stat
+
+    # Stats without gear (a replica's boosted).
     @property
     def base_max_hp(self) -> int:
-        return max_hp_at(self.species.base_hp, self.level)
+        hp = max_hp_at(self.species.base_hp, self.level)
+        return round(hp * CLONE_HP) if self.clone else hp
 
     @property
     def base_attack(self) -> int:
-        return _stat(self.species.base_attack, self.level)
+        return self._cloned(_stat(self.species.base_attack, self.level))
 
     @property
     def base_defense(self) -> int:
-        return _stat(self.species.base_defense, self.level)
+        return self._cloned(_stat(self.species.base_defense, self.level))
 
     @property
     def base_speed(self) -> int:
-        return _stat(self.species.base_speed, self.level)
+        return self._cloned(_stat(self.species.base_speed, self.level))
 
     @property
     def base_special(self) -> int:
-        return _stat(self.species.base_special, self.level)
+        return self._cloned(_stat(self.species.base_special, self.level))
 
     # Stats with gear: what battles use.
     @property

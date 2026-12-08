@@ -9,7 +9,7 @@ from ..mechanics.items import money_text
 from ..saves import LoadError
 from .controls_menu import ControlsMenu
 from .bag import BagScreen
-from .dev_menu import ItemMaker, PasswordPrompt, Picker, QuestTool, destinations, teleport
+from .dev_menu import ItemMaker, PasswordPrompt, Picker, QuestTool, clone_lab, clone_lab_entries, destinations, teleport
 from ..world.towns import TOWNS
 from .quest_ui import QuestLog
 from .town_map import TownMap
@@ -19,7 +19,7 @@ from .save_menu import DELETE_PILL, NEW_SAVE, SaveList
 PAD = 9
 ROW_H = 19
 OPTIONS = ["Resume", "Save game", "Load game", "Dev mode", "Quit game"]
-DEV_OPTIONS = ["XP boost", "God mode", "Skip packs", "Open all", "Add item", "Teleport", "Quests"]  # shown under "Dev mode" while it's on
+DEV_OPTIONS = ["XP boost", "God mode", "Skip packs", "Open all", "Add item", "Teleport", "Quests", "Clone Lab"]  # shown under "Dev mode" while it's on
 CONFIRM_KEYS = (pygame.K_RETURN, pygame.K_SPACE, pygame.K_z)
 BACK_KEYS = (pygame.K_ESCAPE, pygame.K_x, pygame.K_BACKSPACE)  # resume (B on touch screens)
 WIDTH = 216
@@ -66,6 +66,7 @@ class PauseMenu:
         self.bag_screen: BagScreen | None = None   # the bag, when open
         self.only = False  # opened straight from the map for one screen (bag, quest log): closing it resumes
         self.teleport: Picker | None = None  # dev mode: Teleport's list, when open
+        self.lab: Picker | None = None  # dev mode: the Clone Lab's teams, when open
         self.quest_tool: QuestTool | None = None  # dev mode: the quest tool, when open
         self.message = ""
 
@@ -101,6 +102,7 @@ class PauseMenu:
     def _available(self, option: str) -> bool:
         return {"Save game": self.save_point is not None,
                 "Teleport": self.save_point is not None, "Quests": self.save_point is not None,
+                "Clone Lab": self.save_point is not None,
                 "Add item": self.bag is not None}.get(option, True)
 
     def open_bag(self) -> None:
@@ -132,7 +134,7 @@ class PauseMenu:
             return f"Skip packs: {'On' if DEV.skip else 'Off'}"
         if option == "Open all":
             return f"Open all: {'On' if DEV.open_all else 'Off'}"
-        if option in ("Add item", "Controls", "Teleport", "Quests"):
+        if option in ("Add item", "Controls", "Teleport", "Quests", "Clone Lab"):
             return f"{option}..."
         return option
 
@@ -164,6 +166,15 @@ class PauseMenu:
                     self.loaded = teleport(self.save_point.game, self.teleport.picked)
                     self.done = True
                 self.teleport = None
+            return
+        if self.lab:
+            if event.type == pygame.KEYDOWN:
+                self.lab.handle_key(event.key)
+            if self.lab.done:
+                if not self.lab.cancelled:
+                    self.loaded = clone_lab(self.save_point, self.lab.picked)
+                    self.done = True
+                self.lab = None
             return
         if self.quest_tool:
             self.quest_tool.handle_event(event)
@@ -221,9 +232,11 @@ class PauseMenu:
                     self.items = ItemMaker(self.bag)
                 else:
                     self.message = "No bag to add to here."
-            elif option in ("Teleport", "Quests"):
+            elif option in ("Teleport", "Quests", "Clone Lab"):
                 if not self.save_point:
                     self.message = "Not during a battle."
+                elif option == "Clone Lab":
+                    self.lab = Picker("Clone Lab: fight replicas", clone_lab_entries(), None)
                 elif option == "Teleport":
                     self.teleport = Picker("Teleport to", destinations(), None)
                 else:
@@ -293,12 +306,13 @@ class PauseMenu:
         if self.items:
             self.items.draw_overlay(window)
             return
-        if self.teleport:
+        picker = self.teleport or self.lab
+        if picker:
             box = pygame.Surface(Picker.RECT.size, pygame.SRCALPHA)
             ui.window_box(box, box.get_rect())
-            self.teleport.draw(box)
+            picker.draw(box)
             ui.blit_scaled(window, box, Picker.RECT.topleft)
-            self.teleport.draw_overlay(window)
+            picker.draw_overlay(window)
             return
         if self.quest_tool:
             self.quest_tool.draw_overlay(window)

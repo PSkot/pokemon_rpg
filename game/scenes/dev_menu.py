@@ -437,6 +437,41 @@ def teleport(game, where: str):
     return OverworldScene(Instance(route, route.towns[1], came_from=route.towns[0]), game)
 
 
+# ---------------------------------------------------------------- Clone Lab
+
+# Replica teams to test the specials on (mechanics/clones.py), at the
+# party's highest level, in Rock Tunnel's cave.
+CLONE_LAB = (("blackout", ("alakazam",)), ("blackout", ("gengar", "hypno")),
+             ("blackout", ("electrode", "kadabra", "magneton")))
+
+
+def clone_lab_entries() -> list[Entry]:
+    from ..mechanics.clones import HM_NAMES, SPECIALS
+    from ..mechanics.pokemon import SPECIES
+    entries = []
+    for i, (special, team) in enumerate(CLONE_LAB):
+        names = "Replica " + " + ".join(SPECIES[k].name for k in team)
+        s = SPECIALS[special]
+        entries.append((str(i), names, ui.WHITE, f"{s.name} ({HM_NAMES[s.hm]})"))
+    return entries
+
+
+def clone_lab(scene, picked: str):
+    """A battle against a Clone Lab team, back to `scene` (a map) after."""
+    from ..mechanics.pokemon import Monster
+    from ..world import quests
+    from ..world.themes import ROCK_TUNNEL
+    from .battle import BattleScene
+    game = scene.game
+    special, team = CLONE_LAB[int(picked)]
+    level = max(m.level for m in game.party)
+    enemies = [Monster.create(k, level, talents="half") for k in team]
+    for e in enemies:
+        e.clone = special
+    party = quests.fighters(game)
+    return BattleScene(scene, party, enemies, game.bag, backdrop=ROCK_TUNNEL.backdrop, drops=False)
+
+
 # ---------------------------------------------------------------- quest tool
 
 class QuestTool:

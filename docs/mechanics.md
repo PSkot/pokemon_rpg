@@ -855,8 +855,9 @@ Pokémon and chests, `Route.boss_loot` for a boss group's drops and chest):
 
 - The **party** is everyone who fights: **1** Pokémon at first, and one
   more place for each **Teamwork Ribbon** used (`Game.slots`, saved;
-  `MAX_PARTY` = 6 at most). A ribbon is a special key item, given by the
-  quests *Rival on Route 22* and *The S.S. Anne* (so far); the quest's
+  `MAX_PARTY` = **4** at most). A ribbon is a special key item, given by the
+  quests *Rival on Route 22* and *The S.S. Anne* (so far; the Route 23
+  rival will give the last); the quest's
   dialogue says so. Using it from the bag (Key items → Enter) adds the
   place and uses it up ("Three Pokémon can now fight at your side!").
   Ribbons can be saved up (key items you can hold more than one of:
@@ -1962,6 +1963,9 @@ The bag keeps the gems (`Bag.gems`, shown in the Key items pocket), and
   need them aren't done.
 - **Teleport** (Left/Right: town, Enter: go) takes the party to any town,
   arriving as after fainting (healed; it becomes the town you wake up in).
+- **Clone Lab** starts a battle against a team of replicas (see
+  *Replicas*) at the party's highest level, in Rock Tunnel's cave, with no
+  drops (`dev_menu.CLONE_LAB`).
 - **Add item** rolls gear with `Gear.roll(..., affixes=[...], values=...)`:
   the chosen affixes (any number, 0–5, regardless of rarity), and every
   value random, lowest or highest of its range (then × rarity as usual),
@@ -2004,6 +2008,54 @@ member (enemies are never fliers). Fliers hover above their place in line.
 - **Wing fatigue**: at the end of every round, each flier that isn't
   perched loses 1/16 of its max HP (at least 1), after the other
   round-end damage.
+
+---
+
+## Replicas
+
+`game/mechanics/clones.py`, `game/scenes/clone_battle.py`,
+`game/scenes/clone_games.py`; for now only in the dev mode's Clone Lab
+(Victory Road, later the League).
+
+Lab-made copies of Pokémon ("Replica Alakazam", drawn in a cold lavender
+with a glowing outline). `Monster.clone` is the key of its special.
+
+- **Stronger:** max HP ×1.5, Attack, Defense, Special and Speed ×1.1
+  (before gear).
+- **Specials:** a replica charges its special at the end of round 1 and
+  fires it on its turn in round 2, then every 3 rounds (rounds 5, 8, ...).
+  In a team of replicas each starts a round later than the one before, so
+  they take turns. While charged its outline flares yellow, the special's
+  name shows over it, and the hint line says what is coming and who can
+  answer it. Asleep, frozen, fully paralyzed or flinching, it holds the
+  charge and fires on its next turn it can act.
+- **Answering:** a party member standing that can use the special's HM
+  answers it (several: the player picks one). It plays the special's
+  challenge:
+  - **Answered:** the special is cancelled; the replica loses 15% of its
+    max HP, is **Broken** (it loses its next turn) and **Exposed**
+    (takes +50% damage) for 2 rounds.
+  - **Missed**, or **nobody can answer**: each party member standing loses
+    **40%** of its max HP (not in god mode).
+
+| Special | HM | Challenge |
+| --- | --- | --- |
+| Blackout | Flash | The field goes dark. 4 lights flash a sequence (each lit 0.5 s, 0.15 s apart; never 3 of one in a row), then the player repeats it with the arrow keys or by tapping the lights. Length: 3 + level ÷ 15, between 4 and 8 (6 at Lv45). Each press must come within 1.4 s × the answerer's Speed ÷ the replica's (×0.75 to ×1.5). A wrong light or running out of time misses. |
+
+### Who can use an HM
+
+By type (`clones.HM_TYPES`; Cut also Charmander, Charmeleon, Charizard,
+Sandshrew, Sandslash, Meowth, Persian, Krabby, Kingler and Kabutops):
+
+| HM | Types |
+| --- | --- |
+| Cut | Grass, Bug |
+| Flash | Electric, Psychic |
+| Strength | Fighting, Rock, Ground |
+| Surf | Water |
+| Fly | Flying |
+
+So far this decides only who answers a replica's special.
 
 ---
 

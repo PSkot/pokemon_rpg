@@ -9,7 +9,7 @@ from ..mechanics.items import Bag, Gear
 from ..mechanics.pokemon import Monster
 
 START_TOWN = "pallet"
-MAX_PARTY = 6  # the party's size at its biggest; the rest wait in the reserve
+MAX_PARTY = 4  # the party's size at its biggest; the rest wait in the reserve
 # The party's size: everyone in it fights. 1 at first; each Teamwork Ribbon
 # used from the bag adds a place (`Game.slots`, items.RIBBON), up to MAX_PARTY.
 # The quests that give one (the rival on Route 22, the S.S. Anne): saves from

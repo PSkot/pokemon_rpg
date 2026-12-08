@@ -14,7 +14,8 @@ from functools import cache
 import pygame
 
 from .. import settings
-from . import battle_fx
+from . import battle_fx, clone_fx
+from .clone_battle import CloneBattle
 from ..dev import DEV
 from ..engine import hats, ui
 from ..engine.animation import Animation
@@ -158,7 +159,7 @@ class Combatant:
 
     def __init__(self, monster: Monster, label: str, pos: tuple[int, int], enemy: bool):
         self.monster = monster
-        self.label = label
+        self.label = f"Replica {label}" if monster.clone else label
         self.x, self.feet_y = pos
         self.enemy = enemy
         self.anims = animations(monster.species, monster.scale)
@@ -218,6 +219,10 @@ class Combatant:
         self.wind = WINDS["Calm"]
         self.lift = 0.0
         self.bob = random.random() * math.tau
+        # A replica (clone_battle.py): rounds until it charges its special,
+        # whether it's charged (it fires on its next turn), turns left Broken.
+        self.special_wait, self.special_ready, self.broken = 1, False, 0
+        self.clock = 0.0
 
     @property
     def alive(self) -> bool:
@@ -313,6 +318,7 @@ class Combatant:
 
     def update(self, dt: float) -> None:
         self.anim_time += dt
+        self.clock += dt
         self.step += (self.step_goal - self.step) * min(1.0, dt * 14)
         self.bob += dt * 3
         goal = self.lift_goal
@@ -347,11 +353,14 @@ class Combatant:
             return  # flicker
         i = self.anim.index_at(self.anim_time)
         frame = self.anim.frame(i, self.flip)
-        if self.opacity < 1:
-            frame = frame.copy()
-            frame.set_alpha(round(255 * self.opacity))
         box = self.anim.place(i, x, self.sprite_feet_y - round(self.lift), self.flip)
-        surface.blit(frame, box)
+        if self.monster.clone:
+            clone_fx.draw(surface, frame, box, self.clock, self.opacity, self.special_ready and self.alive)
+        else:
+            if self.opacity < 1:
+                frame = frame.copy()
+                frame.set_alpha(round(255 * self.opacity))
+            surface.blit(frame, box)
         hats.draw_worn(surface, self.monster, self.anim, i, box, self.flip, round(255 * self.opacity))
         if self.shield and self.alive:
             self._draw_shield(surface)
@@ -421,6 +430,7 @@ class Action:
     choice: Choice | None
     target: Combatant
     first: bool = False  # gear (Quick Claw) lets it move before the others this round
+    special: str = ""    # a replica's: "fire" its special, or "reel" (Broken: a lost turn)
 
 
 @dataclass
@@ -504,7 +514,7 @@ def _background(b: Backdrop) -> pygame.Surface:
     return bg
 
 
-class BattleScene(Scene):
+class BattleScene(CloneBattle, Scene):
     """Runs the menus and the rounds.
 
     Menus (`self.menu`):
@@ -579,6 +589,11 @@ class BattleScene(Scene):
         self.won = False
         self.stop_evolving = False  # X pressed while a party member evolves
         self.lost = False  # the whole party fainted (running away is neither)
+        for i, c in enumerate(c for c in self.enemies if c.monster.clone):
+            c.special_wait += i  # (replicas take turns: not all charging in the same round)
+        self.challenge = None  # a replica's special being answered (clone_games.py)
+        self.answer_options: list[Combatant] = []  # menu "answer": who can answer it ...
+        self.answer_index = 0                      # ... and who's picked
         self.menu = "busy"
         self.wait = 0.0
         self.script = self._intro()
@@ -704,6 +719,8 @@ class BattleScene(Scene):
     def tap(self, pos: tuple[float, float], drag: bool) -> None:
         """Aiming by touch: tapping a target aims at it, tapping it again
         confirms. Tapping an enemy in the command menu fights it."""
+        if not drag and self._clone_tap(pos):
+            return
         c = None if drag else self._tapped(pos)
         if c is None:
             return
@@ -720,7 +737,7 @@ class BattleScene(Scene):
                 self.target, self.blink = targets.index(c), 0.0
 
     def handle_event(self, event: pygame.event.Event) -> None:
-        if event.type != pygame.KEYDOWN:
+        if self._clone_key(event) or event.type != pygame.KEYDOWN:
             return
         key = event.key
         up = key in (pygame.K_UP, pygame.K_LEFT)
@@ -817,6 +834,8 @@ class BattleScene(Scene):
             self.message = f"Wave {self.wave[0]} of {self.wave[1]}: {self.trainer} challenges you!"
         elif self.trainer:
             self.message = f"{self.trainer} challenges you!"
+        elif self._clone_intro():
+            self.message = self._clone_intro()
         elif self.boss:
             first = self.enemies[0]
             giant = "giant " if first.monster.scale > 1 else ""
@@ -908,7 +927,9 @@ class BattleScene(Scene):
         for c in self.everyone:
             if not c.alive:
                 continue
-            if c.charging:
+            if self._clone_action(c):
+                actions.append(self._clone_action(c))
+            elif c.charging:
                 actions.append(c.charging)
             elif not c.can_choose:
                 actions.append(Action(c, None, c))  # recharging
@@ -980,6 +1001,7 @@ class BattleScene(Scene):
                 self._give_rewards()
             self.menu = "end"
         else:
+            yield from self._telegraph()
             if self.sky:
                 self.wind, self.next_wind = self.next_wind, WINDS[roll_wind(self.next_wind.name)]
                 yield from self._blow(self.wind)
@@ -1350,6 +1372,9 @@ class BattleScene(Scene):
     def _perform(self, action: Action):
         user, move = action.user, action.choice
         user.acted = True
+        if action.special:  # a replica's special, or its Broken turn
+            yield from self._special(action)
+            return
         if isinstance(move, Medicine):  # items always work: no status, confusion or flinch stops them
             candidates = self._candidates(user, move)
             if candidates:
@@ -1905,6 +1930,8 @@ class BattleScene(Scene):
             p.t += dt
         self.fx.update(dt)
         self.popups = [p for p in self.popups if p.t < POPUP_TIME]
+        if self.challenge:
+            self.challenge.update(dt)
 
         if not self.script:
             return
@@ -1950,7 +1977,9 @@ class BattleScene(Scene):
     @property
     def _aimed(self) -> list[Combatant]:
         """Who the target menu has picked: the one under the cursor, or
-        everyone a spread move on the own side hits."""
+        everyone a spread move on the own side hits; or who answers a replica's special."""
+        if self.menu == "answer":
+            return [self.answer_options[self.answer_index]]
         if self.menu != "target":
             return []
         targets = self._targets()
@@ -2053,6 +2082,8 @@ class BattleScene(Scene):
         for c in self.enemies:  # HP bars under the enemies (gone with the fade once fainted)
             if c.opacity >= 1 or c.shown_hp > 0:
                 ui.hp_bar(canvas, self._enemy_bar(c), c.shown_hp / c.monster.max_hp)
+        if self.challenge:
+            self.challenge.draw(canvas)
 
         for rect in (ENEMY_WINDOW, COMMAND_WINDOW, PARTY_WINDOW):
             ui.window_box(canvas, rect)
@@ -2111,7 +2142,12 @@ class BattleScene(Scene):
 
     def draw_overlay(self, window: pygame.Surface) -> None:
         if self.choosing and not self.message:
-            ui.text(window, self._hint(), (8, 6), color=ui.SHADOW, size=22, shadow=False)
+            hint = self._clone_hint()
+            if hint:
+                ui.text(window, hint, (8, 6), color=ui.YELLOW, size=22)
+            else:
+                ui.text(window, self._hint(), (8, 6), color=ui.SHADOW, size=22, shadow=False)
+        self._draw_clone_tags(window)
         if self.message:
             ui.text(window, self.message, (MESSAGE_WINDOW.x + 12, MESSAGE_WINDOW.y + PAD))
             key_hint = {"end": "Enter: continue", "evolving": "X: stop"}.get(self.menu)
@@ -2214,3 +2250,5 @@ class BattleScene(Scene):
             if p.t < 0:
                 continue  # not shown yet
             ui.text(window, p.text, (p.pos[0], p.pos[1] - 12 - p.lift), p.color, size=32, align="center")
+        if self.challenge:
+            self.challenge.draw_overlay(window)

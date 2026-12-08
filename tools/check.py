@@ -21,7 +21,9 @@ Sections:
   can be jumped over either way;
 - packs: running from a pack puts the player back where they came from;
   a Repel lets the player through weaker wild packs;
-- swaps: each swap quest plays through, and nobody's gear is lost.
+- swaps: each swap quest plays through, and nobody's gear is lost;
+- clones: a replica's Blackout answered, missed and unanswerable, and the
+  Clone Lab's teams.
 
 Prints one line per section and every failure with its traceback; exits
 non-zero if anything failed.
@@ -956,6 +958,79 @@ def check_cinnabar_gym() -> int:
     return n
 
 
+def check_clones() -> int:
+    """Replicas' Blackout: answered (Broken), missed, and with nobody to
+    answer it; the answer menu when several can; the Clone Lab's teams."""
+    import pygame
+    from game.mechanics import clones
+    from game.mechanics.pokemon import SPECIES, Monster
+    from game.scenes import battle as B
+    from game.scenes.dev_menu import CLONE_LAB, clone_lab
+    from game.engine.scene import Scene
+    n = 0
+    keys = {"up": pygame.K_UP, "down": pygame.K_DOWN, "left": pygame.K_LEFT, "right": pygame.K_RIGHT}
+
+    def play(party_keys, answer: str):
+        party = [Monster.create(k, 40) for k in party_keys]
+        enemy = Monster.create("alakazam", 40)
+        enemy.clone = "blackout"
+        b = _battle(party, [enemy])
+        user = b.enemies[0]
+        user.special_ready = True
+        before = [c.monster.hp for c in b.party]
+        hp = user.monster.hp
+        script = b._special(B.Action(user, None, user, special="fire"))
+        b.script, b.wait = script, 0.0
+        for _ in range(4000):
+            if b.menu == "answer":
+                b.handle_event(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN))
+            c = b.challenge
+            if c and c.phase == "input" and answer != "slow":
+                d = c.sequence[c.entered] if answer == "right" else next(
+                    x for x in clones_dirs if x != c.sequence[c.entered])
+                b.handle_event(pygame.event.Event(pygame.KEYDOWN, key=keys[d]))
+            b.update(DT)
+            if not b.script:
+                break
+        frame(b)
+        return b, user, before, hp
+
+    clones_dirs = ("up", "down", "left", "right")
+    try:
+        b, user, before, hp = play(("pikachu", "charizard"), "right")
+        assert user.broken == 1 and user.monster.hp < hp and user.exposed, "answered: not Broken"
+        assert [c.monster.hp for c in b.party] == before, "answered: the party was hurt"
+        n += 1
+        for answer in ("wrong", "slow"):
+            b, user, before, hp = play(("pikachu", "kadabra"), answer)  # (two can answer: the menu)
+            assert not user.broken and all(c.monster.hp < h for c, h in zip(b.party, before)), f"{answer}: no damage"
+            n += 1
+        b, user, before, hp = play(("charizard", "blastoise"), "right")  # nobody can answer
+        assert b.challenge is None and all(c.monster.hp < h for c, h in zip(b.party, before)), "no answerer"
+        n += 1
+        assert clones.can_use(SPECIES["pikachu"], "flash") and not clones.can_use(SPECIES["charizard"], "flash")
+        assert clones.can_use(SPECIES["sandslash"], "cut") and clones.can_use(SPECIES["onix"], "strength")
+        n += 1
+    except Exception:
+        fail("clones: Blackout")
+    from game.world.progress import Game
+    g = Game.new("charmander")
+    g.party = [Monster.create("pikachu", 30)]
+
+    class Map(Scene):
+        game = g
+    for i in range(len(CLONE_LAB)):
+        try:
+            b = clone_lab(Map(), str(i))
+            for _ in range(200):  # (the intro)
+                b.update(DT)
+            frame(b)
+            n += 1
+        except Exception:
+            fail(f"clones: Clone Lab team {i}")
+    return n
+
+
 SECTIONS = {
     "imports": check_imports, "places": check_places, "quests": check_quests, "saves": check_saves,
     "items": check_items, "moves": check_moves, "battles": check_battles, "safari": check_safari,
@@ -964,6 +1039,7 @@ SECTIONS = {
     "mansion": check_mansion, "fossils": check_fossils,
     "cinnabar_gym": check_cinnabar_gym, "route_21": check_route_21,
     "cut": check_cut, "viridian_gym": check_viridian_gym, "spinners": check_spinners,
+    "clones": check_clones,
 }
 SLOW = {"moves", "battles", "spinners"}
 

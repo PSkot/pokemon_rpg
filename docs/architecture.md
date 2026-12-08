@@ -554,6 +554,16 @@ you are working on.
   `MapScene.rider` (`hms.surfer`: the party's first Water Pokémon) is who
   the player looks like there. `TownScene` shuts a water route's doorway
   while `hms.can_surf` says why not.
+- Replicas (`mechanics/clones.py`: rules, numbers, `HM_TYPES` /
+  `can_use`, `SPECIALS`): enemies with `Monster.clone` set (not saved)
+  get boosted base stats and a special. `BattleScene` mixes in
+  `scenes/clone_battle.CloneBattle`: `Combatant.special_wait` /
+  `special_ready` / `broken`; `_telegraph` at a round's end,
+  `_clone_action` puts an `Action(special="fire"|"reel")` in the round,
+  `_perform` hands it to `_special` (menu "answer" to pick who answers,
+  then `self.challenge`). A challenge (`scenes/clone_games.py`, e.g.
+  `Blackout`) is drawn over the field and takes keys and taps until
+  `done`; `clone_fx.draw` draws a replica's sprite (tint, sheen, glow).
 - The sea routes (`world/sea_routes.py`, joining `ROUTES` from the end of
   instance.py like the Battle Tower): Route 19, Route 20 (theme
   `ROUTE_20`, Route 20 stop → town "seafoam") and the Seafoam Islands
@@ -709,7 +719,7 @@ you are working on.
   1, +1 per **Teamwork Ribbon** used from the bag, `items.RIBBON`,
   `quests.use_ribbon`; ribbons come from the Route 22 rival and the S.S.
   Anne quests, stack (`items.STACKING`); old saves get `ACTIVE_STEPS`'
-  worth; `MAX_PARTY` = 6; gyms' `TeamPick` too); `quests.fit_party`
+  worth; `MAX_PARTY` = 4; gyms' `TeamPick` too); `quests.fit_party`
   (every map scene) only moves extras to the reserve: new places stay
   empty until filled at Mr. Mime. Party screen T moves a
   member to the front (the lead).
@@ -731,7 +741,8 @@ you are working on.
   any droppable piece, or one slot's, rolled at a chosen rarity and level;
   medicine; key items), Teleport (`dev_menu.destinations` / `teleport`:
   every town, route, gym, dungeon, trial and recruitment ground, and a
-  fresh Safari visit; from map scenes only) and Quests (`dev_menu.QuestTool`:
+  fresh Safari visit; from map scenes only), Clone Lab (`dev_menu.CLONE_LAB` / `clone_lab`: a battle
+  against a team of replicas, back to the map after) and Quests (`dev_menu.QuestTool`:
   `quests.reset` / `restart` / `step_back` / `step_forward`; resetting
   undoes what its steps did: key items given back or taken, bosses it beat
   unbeaten, its choices; rewards stay). Active settings show in the window
