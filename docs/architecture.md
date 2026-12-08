@@ -562,9 +562,10 @@ you are working on.
   `_clone_action` puts an `Action(special="fire"|"reel")` in the round,
   `_perform` hands it to `_special` (menu "answer" to pick who answers,
   then `self.challenge`). A challenge (`scenes/clone_games.py`:
-  `Blackout`, `Avalanche`; `clone_sky.Skyfall`, a small platformer
-  reading held keys through `touch.pressed()` and the challenge's own
-  `handle_key_up`; `make` picks the special's) is drawn over the field and takes keys and taps until
+  `Blackout`, `Avalanche`; `clone_sky.Skyfall`, a bounce-up climber
+  (Doodle Jump style: rocks generated within `clones.reach`, the view
+  only scrolls up, a rescue rock after a fall) reading held keys through
+  `touch.pressed()` and the challenge's own `handle_key_up`; `make` picks the special's) is drawn over the field and takes keys and taps until
   `done`; `clone_fx.draw` draws a replica's sprite (tint, sheen, glow).
 - The sea routes (`world/sea_routes.py`, joining `ROUTES` from the end of
   instance.py like the Battle Tower): Route 19, Route 20 (theme
@@ -775,13 +776,15 @@ you are working on.
   `pygame.key.get_pressed()`). Presses (fingers, or the mouse) on the game
   that miss the buttons become taps for the scene (`touch.taps` →
   `Scene.tap(pos, drag)`, logical px; the talent screen uses them).
-  D-pad (arrows), A = Space (jump/confirm),
+  D-pad (arrows; or, with `Layout.stick`, a stick to drag: a touch
+  near the base takes it, the knob follows the finger and holds the
+  arrow keys it points to, both on a diagonal, `_move_stick`), A = Space (jump/confirm),
   B = X (back), Menu = Esc, Party = Tab; on maps (`Scene.touch_map`) also
   Run (a toggle); scenes add their own keys as pills
   (`Scene.touch_keys`: party screen Talents, talent screen Moves / Reorder moves / Reset; pills under
   Party). On for touch screens in the browser (decided before the window
   is made), or with `POKEMON_TOUCH=1` (mouse = finger) on desktop.
-  The player sets the layout (`touch.Layout`: button size, panel width
+  The player sets the layout (`touch.Layout`: the left pad (D-pad or stick), button size, panel width
   down to 0 = buttons over the game, see-through, or `AUTO` (the
   default): panels as wide as the screen's shape leaves, so the game fills
   its height (`touch.side`; the window is remade when the page's shape

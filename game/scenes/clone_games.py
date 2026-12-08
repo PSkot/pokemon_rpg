@@ -457,8 +457,8 @@ def make(special: str, answerer, clone, field_h: int):
     level = clone.monster.level
     if special == "skyfall":
         from .clone_sky import Skyfall
-        return Skyfall(answerer, clone, clones.rock_count(level), clones.crumble_time(level) * factor,
-                       clones.gap_bonus(level), field_h)
+        return Skyfall(answerer, clone, clones.rock_count(level), clones.rock_rise(level), clones.rock_width(factor),
+                       field_h)
     if special == "avalanche":
         return Avalanche(answerer.label, clones.boulder_count(level), clones.fall_time(level),
                          clones.HIT_WINDOW * factor, field_h)

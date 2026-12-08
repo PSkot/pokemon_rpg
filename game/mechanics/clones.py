@@ -12,6 +12,7 @@ Which Pokémon can use an HM goes by type (`HM_TYPES`; Cut also a few
 clawed or bladed Pokémon of other types, `CUT_SPECIES`).
 """
 
+import math
 from dataclasses import dataclass
 
 CLONE_HP = 1.5      # a replica's max HP × this ...
@@ -119,30 +120,40 @@ def fall_time(level: int) -> float:
     return max(0.9, 1.8 - level * 0.015)
 
 
-# Skyfall (Fly): the answerer chases the replica across floating rocks in
-# the sky, which crumble CRUMBLE_TIME (× the speed factor) after it first
-# lands on each; it jumps, and flaps once more in the air. Falling off is a
-# miss (it's back on the next rock): MAX_MISSES are allowed, one more fails.
-# Reaching the replica's perch at the end answers it.
-GRAVITY = 1100        # px/s² (as on the map)
-JUMP_SPEED = 370      # px/s up: a jump about 62 px high ...
-FLAP_SPEED = 290      # ... and a flap in the air (once a jump) about 38 px more
-MOVE_SPEED = 120      # px/s left or right
-ROCK_GAP = (22, 58)   # px between one rock and the next (at random; wider at higher levels)
+# Skyfall (Fly): the replica flies up out of the cave and the answerer
+# bounces up after it, from rock to rock (each drops away once bounced on),
+# the view scrolling up with it; the player only steers left and right
+# (off one side, it comes back on the other). Falling off the bottom of the
+# view is a miss (a rock appears under it to bounce on): MAX_MISSES are
+# allowed, one more fails. Reaching the replica's perch at the top answers it.
+GRAVITY = 1100        # px/s²
+BOUNCE_SPEED = 420    # px/s up off a rock: a bounce about 80 px high
+MOVE_SPEED = 150      # px/s left or right
+ROCK_WIDTH = 40       # px, × the speed factor (between ROCK_MIN and ROCK_MAX)
+ROCK_MIN, ROCK_MAX = 30, 56
+ROCK_REACH = 100      # px across, at most, from one rock to the next
 
 
 def rock_count(level: int) -> int:
-    """Skyfall: rocks between the start and the replica's perch (7 + level
-    ÷ 10, between 7 and 13: 11 at Lv45)."""
-    return max(7, min(13, 7 + level // 10))
+    """Skyfall: rocks to bounce up before the replica's perch (12 + level
+    ÷ 10, between 12 and 20: 16 at Lv45)."""
+    return max(12, min(20, 12 + level // 10))
 
 
-def crumble_time(level: int) -> float:
-    """Skyfall: seconds a rock holds once landed on (1.2 − level × 0.01, at
-    least 0.45: 0.75 s at Lv45), before the speed factor."""
-    return max(0.45, 1.2 - level * 0.01)
+def rock_rise(level: int) -> tuple[int, int]:
+    """Skyfall: px up from one rock to the next (at random): 40 to 52 +
+    level ÷ 5, at most 66 (61 at Lv45)."""
+    return 40, min(66, 52 + level // 5)
 
 
-def gap_bonus(level: int) -> int:
-    """Skyfall: px added to the widest gap (level ÷ 5, at most 16)."""
-    return min(16, level // 5)
+def reach(rise: float) -> float:
+    """Skyfall: px across, at most, to a rock `rise` px higher: what a bounce
+    can cover in the time it's above that height (× 0.85, for room), at
+    most ROCK_REACH."""
+    v, g = BOUNCE_SPEED, GRAVITY
+    t = (v + math.sqrt(max(0.0, v * v - 2 * g * rise))) / g
+    return min(ROCK_REACH, MOVE_SPEED * t * 0.85)
+
+
+def rock_width(factor: float) -> int:
+    return round(max(ROCK_MIN, min(ROCK_MAX, ROCK_WIDTH * factor)))

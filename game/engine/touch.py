@@ -90,12 +90,13 @@ class Layout:
     left_y: int = 0   # ... and up (negative = down)
     right_x: int = 0
     right_y: int = 0
+    stick: int = 0     # 1: a stick to drag in place of the D-pad's four buttons
 
 
 # Ranges of the Layout settings: (lowest, highest, step); the panels' AUTO
 # comes before the lowest.
 RANGES = {"size": (60, 160, 10), "panel": (0, 100, 25), "left_x": (-60, 400, 20), "left_y": (-100, 400, 20),
-          "right_x": (-60, 400, 20), "right_y": (-100, 400, 20)}
+          "right_x": (-60, 400, 20), "right_y": (-100, 400, 20), "stick": (0, 1, 1)}
 
 PILL_Y, PILL_STEP = 56, 68  # first pill's centre, pill to pill
 PILL_TEXT = 26              # a pill label's size (at button size 100)
@@ -125,6 +126,15 @@ _held: Counter = Counter()               # key -> fingers holding it
 _taps: list[tuple[tuple[float, float], bool]] = []
 _mouse_down = False  # the left button is held (mouse without touch controls)
 _toggled: set[int] = set()               # toggle buttons that are on
+# The stick (`Layout.stick`): the finger dragging it, its knob's offset from
+# the centre (window px) and the arrow keys it holds.
+_stick_finger: int | None = None
+_stick_offset = (0.0, 0.0)
+_stick_keys: set[int] = set()
+DPAD = (pygame.K_LEFT, pygame.K_RIGHT, pygame.K_UP, pygame.K_DOWN)
+STICK_DEAD = 0.3     # share of the knob's reach it moves before a direction holds
+STICK_DIAGONAL = 0.38  # sin 22.5°: both directions hold within 22.5° of a diagonal
+STICK_GRAB = 1.25    # a touch this many times the base's radius away still takes the stick
 
 
 def init() -> None:
@@ -323,8 +333,60 @@ def _fit_rounds(group: list[Button], x0: int, side: int, height: int) -> list[Bu
 
 def _buttons(on_map: bool, extra: tuple[tuple[int, str], ...] = ()) -> list[Button]:
     """The buttons shown: `extra` = the scene's own (key, label)s, as pills
-    under Party."""
-    return [b for b in _placed(layout, side(), extra) if on_map or not b.map_only]
+    under Party. (With the stick, not the D-pad's four.)"""
+    return [b for b in _placed(layout, side(), extra) if (on_map or not b.map_only)
+            and not (layout.stick and b.key in DPAD and not b.pill)]
+
+
+def _stick_base(extra=()) -> tuple[tuple[float, float], float] | None:
+    """The stick's centre and radius (where the D-pad would be), or None
+    without it."""
+    if not layout.stick:
+        return None
+    pads = [b for b in _placed(layout, side(), extra) if b.key in DPAD and not b.pill]
+    cx = sum(b.pos[0] for b in pads) / len(pads)
+    cy = sum(b.pos[1] for b in pads) / len(pads)
+    return (cx, cy), max(math.dist((cx, cy), b.pos) + b.radius for b in pads) * 0.8
+
+
+def _hold(key: int) -> None:
+    _held[key] += 1
+    if _held[key] == 1:
+        _post(pygame.KEYDOWN, key)
+
+
+def _unhold(key: int) -> None:
+    _held[key] -= 1
+    if _held[key] == 0:
+        _post(pygame.KEYUP, key)
+
+
+def _move_stick(pos: tuple[float, float] | None, extra) -> None:
+    """The stick's finger moved to `pos` (None: lifted): the knob follows
+    (as far as the base's edge) and holds the arrow keys it points to."""
+    global _stick_finger, _stick_offset
+    base = _stick_base(extra)
+    wanted: set[int] = set()
+    if pos is None or base is None:
+        _stick_finger, _stick_offset = None, (0.0, 0.0)
+    else:
+        (cx, cy), radius = base
+        dx, dy = pos[0] - cx, pos[1] - cy
+        length = math.hypot(dx, dy)
+        if length > radius * STICK_DEAD:
+            if abs(dx) / length > STICK_DIAGONAL:
+                wanted.add(pygame.K_RIGHT if dx > 0 else pygame.K_LEFT)
+            if abs(dy) / length > STICK_DIAGONAL:
+                wanted.add(pygame.K_DOWN if dy > 0 else pygame.K_UP)
+        if length > radius:
+            dx, dy = dx * radius / length, dy * radius / length
+        _stick_offset = (dx, dy)
+    for key in wanted - _stick_keys:
+        _hold(key)
+    for key in _stick_keys - wanted:
+        _unhold(key)
+    _stick_keys.clear()
+    _stick_keys.update(wanted)
 
 
 def _hit(b: Button, pos: tuple[float, float]) -> bool:
@@ -347,17 +409,12 @@ def _press(b: Button) -> None:
     if b.toggle:
         _toggled.symmetric_difference_update({b.key})
         return
-    _held[b.key] += 1
-    if _held[b.key] == 1:
-        _post(pygame.KEYDOWN, b.key)
+    _hold(b.key)
 
 
 def _release(b: Button) -> None:
-    if b.toggle:
-        return
-    _held[b.key] -= 1
-    if _held[b.key] == 0:
-        _post(pygame.KEYUP, b.key)
+    if not b.toggle:
+        _unhold(b.key)
 
 
 def _move_finger(finger: int, pos: tuple[float, float] | None, on_map: bool, extra) -> None:
@@ -409,7 +466,7 @@ def handle(event: pygame.event.Event, on_map: bool, extra: tuple[tuple[int, str]
             _finger(MOUSE_FINGER, mouse_pos, on_map, extra, drag=False)
         elif event.type == pygame.MOUSEBUTTONUP:
             _finger(MOUSE_FINGER, None, on_map, extra, drag=False)
-        elif MOUSE_FINGER in _fingers:
+        elif MOUSE_FINGER in _fingers or _stick_finger == MOUSE_FINGER:
             _finger(MOUSE_FINGER, mouse_pos, on_map, extra, drag=True)
         return True
     return False
@@ -418,6 +475,15 @@ def handle(event: pygame.event.Event, on_map: bool, extra: tuple[tuple[int, str]
 def _finger(finger: int, pos: tuple[float, float] | None, on_map: bool, extra, drag: bool) -> None:
     """A finger moved: buttons first; a press (or a drag after one) that
     started on no button is a tap on the game."""
+    global _stick_finger
+    if finger == _stick_finger:  # dragging the stick
+        _move_stick(pos, extra)
+        return
+    base = _stick_base(extra)
+    if pos and base and finger not in _fingers and math.dist(pos, base[0]) <= base[1] * STICK_GRAB:
+        _stick_finger = finger  # (a new touch on the stick takes it)
+        _move_stick(pos, extra)
+        return
     started_free = finger in _fingers and _fingers[finger] is None
     _move_finger(finger, pos, on_map, extra)
     if pos is None:
@@ -490,6 +556,29 @@ def draw(window: pygame.Surface, on_map: bool, extra: tuple[tuple[int, str], ...
             _label(window, b.label, b.pos, color, round(size * b.scale), round(4 * b.radius * b.wide) - 14 if b.pill else 0)
         else:
             _arrow(window, b, color, b.scale)
+    base = _stick_base(extra)
+    if base:
+        _draw_stick(window, base, view)
+
+
+def _draw_stick(window: pygame.Surface, base, view: pygame.Rect) -> None:
+    """The stick: its base (with an arrow at each side) and the knob."""
+    (cx, cy), r = base
+    r = round(r)
+    over = view.left < cx < view.right
+    face = _face(r, False, False, over)
+    window.blit(face, face.get_rect(center=(round(cx), round(cy))))
+    for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+        tip = (cx + dx * (r - 6), cy + dy * (r - 6))
+        back, half = r * 0.18, r * 0.12
+        points = [tip, (tip[0] - dx * back - dy * half, tip[1] - dy * back + dx * half),
+                  (tip[0] - dx * back + dy * half, tip[1] - dy * back - dx * half)]
+        held = {(-1, 0): pygame.K_LEFT, (1, 0): pygame.K_RIGHT, (0, -1): pygame.K_UP, (0, 1): pygame.K_DOWN}[(dx, dy)]
+        pygame.draw.polygon(window, ui.YELLOW if held in _stick_keys else EDGE_COLOR, points)
+    knob = round(r * 0.45)
+    face = _face(knob, False, bool(_stick_keys), over)
+    ox, oy = _stick_offset
+    window.blit(face, face.get_rect(center=(round(cx + ox), round(cy + oy))))
 
 
 def _label(window: pygame.Surface, s: str, center: tuple[int, int], color, size: int, fit: int = 0) -> None:

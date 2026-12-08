@@ -2,12 +2,13 @@
 with Fly (mechanics/clones.py), played over the battle field like the
 others in clone_games.py.
 
-The replica bursts up into the sky and the answerer chases it across a
-row of floating rocks, a little platformer of its own: Left/Right move
-(held: the keyboard or the touch D-pad), Space / Up / A jumps and, once in
-the air, flaps once more (a tap on the game jumps too). Each rock crumbles
-a moment after the answerer first lands on it. Falling off is a miss (it's
-put back on the next rock); reaching the replica's perch at the end wins.
+The replica flies up out of the cave and the answerer bounces up after
+it, from rock to rock in a column of sky: it bounces by itself, and each
+rock drops away once bounced on, while the view scrolls up with it. The
+player only steers, Left/Right (held: the keyboard, the touch D-pad or the
+touch stick); off one side of the column, it comes back on the other.
+Falling off the bottom of the view is a miss (a rock appears under it to
+bounce on); reaching the replica's perch at the top answers the special.
 """
 
 import math
@@ -19,79 +20,74 @@ from ..engine import touch, ui
 from ..mechanics import clones
 from . import clone_fx
 
-JUMP_KEYS = (pygame.K_SPACE, pygame.K_UP, pygame.K_z)
-SKY_TOP, SKY_BOTTOM = (92, 150, 228), (206, 230, 250)
+COL_W = 260                     # the column of sky played in ...
+COL_X = (640 - COL_W) // 2      # ... centred on the field
+SKY_LOW, SKY_HIGH = ((92, 150, 228), (206, 230, 250)), ((30, 50, 120), (110, 150, 220))  # (top, bottom) colours
+SIDE = (14, 18, 40, 228)        # outside the column
 ROCK_TOP, ROCK_SIDE, ROCK_DARK = (150, 140, 124), (112, 102, 90), (70, 62, 54)
 GRASS = (110, 180, 90)
 LIT = (255, 236, 140)
 WRONG = (240, 80, 80)
-ROCK_H = 10          # a rock's top slab (its jagged underside hangs below)
-FOOT = 7             # px either side of the answerer's centre that can stand on a rock
-READY_TIME = 1.3     # before the first move (the start rock holds until then)
-AGAIN_TIME = 0.7     # back on a rock after a fall, before it counts down
+ROCK_H = 8
+FLOOR_Y = 236         # the start: a ledge across the column's bottom
+FOOT = 6              # px past a rock's ends that still bounces
+VIEW_LEAD = 150       # px from the view's top to the answerer, at most (the view only scrolls up)
+READY_TIME = 1.3
+AGAIN_TIME = 0.6      # held over the rescue rock after a fall
 RESULT_TIME = 1.3
-COYOTE = 0.08        # s after walking off a rock that a jump still counts as from it
-BUFFER = 0.12        # s before landing that a jump press still counts
-CAMERA_LEAD = 220    # px from the screen's left edge to the answerer
 
 
 class Rock:
-    def __init__(self, x: float, y: float, w: float, goal: bool = False):
-        self.x, self.y, self.w = x, y, w   # left, top, width
-        self.goal = goal                   # the replica's perch: it never crumbles
-        self.state = ""                    # "", "crumbling", "falling"
-        self.timer = 0.0                   # crumbling: s left; falling: s since
-        self.jags = [random.uniform(3, 8) for _ in range(max(3, int(w // 7)))]
-
-    @property
-    def solid(self) -> bool:
-        return self.state != "falling"
+    def __init__(self, x: float, y: float, w: float, goal: bool = False, floor: bool = False):
+        self.x, self.y, self.w = x, y, w   # centre (column px), top (world px), width
+        self.goal, self.floor = goal, floor
+        self.falling = False
+        self.timer = 0.0                   # s since it started falling
+        self.jags = [random.uniform(2, 6) for _ in range(max(3, int(w // 7)))]
 
     @property
     def drop(self) -> float:
-        """How far it has fallen (px)."""
-        return 0.5 * clones.GRAVITY * 0.6 * self.timer ** 2 if self.state == "falling" else 0.0
+        return 0.5 * clones.GRAVITY * 0.7 * self.timer ** 2 if self.falling else 0.0
+
+
+def _across(a: float, b: float) -> float:
+    """From `a` to `b` across the column the short way (it wraps): -/+ px."""
+    d = (b - a) % COL_W
+    return d - COL_W if d > COL_W / 2 else d
 
 
 class Skyfall:
-    """Fly's answer to Skyfall: chase the replica across crumbling rocks."""
+    """Fly's answer to Skyfall: bounce up after the replica."""
 
-    def __init__(self, answerer, clone, count: int, crumble: float, gap_bonus: int, field_h: int,
-                 width: int = 640):
-        self.anims = answerer.anims     # the answerer's map animations ...
+    def __init__(self, answerer, clone, count: int, rise: tuple[int, int], width: int, field_h: int):
+        self.anims = answerer.anims     # the answerer's animations ...
         self.clone = clone              # ... and the replica (a Combatant: drawn on its perch)
-        self.crumble = crumble          # s a rock holds once landed on
-        self.field_h, self.width = field_h, width
-        self.rocks = [Rock(20, 170, 70)]
-        y = 170
+        self.field_h = field_h
+        self.rocks = [Rock(COL_W / 2, FLOOR_Y, COL_W, floor=True)]
+        x, y = COL_W / 2, FLOOR_Y
         for _ in range(count):
-            x = self.rocks[-1].x + self.rocks[-1].w + random.uniform(clones.ROCK_GAP[0], clones.ROCK_GAP[1] + gap_bonus)
-            y = max(95, min(205, y - random.uniform(-45, 35)))
-            self.rocks.append(Rock(x, y, random.uniform(28, 46)))
-        last = self.rocks[-1]
-        y = max(110, min(185, y - random.uniform(-10, 30)))
-        self.rocks.append(Rock(last.x + last.w + random.uniform(30, 48), y, 70, goal=True))
-        start = self.rocks[0]
-        self.x, self.feet = start.x + start.w / 2, float(start.y)   # the answerer: centre, feet
-        self.vy = 0.0
-        self.on: Rock | None = start
-        self.landed = 0               # the furthest rock landed on (index)
-        self.flapped = False
+            up = random.uniform(*rise)
+            y -= up
+            reach = clones.reach(up)
+            x = max(width / 2, min(COL_W - width / 2, (x + random.uniform(-reach, reach)) % COL_W))
+            self.rocks.append(Rock(x, y, width))
+        y -= random.uniform(rise[0], rise[1] - 6)
+        x = max(50, min(COL_W - 50, x + random.uniform(-60, 60)))
+        self.rocks.append(Rock(x, y, 90, goal=True))
+        self.x, self.feet, self.vy = COL_W / 2, float(FLOOR_Y), 0.0   # the answerer: centre, feet
         self.facing = 1
-        self.coyote = self.buffer = 0.0
-        self.down: set[int] = set()   # keys held (besides the touch D-pad)
-        self.walk_t = 0.0
-        self.camera = 0.0
+        self.down: set[int] = set()   # keys held (besides the touch controls)
+        self.top = 0.0                # the view's top (world px): it only goes up
         self.phase, self.t, self.clock = "ready", 0.0, 0.0
         self.misses = 0
         self.success = False
         self.done = False
 
-    # ----------------------------------------------------------- playing
-
     @property
     def goal(self) -> Rock:
         return self.rocks[-1]
+
+    # ----------------------------------------------------------- playing
 
     def _held(self, key: int) -> bool:
         if key in self.down:
@@ -104,41 +100,23 @@ class Skyfall:
     def _goto(self, phase: str) -> None:
         self.phase, self.t = phase, 0.0
 
-    def jump(self) -> None:
-        if self.phase != "play":
-            return
-        if self.on or self.coyote > 0:
-            self.vy, self.on, self.coyote = -clones.JUMP_SPEED, None, 0.0
-        elif not self.flapped:
-            self.vy, self.flapped = -clones.FLAP_SPEED, True
-        else:
-            self.buffer = BUFFER
-
     def handle_key(self, key: int) -> None:
-        if key in JUMP_KEYS:
-            self.jump()
-        elif key in (pygame.K_LEFT, pygame.K_RIGHT):
+        if key in (pygame.K_LEFT, pygame.K_RIGHT):
             self.down.add(key)
 
     def handle_key_up(self, key: int) -> None:
         self.down.discard(key)
 
     def tap(self, pos: tuple[float, float]) -> None:
-        self.jump()
+        pass  # (steering only: held keys)
 
-    def _land(self, rock: Rock) -> None:
-        self.on, self.vy, self.flapped = rock, 0.0, False
-        self.feet = rock.y
+    def _bounce(self, rock: Rock) -> None:
+        self.feet, self.vy = rock.y, -clones.BOUNCE_SPEED
         if rock.goal:
             self.success = True
             self._goto("result")
-            return
-        if not rock.state:
-            rock.state, rock.timer = "crumbling", self.crumble
-        self.landed = max(self.landed, self.rocks.index(rock))
-        if self.buffer > 0:
-            self.buffer = 0.0
-            self.jump()
+        else:
+            rock.falling = True
 
     def _fell(self) -> None:
         self.misses += 1
@@ -146,85 +124,75 @@ class Skyfall:
             self.success = False
             self._goto("result")
             return
-        i = min(self.landed + 1, len(self.rocks) - 2)  # (the next rock, never the perch)
-        rock = self.rocks[i]
-        rock.state, rock.timer = "", 0.0
-        self.x, self.feet, self.vy = rock.x + rock.w / 2, rock.y, 0.0
-        self.on, self.flapped, self.coyote = rock, False, 0.0
+        # A rock to bounce on, a little under the next one still there (within
+        # a bounce of it), on the answerer's side of it.
+        ahead = max((r for r in self.rocks if not r.falling), key=lambda r: r.y)
+        y = min(self.top + self.field_h - 34, ahead.y + 45)
+        x = max(25, min(COL_W - 25, ahead.x + max(-40.0, min(40.0, _across(ahead.x, self.x)))))
+        self.rocks.insert(-1, Rock(x, y, 50))
+        self.x, self.feet, self.vy = x, y - 70, 0.0
         self._goto("again")
 
     def update(self, dt: float) -> None:
         self.t += dt
         self.clock += dt
         for r in self.rocks:
-            if r.state == "falling":
+            if r.falling:
                 r.timer += dt
-            elif r.state == "crumbling" and self.phase == "play":
-                r.timer -= dt
-                if r.timer <= 0:
-                    r.state, r.timer = "falling", 0.0
-                    if self.on is r:
-                        self.on = None
         if self.phase == "result":
             self.done = self.t >= RESULT_TIME
             return
-        if self.phase == "ready" and self.t >= READY_TIME:
-            self._goto("play")
-            self.rocks[0].state, self.rocks[0].timer = "crumbling", self.crumble
-        elif self.phase == "again" and self.t >= AGAIN_TIME:
-            self._goto("play")
-            self._land(self.on)
-        if self.phase != "play":
-            self._follow(dt)
+        if self.phase == "ready":
+            if self.t >= READY_TIME:
+                self._goto("play")
+                self._bounce(self.rocks[0])
             return
-        move = (self._held(pygame.K_RIGHT) - self._held(pygame.K_LEFT))
+        if self.phase == "again":
+            if self.t < AGAIN_TIME:
+                return
+            self._goto("play")
+        move = self._held(pygame.K_RIGHT) - self._held(pygame.K_LEFT)
         if move:
             self.facing = move
-            self.walk_t += dt
-        self.x = max(6.0, self.x + move * clones.MOVE_SPEED * dt)
-        self.buffer = max(0.0, self.buffer - dt)
-        if self.on and not (self.on.x - FOOT <= self.x <= self.on.x + self.on.w + FOOT):
-            self.on, self.coyote = None, COYOTE  # walked off
-        if not self.on:
-            self.coyote = max(0.0, self.coyote - dt)
-            before = self.feet
-            self.vy += clones.GRAVITY * dt
-            self.feet += self.vy * dt
-            if self.vy >= 0:
-                for r in self.rocks:
-                    if r.solid and before <= r.y <= self.feet and r.x - FOOT <= self.x <= r.x + r.w + FOOT:
-                        self._land(r)
-                        break
-            if self.phase == "play" and self.goal.x - FOOT <= self.x and self._body().colliderect(self._clone_box()):
-                self.success = True  # (caught it, even without landing on the perch)
-                self._goto("result")
-            if self.feet > self.field_h + 40:
-                self._fell()
-        self._follow(dt)
-
-    def _follow(self, dt: float) -> None:
-        end = self.goal.x + self.goal.w + 20
-        goal = max(0.0, min(self.x - CAMERA_LEAD, end - self.width))
-        self.camera += (goal - self.camera) * min(1.0, dt * 8)
+        self.x = (self.x + move * clones.MOVE_SPEED * dt) % COL_W
+        before = self.feet
+        self.vy += clones.GRAVITY * dt
+        self.feet += self.vy * dt
+        if self.vy > 0:
+            for r in self.rocks:
+                if not r.falling and before <= r.y <= self.feet and abs(_across(r.x, self.x)) <= r.w / 2 + FOOT:
+                    self._bounce(r)
+                    break
+        if self.phase == "play" and self._body().colliderect(self._clone_box()):
+            self.success = True
+            self._goto("result")
+            return
+        self.top = min(self.top, self.feet - VIEW_LEAD)
+        if self.phase == "play" and self.feet > self.top + self.field_h + 30:
+            self._fell()
 
     # ----------------------------------------------------------- drawing
 
     def _frame(self) -> tuple:
-        """The answerer's animation frame now: (animation, index)."""
-        if not self.on and self.phase in ("play", "result"):
-            anim = self.anims["jump"]
-            return anim, min(1 if self.vy < 0 else 2, len(anim.frames) - 1)
-        moving = self.phase == "play" and (self._held(pygame.K_LEFT) or self._held(pygame.K_RIGHT))
-        anim = self.anims["walk" if moving else "idle"]
-        return anim, anim.index_at(self.walk_t if moving else self.clock)
+        if self.phase == "ready":
+            anim = self.anims["idle"]
+            return anim, anim.index_at(self.clock)
+        anim = self.anims["jump"]
+        return anim, min(1 if self.vy < 0 else 2, len(anim.frames) - 1)
 
-    def _body(self) -> pygame.Rect:
+    def _body(self, x: float | None = None) -> pygame.Rect:
+        """The answerer's body (world px, `x` in the column)."""
         anim, i = self._frame()
-        return anim.body_rect(i, self.x, self.feet, self.facing < 0)
+        return anim.body_rect(i, self.x if x is None else x, self.feet, self.facing < 0)
 
     def _clone_box(self) -> pygame.Rect:
         idle = self.clone.anims["idle"]
-        return idle.body_rect(0, self.goal.x + self.goal.w / 2 + 8, self.goal.y, True)
+        return idle.body_rect(0, self.goal.x + 14, self.goal.y, True)
+
+    @property
+    def progress(self) -> float:
+        """How far up to the replica's perch, 0 … 1."""
+        return max(0.0, min(1.0, (FLOOR_Y - self.feet) / (FLOOR_Y - self.goal.y)))
 
     @property
     def _fade(self) -> float:
@@ -235,70 +203,75 @@ class Skyfall:
         return 1.0
 
     def draw(self, canvas: pygame.Surface) -> None:
-        w, h = self.width, self.field_h
+        w, h = canvas.get_width(), self.field_h
         layer = pygame.Surface((w, h), pygame.SRCALPHA)
-        for y in range(0, h, 4):  # the sky
+        # The sky darkens the higher it goes.
+        up = self.progress
+        top_c, bottom_c = (tuple(round(a + (b - a) * up) for a, b in zip(lo, hi)) for lo, hi in zip(SKY_LOW, SKY_HIGH))
+        for y in range(0, h, 4):
             f = y / h
-            color = tuple(round(a + (b - a) * f) for a, b in zip(SKY_TOP, SKY_BOTTOM))
-            pygame.draw.rect(layer, color, (0, y, w, 4))
-        for i in range(6):  # clouds, slowly drifting (parallax)
-            cx = (i * 173 - self.camera * 0.3 + self.clock * 6) % (w + 120) - 60
-            cy = 40 + (i * 53) % 150
+            pygame.draw.rect(layer, tuple(round(a + (b - a) * f) for a, b in zip(top_c, bottom_c)), (0, y, w, 4))
+        for i in range(9):  # clouds, drifting past slower than the rocks
+            cy = ((i * 97 - self.top * 0.45) % (h + 80)) - 40
+            cx = (i * 211 + self.clock * 5) % (w + 120) - 60
             for dx, r in ((-14, 9), (0, 13), (14, 10)):
-                pygame.draw.circle(layer, (244, 248, 252), (round(cx + dx), cy), r)
-        cam = round(self.camera)
+                pygame.draw.circle(layer, (244, 248, 252), (round(cx + dx), round(cy)), r)
+        col = pygame.Rect(COL_X, 0, COL_W, h)
+        layer.set_clip(col)
         for r in self.rocks:
-            self._draw_rock(layer, r, cam)
-        # The replica on its perch, facing the answerer.
-        idle = self.clone.anims["idle"]
-        cx = self.goal.x + self.goal.w / 2 + 8 - cam
+            self._draw_rock(layer, r)
+        idle = self.clone.anims["idle"]  # the replica on its perch
         i = idle.index_at(self.clock)
-        box = idle.place(i, cx, self.goal.y, True)
+        box = idle.place(i, COL_X + self.goal.x + 14, self.goal.y + self.goal.drop - self.top, True)
         clone_fx.draw(layer, idle.frame(i, True), box, self.clock, 1.0, True)
-        anim, i = self._frame()
-        box = anim.place(i, self.x - cam, self.feet, self.facing < 0)
         if not (self.phase == "again" and int(self.t * 12) % 2):
-            layer.blit(anim.frame(i, self.facing < 0), box)
-        for i in range(clones.MAX_MISSES + 1):  # misses left
-            used = i >= clones.MAX_MISSES + 1 - self.misses
-            pygame.draw.circle(layer, (90, 96, 120) if used else LIT, (w - 16 - i * 12, 54), 4)
-        bar = pygame.Rect(0, 0, 200, 4)  # how far to the replica
-        bar.midtop = (w // 2, 50)
+            anim, i = self._frame()
+            frame = anim.frame(i, self.facing < 0)
+            for wrap in (-COL_W, 0, COL_W):  # (across the column's sides)
+                layer.blit(frame, anim.place(i, COL_X + self.x + wrap, self.feet - self.top, self.facing < 0))
+        layer.set_clip(None)
+        # Outside the column: darker, with its edges.
+        for side in (pygame.Rect(0, 0, COL_X, h), pygame.Rect(col.right, 0, w - col.right, h)):
+            pygame.draw.rect(layer, SIDE, side)
+        for x in (col.left, col.right - 1):
+            pygame.draw.line(layer, (200, 220, 250), (x, 0), (x, h))
+        # How far up, beside the column, and the misses left.
+        bar = pygame.Rect(col.right + 12, 50, 5, h - 80)
         pygame.draw.rect(layer, (40, 60, 100), bar)
-        start, end = self.rocks[0].x, self.goal.x
-        done = max(0.0, min(1.0, (self.x - start) / (end - start)))
-        pygame.draw.rect(layer, LIT, (bar.x, bar.y, round(bar.w * done), bar.h))
+        fill = round(bar.h * self.progress)
+        pygame.draw.rect(layer, LIT, (bar.x, bar.bottom - fill, bar.w, fill))
+        for i in range(clones.MAX_MISSES + 1):
+            used = i >= clones.MAX_MISSES + 1 - self.misses
+            pygame.draw.circle(layer, (90, 96, 120) if used else LIT, (col.right + 26 + i * 12, 40), 4)
         layer.set_alpha(round(255 * self._fade))
         canvas.blit(layer, (0, 0))
 
-    def _draw_rock(self, layer: pygame.Surface, r: Rock, cam: int) -> None:
-        x, y = r.x - cam, r.y + r.drop
-        if r.state == "crumbling" and self.phase == "play":
-            x += math.sin(self.clock * 70) * (1.5 if r.timer < self.crumble * 0.5 else 0.6)
-        if x + r.w < -10 or x > self.width + 10 or y > self.field_h + 20:
+    def _draw_rock(self, layer: pygame.Surface, r: Rock) -> None:
+        y = r.y + r.drop - self.top
+        if y < -20 or y > self.field_h + 20:
             return
+        left = COL_X + r.x - r.w / 2
         n = len(r.jags)
-        under = [(x + r.w * (k + 0.5) / n, y + ROCK_H + jag) for k, jag in enumerate(r.jags)]
-        pygame.draw.polygon(layer, ROCK_DARK, [(x, y + ROCK_H - 1), *under, (x + r.w, y + ROCK_H - 1)])
-        top = pygame.Rect(round(x), round(y), round(r.w), ROCK_H)
+        under = [(left + r.w * (k + 0.5) / n, y + ROCK_H + jag) for k, jag in enumerate(r.jags)]
+        pygame.draw.polygon(layer, ROCK_DARK, [(left, y + ROCK_H - 1), *under, (left + r.w, y + ROCK_H - 1)])
+        top = pygame.Rect(round(left), round(y), round(r.w), ROCK_H)
         pygame.draw.rect(layer, ROCK_SIDE, top, border_radius=3)
-        pygame.draw.rect(layer, ROCK_TOP, (top.x, top.y, top.w, 4), border_radius=2)
-        pygame.draw.rect(layer, GRASS if r.goal else ROCK_TOP, (top.x + 1, top.y, top.w - 2, 2))
-        if r.state:  # cracks
+        pygame.draw.rect(layer, ROCK_TOP, (top.x, top.y, top.w, 3), border_radius=2)
+        pygame.draw.rect(layer, GRASS if r.goal or r.floor else ROCK_TOP, (top.x + 1, top.y, top.w - 2, 2))
+        if r.falling:
             for k in range(1, 3):
-                cxk = top.x + top.w * k / 3
-                pygame.draw.line(layer, ROCK_DARK, (cxk, top.y + 1), (cxk + 3, top.bottom), 1)
+                cx = top.x + top.w * k / 3
+                pygame.draw.line(layer, ROCK_DARK, (cx, top.y + 1), (cx + 3, top.bottom), 1)
 
     def draw_overlay(self, window: pygame.Surface) -> None:
-        y = 22
         if self.phase == "ready":
-            text = "Chase it! Left/Right: move   Space or A: jump, again in the air: flap"
+            text = "Bounce up after it! Left/Right: steer"
         elif self.phase == "again":
-            text = "Back on a rock!"
+            text = "Caught by a rock!"
         elif self.phase == "play":
             text = ""
         else:
             text = "Caught it!" if self.success else "It got away!"
         if text and self._fade > 0.3:
             color = WRONG if self.phase == "result" and not self.success else LIT
-            ui.text(window, text, (self.width // 2, y), color, size=24, align="center")
+            ui.text(window, text, (320, 22), color, size=24, align="center")

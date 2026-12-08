@@ -1,7 +1,8 @@
 """The touch controls' layout (pause menu → Controls, on touch screens):
-button size, side panel width and where each side's buttons sit, changed
-with Left/Right while the controls show every button, so each change shows
-at once. Saved in the player's settings (saves.save_prefs) on closing.
+the left pad (the D-pad's four buttons, or a stick to drag), button size,
+side panel width and where each side's buttons sit, changed with
+Left/Right while the controls show every button, so each change shows at
+once. Saved in the player's settings (saves.save_prefs) on closing.
 """
 
 from dataclasses import replace
@@ -17,7 +18,7 @@ WIDTH = 260
 CONFIRM_KEYS = (pygame.K_RETURN, pygame.K_SPACE, pygame.K_z)
 BACK_KEYS = (pygame.K_x, pygame.K_BACKSPACE, pygame.K_ESCAPE)
 # (Layout field, label); "reset" and "done" are actions.
-ROWS = [("size", "Button size"), ("panel", "Side panels"), ("left_x", "Left buttons: across"),
+ROWS = [("stick", "Left pad"), ("size", "Button size"), ("panel", "Side panels"), ("left_x", "Left buttons: across"),
         ("left_y", "Left buttons: height"), ("right_x", "Right buttons: across"),
         ("right_y", "Right buttons: height"), ("reset", "Reset to default"), ("done", "Done")]
 # Left/Right move the buttons left/right; the right side's inward is leftwards.
@@ -51,6 +52,8 @@ class ControlsMenu:
         value = getattr(touch.layout, field)
         if field == "panel" and (value == touch.AUTO or value + step * size < low):  # Auto, below 0%
             value = low if value == touch.AUTO and step > 0 else touch.AUTO
+        elif field == "stick":
+            value = 1 - value  # (two choices: either key flips it)
         else:
             value = max(low, min(high, value + step * size))
         touch.layout = replace(touch.layout, **{field: value})
@@ -60,6 +63,8 @@ class ControlsMenu:
         value = getattr(touch.layout, field)
         if field == "panel" and value == touch.AUTO:
             return "Auto"
+        if field == "stick":
+            return "Stick" if value else "Buttons"
         if field in ("size", "panel"):
             return f"{value}%"
         return f"{value:+d}" if value else "0"
