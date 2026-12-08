@@ -11,7 +11,7 @@ Avalanche (Strength): boulders fall down four lanes; the player smashes
 each with its lane's arrow key (or a tap on the lane, or on its big
 button under the board, for both thumbs) as it crosses the line. Too many misses (let through, or pressed with nothing there) fail.
 
-`make` builds the one a special calls for.
+Skyfall (Fly) is in clone_sky.py. `make` builds the one a special calls for.
 """
 
 import math
@@ -455,6 +455,10 @@ def make(special: str, answerer, clone, field_h: int):
     `answerer` and `clone` are the two Combatants."""
     factor = clones.speed_factor(answerer.speed, clone.speed)
     level = clone.monster.level
+    if special == "skyfall":
+        from .clone_sky import Skyfall
+        return Skyfall(answerer, clone, clones.rock_count(level), clones.crumble_time(level) * factor,
+                       clones.gap_bonus(level), field_h)
     if special == "avalanche":
         return Avalanche(answerer.label, clones.boulder_count(level), clones.fall_time(level),
                          clones.HIT_WINDOW * factor, field_h)

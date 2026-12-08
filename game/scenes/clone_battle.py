@@ -166,6 +166,8 @@ class CloneBattle:
         if self.challenge:
             if event.type == pygame.KEYDOWN:
                 self.challenge.handle_key(event.key)
+            elif event.type == pygame.KEYUP and hasattr(self.challenge, "handle_key_up"):
+                self.challenge.handle_key_up(event.key)  # (Skyfall: held Left/Right)
             return True
         if self.menu != "answer":
             return False

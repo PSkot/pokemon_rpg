@@ -562,7 +562,9 @@ you are working on.
   `_clone_action` puts an `Action(special="fire"|"reel")` in the round,
   `_perform` hands it to `_special` (menu "answer" to pick who answers,
   then `self.challenge`). A challenge (`scenes/clone_games.py`:
-  `Blackout`, `Avalanche`; `make` picks the special's) is drawn over the field and takes keys and taps until
+  `Blackout`, `Avalanche`; `clone_sky.Skyfall`, a small platformer
+  reading held keys through `touch.pressed()` and the challenge's own
+  `handle_key_up`; `make` picks the special's) is drawn over the field and takes keys and taps until
   `done`; `clone_fx.draw` draws a replica's sprite (tint, sheen, glow).
 - The sea routes (`world/sea_routes.py`, joining `ROUTES` from the end of
   instance.py like the Battle Tower): Route 19, Route 20 (theme

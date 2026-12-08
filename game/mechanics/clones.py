@@ -64,6 +64,8 @@ class Special:
 SPECIALS = {
     "blackout": Special("blackout", "Blackout", "flash", "{user} drinks in the light! The cave grows dark...",
                         "The darkness crashes over your party!", "The light breaks through! {user} is Broken!"),
+    "skyfall": Special("skyfall", "Skyfall", "fly", "{user} bursts up through the cave roof! The rocks begin to crumble...",
+                       "{user} dives out of the sky onto your party!", "Caught in mid-air! {user} is Broken!"),
     "avalanche": Special("avalanche", "Avalanche", "strength", "{user} pounds the cave wall! The ceiling rumbles...",
                          "The rocks come crashing down on your party!",
                          "The boulders are smashed to gravel! {user} is Broken!"),
@@ -115,3 +117,32 @@ def fall_time(level: int) -> float:
     """Avalanche: seconds a boulder takes to fall to the line (1.8 − level ×
     0.015, at least 0.9: 1.13 s at Lv45)."""
     return max(0.9, 1.8 - level * 0.015)
+
+
+# Skyfall (Fly): the answerer chases the replica across floating rocks in
+# the sky, which crumble CRUMBLE_TIME (× the speed factor) after it first
+# lands on each; it jumps, and flaps once more in the air. Falling off is a
+# miss (it's back on the next rock): MAX_MISSES are allowed, one more fails.
+# Reaching the replica's perch at the end answers it.
+GRAVITY = 1100        # px/s² (as on the map)
+JUMP_SPEED = 370      # px/s up: a jump about 62 px high ...
+FLAP_SPEED = 290      # ... and a flap in the air (once a jump) about 38 px more
+MOVE_SPEED = 120      # px/s left or right
+ROCK_GAP = (22, 58)   # px between one rock and the next (at random; wider at higher levels)
+
+
+def rock_count(level: int) -> int:
+    """Skyfall: rocks between the start and the replica's perch (7 + level
+    ÷ 10, between 7 and 13: 11 at Lv45)."""
+    return max(7, min(13, 7 + level // 10))
+
+
+def crumble_time(level: int) -> float:
+    """Skyfall: seconds a rock holds once landed on (1.2 − level × 0.01, at
+    least 0.45: 0.75 s at Lv45), before the speed factor."""
+    return max(0.45, 1.2 - level * 0.01)
+
+
+def gap_bonus(level: int) -> int:
+    """Skyfall: px added to the widest gap (level ÷ 5, at most 16)."""
+    return min(16, level // 5)

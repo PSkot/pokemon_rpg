@@ -22,7 +22,7 @@ Sections:
 - packs: running from a pack puts the player back where they came from;
   a Repel lets the player through weaker wild packs;
 - swaps: each swap quest plays through, and nobody's gear is lost;
-- clones: a replica's Blackout and Avalanche answered, missed and
+- clones: a replica's Blackout, Avalanche and Skyfall answered, missed and
   unanswerable, and the Clone Lab's teams.
 
 Prints one line per section and every failure with its traceback; exits
@@ -970,8 +970,26 @@ def check_cinnabar_gym() -> int:
     return n
 
 
+def _sky_bot(s) -> None:
+    """Plays Skyfall: walks to each rock's edge and jumps, steers to the
+    next rock, and flaps when it would fall short."""
+    import pygame
+    from game.scenes.clone_sky import FOOT
+    if s.on:
+        s.target = s.rocks[s.rocks.index(s.on) + 1] if not s.on.goal else s.on
+        s.down = {pygame.K_RIGHT}
+        if s.x >= s.on.x + s.on.w - 2:
+            s.jump()
+    elif getattr(s, "target", None):
+        t = s.target
+        cx = t.x + min(t.w / 2, 14)
+        s.down = {pygame.K_RIGHT} if s.x < cx - 2 else {pygame.K_LEFT} if s.x > cx + 2 else set()
+        if s.vy > 0 and not s.flapped and s.feet > t.y - 10 and s.x < t.x - FOOT:
+            s.jump()
+
+
 def check_clones() -> int:
-    """Replicas' Blackout and Avalanche: answered (Broken), missed, and
+    """Replicas' Blackout, Avalanche and Skyfall: answered (Broken), missed, and
     with nobody to answer it; the answer menu when several can; the Clone
     Lab's teams."""
     import pygame
@@ -986,7 +1004,7 @@ def check_clones() -> int:
 
     def play(party_keys, answer: str, special: str = "blackout"):
         party = [Monster.create(k, 40) for k in party_keys]
-        enemy = Monster.create("alakazam" if special == "blackout" else "machamp", 40)
+        enemy = Monster.create({"blackout": "alakazam", "avalanche": "machamp"}.get(special, "pidgeot"), 40)
         enemy.clone = special
         b = _battle(party, [enemy])
         user = b.enemies[0]
@@ -1004,6 +1022,8 @@ def check_clones() -> int:
                 for x in due:  # ("wrong": the lane to its right)
                     lane = x.lane if answer == "right" else (x.lane + 1) % 4
                     b.handle_event(pygame.event.Event(pygame.KEYDOWN, key=keys[LANES[lane]]))
+            elif special == "skyfall" and c and c.phase == "play" and answer == "right":
+                _sky_bot(c)
             elif c and getattr(c, "phase", "") == "input" and answer != "slow":
                 d = c.sequence[c.entered] if answer == "right" else next(
                     x for x in clones_dirs if x != c.sequence[c.entered])
@@ -1042,6 +1062,15 @@ def check_clones() -> int:
             n += 1
     except Exception:
         fail("clones: Avalanche")
+    try:
+        b, user, before, hp = play(("pidgeot", "golem"), "right", "skyfall")
+        assert user.broken == 1 and [c.monster.hp for c in b.party] == before, "skyfall answered: not Broken"
+        n += 1
+        b, user, before, hp = play(("pidgeot", "fearow"), "slow", "skyfall")  # (stands still: the rocks crumble)
+        assert not user.broken and all(c.monster.hp < h for c, h in zip(b.party, before)), "skyfall missed"
+        n += 1
+    except Exception:
+        fail("clones: Skyfall")
     from game.world.progress import Game
     g = Game.new("charmander")
     g.party = [Monster.create("pikachu", 30)]
