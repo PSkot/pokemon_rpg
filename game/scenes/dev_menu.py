@@ -534,8 +534,12 @@ CLONE_LAB = (
     (("pidgeot", "skyfall"),),
     (("aerodactyl", "skyfall"), ("fearow", "skyfall")),
     (("dragonite", "skyfall"), ("golbat", "skyfall"), ("charizard", "skyfall")),
+    (("lapras", "tidalwave"),),
+    (("gyarados", "tidalwave"), ("starmie", "tidalwave")),
+    (("cloyster", "tidalwave"), ("tentacruel", "tidalwave"), ("golduck", "tidalwave")),
     (("alakazam", "blackout"), ("machamp", "avalanche")),
     (("alakazam", "blackout"), ("machamp", "avalanche"), ("pidgeot", "skyfall")),
+    (("alakazam", "blackout"), ("machamp", "avalanche"), ("pidgeot", "skyfall"), ("gyarados", "tidalwave")),
 )  # teams: (species, special) per replica
 
 

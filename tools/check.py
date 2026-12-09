@@ -22,7 +22,7 @@ Sections:
 - packs: running from a pack puts the player back where they came from;
   a Repel lets the player through weaker wild packs;
 - swaps: each swap quest plays through, and nobody's gear is lost;
-- clones: a replica's Blackout, Avalanche and Skyfall answered, missed and
+- clones: a replica's Blackout, Avalanche, Skyfall and Tidal Wave answered, missed and
   unanswerable, and the Clone Lab's teams;
 - touch: the touch stick holds the arrow keys it's dragged to, and lets go.
 

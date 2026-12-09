@@ -67,6 +67,8 @@ SPECIALS = {
                         "The darkness crashes over your party!", "The light breaks through! {user} is Broken!"),
     "skyfall": Special("skyfall", "Skyfall", "fly", "{user} bursts up through the cave roof! The rocks begin to crumble...",
                        "{user} dives out of the sky onto your party!", "Caught in mid-air! {user} is Broken!"),
+    "tidalwave": Special("tidalwave", "Tidal Wave", "surf", "{user} churns up the water! A huge wave is building...",
+                         "The tidal wave crashes over your party!", "Rode it out! {user} is Broken!"),
     "avalanche": Special("avalanche", "Avalanche", "strength", "{user} pounds the cave wall! The ceiling rumbles...",
                          "The rocks come crashing down on your party!",
                          "The boulders are smashed to gravel! {user} is Broken!"),
@@ -157,3 +159,32 @@ def reach(rise: float) -> float:
 
 def rock_width(factor: float) -> int:
     return round(max(ROCK_MIN, min(ROCK_MAX, ROCK_WIDTH * factor)))
+
+
+# Tidal Wave (Surf): the answerer rides the replica's wave towards it, the
+# sea scrolling past at WAVE_SPEED; reefs jut up from the water (jump over
+# them: Up) and the replica's water blasts fly at head height (dive under
+# them: Down). A jump lasts JUMP_TIME and a dive DIVE_TIME (× the speed
+# factor); one clears its obstacle while JUMP_CLEAR px up or DIVE_CLEAR px
+# down. Hitting one is a miss: MAX_MISSES are allowed, one more fails.
+# Past the last one, the answerer catches the replica.
+JUMP_TIME = 0.6
+DIVE_TIME = 0.6
+JUMP_HEIGHT = 46      # px, at the top of a jump
+DIVE_DEPTH = 30       # px, at the bottom of a dive
+JUMP_CLEAR = 14
+DIVE_CLEAR = 14
+WAVE_GAP = (0.55, 1.0)  # s from one obstacle to the next (at random), at least the action's time + WAVE_SPARE
+WAVE_SPARE = 0.25
+
+
+def wave_count(level: int) -> int:
+    """Tidal Wave: obstacles to get past (10 + level ÷ 10, between 10 and
+    18: 14 at Lv45)."""
+    return max(10, min(18, 10 + level // 10))
+
+
+def wave_speed(level: int) -> float:
+    """Tidal Wave: px/s the sea scrolls by (180 + level × 2, at most 340:
+    270 at Lv45)."""
+    return min(340, 180 + level * 2)

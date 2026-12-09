@@ -27,8 +27,29 @@ def _sky_bot(s) -> None:
     s.down = {pygame.K_RIGHT} if d > 3 else {pygame.K_LEFT} if d < -3 else set()
 
 
+def _surf_bot(s) -> None:
+    """Plays Tidal Wave: jumps or dives for the next obstacle just as soon
+    as the move clears it by the time it arrives."""
+    import math
+    from game.mechanics import clones
+    from game.scenes import clone_surf as W
+    if s.action:
+        return
+    ahead = [o for o in s.obstacles if s.x_of(o) + o.half >= W.RIDER_X - W.BODY_HALF]
+    if not ahead:
+        return
+    o = ahead[0]
+    edge = (s.x_of(o) - o.half - W.BODY_HALF - W.RIDER_X) / s.speed  # s till it reaches the answerer
+    if o.kind == "reef":
+        start = (1 - math.sqrt(1 - clones.JUMP_CLEAR / clones.JUMP_HEIGHT)) / 2 * s.jump_time
+    else:
+        start = math.asin(clones.DIVE_CLEAR / clones.DIVE_DEPTH) / math.pi * s.dive_time
+    if edge <= start + 0.03:
+        s.press("jump" if o.kind == "reef" else "dive")
+
+
 def check_clones() -> int:
-    """Replicas' Blackout, Avalanche and Skyfall: answered (Broken), missed, and
+    """Replicas' Blackout, Avalanche, Skyfall and Tidal Wave: answered (Broken), missed, and
     with nobody to answer it; the answer menu when several can; the Clone
     Lab's teams."""
     import pygame
@@ -43,7 +64,7 @@ def check_clones() -> int:
 
     def play(party_keys, answer: str, special: str = "blackout"):
         party = [Monster.create(k, 40) for k in party_keys]
-        enemy = Monster.create({"blackout": "alakazam", "avalanche": "machamp"}.get(special, "pidgeot"), 40)
+        enemy = Monster.create({"blackout": "alakazam", "avalanche": "machamp", "tidalwave": "lapras"}.get(special, "pidgeot"), 40)
         enemy.clone = special
         b = check._battle(party, [enemy])
         user = b.enemies[0]
@@ -63,6 +84,10 @@ def check_clones() -> int:
                     b.handle_event(pygame.event.Event(pygame.KEYDOWN, key=keys[LANES[lane]]))
             elif special == "skyfall" and c and c.phase == "play" and answer == "right":
                 _sky_bot(c)
+            elif special == "tidalwave" and c and c.phase == "play" and answer != "slow":
+                _surf_bot(c)
+                if answer == "wrong" and c.action:  # (the other move)
+                    c.action = "dive" if c.action == "jump" else "jump"
             elif c and getattr(c, "phase", "") == "input" and answer != "slow":
                 d = c.sequence[c.entered] if answer == "right" else next(
                     x for x in clones_dirs if x != c.sequence[c.entered])
@@ -110,6 +135,16 @@ def check_clones() -> int:
         n += 1
     except Exception:
         check.fail("clones: Skyfall")
+    try:
+        b, user, before, hp = play(("golduck", "golem"), "right", "tidalwave")
+        assert user.broken == 1 and [c.monster.hp for c in b.party] == before, "tidal wave answered: not Broken"
+        n += 1
+        for answer in ("wrong", "slow"):
+            b, user, before, hp = play(("starmie", "cloyster"), answer, "tidalwave")
+            assert not user.broken and all(c.monster.hp < h for c, h in zip(b.party, before)), f"tidal wave {answer}"
+            n += 1
+    except Exception:
+        check.fail("clones: Tidal Wave")
     from game.world.progress import Game
     g = Game.new("charmander")
     g.party = [Monster.create("pikachu", 30)]

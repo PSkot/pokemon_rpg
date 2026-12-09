@@ -11,7 +11,7 @@ Avalanche (Strength): boulders fall down four lanes; the player smashes
 each with its lane's arrow key (or a tap on the lane, or on its big
 button under the board, for both thumbs) as it crosses the line. Too many misses (let through, or pressed with nothing there) fail.
 
-Skyfall (Fly) is in clone_sky.py. `make` builds the one a special calls for.
+Skyfall (Fly) is in clone_sky.py, Tidal Wave (Surf) in clone_surf.py. `make` builds the one a special calls for.
 """
 
 import math
@@ -459,6 +459,9 @@ def make(special: str, answerer, clone, field_h: int):
         from .clone_sky import Skyfall
         return Skyfall(answerer, clone, clones.rock_count(level), clones.rock_rise(level), clones.rock_width(factor),
                        field_h)
+    if special == "tidalwave":
+        from .clone_surf import TidalWave
+        return TidalWave(answerer, clone, clones.wave_count(level), clones.wave_speed(level), factor, field_h)
     if special == "avalanche":
         return Avalanche(answerer.label, clones.boulder_count(level), clones.fall_time(level),
                          clones.HIT_WINDOW * factor, field_h)

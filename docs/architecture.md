@@ -565,8 +565,10 @@ you are working on.
   `Blackout`, `Avalanche`; `clone_sky.Skyfall`, a bounce-up climber
   (Doodle Jump style: rocks generated within `clones.reach`, the view
   only scrolls up, a rescue rock after a fall) reading held keys through
-  `touch.pressed()` and the challenge's own `handle_key_up`; `make` picks the special's) is drawn over the field and takes keys and taps until
-  `done`; `clone_fx.draw` draws a replica's sprite (tint, sheen, glow).
+  `touch.pressed()` and the challenge's own `handle_key_up`;
+  `clone_surf.TidalWave`, a two-move runner (jump reefs, dive blasts)
+  with big buttons like Avalanche's; `make` picks the special's) is drawn
+  over the field and takes keys and taps until `done`; `clone_fx.draw` draws a replica's sprite (tint, sheen, glow).
 - The sea routes (`world/sea_routes.py`, joining `ROUTES` from the end of
   instance.py like the Battle Tower): Route 19, Route 20 (theme
   `ROUTE_20`, Route 20 stop → town "seafoam") and the Seafoam Islands
