@@ -567,7 +567,8 @@ you are working on.
   only scrolls up, a rescue rock after a fall) reading held keys through
   `touch.pressed()` and the challenge's own `handle_key_up`;
   `clone_surf.TidalWave`, a two-move runner (jump reefs, dive blasts)
-  with big buttons like Avalanche's; `make` picks the special's) is drawn
+  with big buttons like Avalanche's; `clone_thorns.ThornCage`, vines from
+  four sides cut by side (key or tap); `make` picks the special's) is drawn
   over the field and takes keys and taps until `done`; `clone_fx.draw` draws a replica's sprite (tint, sheen, glow).
 - The sea routes (`world/sea_routes.py`, joining `ROUTES` from the end of
   instance.py like the Battle Tower): Route 19, Route 20 (theme

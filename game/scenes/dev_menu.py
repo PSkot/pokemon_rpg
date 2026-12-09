@@ -537,9 +537,13 @@ CLONE_LAB = (
     (("lapras", "tidalwave"),),
     (("gyarados", "tidalwave"), ("starmie", "tidalwave")),
     (("cloyster", "tidalwave"), ("tentacruel", "tidalwave"), ("golduck", "tidalwave")),
+    (("venusaur", "thorns"),),
+    (("victreebel", "thorns"), ("tangela", "thorns")),
+    (("exeggutor", "thorns"), ("vileplume", "thorns"), ("parasect", "thorns")),
     (("alakazam", "blackout"), ("machamp", "avalanche")),
     (("alakazam", "blackout"), ("machamp", "avalanche"), ("pidgeot", "skyfall")),
     (("alakazam", "blackout"), ("machamp", "avalanche"), ("pidgeot", "skyfall"), ("gyarados", "tidalwave")),
+    (("venusaur", "thorns"), ("gyarados", "tidalwave"), ("pidgeot", "skyfall")),
 )  # teams: (species, special) per replica
 
 

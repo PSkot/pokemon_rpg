@@ -48,8 +48,19 @@ def _surf_bot(s) -> None:
         s.press("jump" if o.kind == "reef" else "dive")
 
 
+def _thorn_bot(s) -> None:
+    """Plays Thorn Cage: cuts the vine nearest the answerer, once it's a
+    third of the way in (a cut every 0.12 s at most)."""
+    if s.whiff or getattr(s, "_bot_wait", 0) > s.time:
+        return
+    growing = [v for v in s.vines if not v.state and v.grown > 0.33]
+    if growing:
+        s.press(max(growing, key=lambda v: v.grown).side)
+        s._bot_wait = s.time + 0.12
+
+
 def check_clones() -> int:
-    """Replicas' Blackout, Avalanche, Skyfall and Tidal Wave: answered (Broken), missed, and
+    """Replicas' Blackout, Avalanche, Skyfall, Tidal Wave and Thorn Cage: answered (Broken), missed, and
     with nobody to answer it; the answer menu when several can; the Clone
     Lab's teams."""
     import pygame
@@ -64,7 +75,7 @@ def check_clones() -> int:
 
     def play(party_keys, answer: str, special: str = "blackout"):
         party = [Monster.create(k, 40) for k in party_keys]
-        enemy = Monster.create({"blackout": "alakazam", "avalanche": "machamp", "tidalwave": "lapras"}.get(special, "pidgeot"), 40)
+        enemy = Monster.create({"blackout": "alakazam", "avalanche": "machamp", "tidalwave": "lapras", "thorns": "venusaur"}.get(special, "pidgeot"), 40)
         enemy.clone = special
         b = check._battle(party, [enemy])
         user = b.enemies[0]
@@ -84,6 +95,13 @@ def check_clones() -> int:
                     b.handle_event(pygame.event.Event(pygame.KEYDOWN, key=keys[LANES[lane]]))
             elif special == "skyfall" and c and c.phase == "play" and answer == "right":
                 _sky_bot(c)
+            elif special == "thorns" and c and c.phase == "play" and answer != "slow":
+                if answer == "right":
+                    _thorn_bot(c)
+                else:  # (the side opposite each vine: whiffs)
+                    for v in c.vines:
+                        if not v.state:
+                            c.press({"left": "right", "right": "left", "up": "down", "down": "up"}[v.side])
             elif special == "tidalwave" and c and c.phase == "play" and answer != "slow":
                 _surf_bot(c)
                 if answer == "wrong" and c.action:  # (the other move)
@@ -145,6 +163,17 @@ def check_clones() -> int:
             n += 1
     except Exception:
         check.fail("clones: Tidal Wave")
+    try:
+        b, user, before, hp = play(("venusaur", "golem"), "right", "thorns")
+        assert user.broken == 1 and [c.monster.hp for c in b.party] == before, "thorn cage answered: not Broken"
+        n += 1
+        for answer in ("wrong", "slow"):
+            b, user, before, hp = play(("scyther", "sandslash"), answer, "thorns")
+            assert not user.broken and all(c.monster.hp < h for c, h in zip(b.party, before)), f"thorn cage {answer}"
+            n += 1
+        assert clones.can_use(SPECIES["scyther"], "cut") and not clones.can_use(SPECIES["pikachu"], "cut")
+    except Exception:
+        check.fail("clones: Thorn Cage")
     from game.world.progress import Game
     g = Game.new("charmander")
     g.party = [Monster.create("pikachu", 30)]

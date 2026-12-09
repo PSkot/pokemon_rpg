@@ -69,6 +69,8 @@ SPECIALS = {
                        "{user} dives out of the sky onto your party!", "Caught in mid-air! {user} is Broken!"),
     "tidalwave": Special("tidalwave", "Tidal Wave", "surf", "{user} churns up the water! A huge wave is building...",
                          "The tidal wave crashes over your party!", "Rode it out! {user} is Broken!"),
+    "thorns": Special("thorns", "Thorn Cage", "cut", "{user} roots itself in the ground! Thorny vines start to creep...",
+                      "The thorns close in on your party!", "Cut free! {user} is Broken!"),
     "avalanche": Special("avalanche", "Avalanche", "strength", "{user} pounds the cave wall! The ceiling rumbles...",
                          "The rocks come crashing down on your party!",
                          "The boulders are smashed to gravel! {user} is Broken!"),
@@ -174,7 +176,7 @@ JUMP_HEIGHT = 46      # px, at the top of a jump
 DIVE_DEPTH = 30       # px, at the bottom of a dive
 JUMP_CLEAR = 14
 DIVE_CLEAR = 14
-WAVE_GAP = (0.55, 1.0)  # s from one obstacle to the next (at random), at least the action's time + WAVE_SPARE
+WAVE_GAP = (0.45, 0.85)  # s from one obstacle to the next (at random), at least the action's time + WAVE_SPARE
 WAVE_SPARE = 0.25
 
 
@@ -185,6 +187,35 @@ def wave_count(level: int) -> int:
 
 
 def wave_speed(level: int) -> float:
-    """Tidal Wave: px/s the sea scrolls by (180 + level × 2, at most 340:
-    270 at Lv45)."""
-    return min(340, 180 + level * 2)
+    """Tidal Wave: px/s the sea scrolls by (220 + level × 2.5, at most 400:
+    332 at Lv45)."""
+    return min(400, 220 + level * 2.5)
+
+
+# Thorn Cage (Cut): thorny vines creep in from the four sides towards the
+# answerer; the player cuts each before it reaches it, with its side's
+# arrow key (or a tap or swipe on it). An arrow with no vine on that side
+# is a whiff: the answerer can't cut for WHIFF_TIME. Thick vines take
+# THICK_CUTS cuts. A vine that reaches the answerer is a miss: MAX_MISSES
+# are allowed, one more fails ("Caged!").
+WHIFF_TIME = 0.35
+THICK_CUTS = 2
+VINE_GAP = (0.22, 0.6)   # s from one vine to the next (at random)
+
+
+def vine_count(level: int) -> int:
+    """Thorn Cage: vines to cut (12 + level ÷ 10, between 12 and 20: 16 at
+    Lv45)."""
+    return max(12, min(20, 12 + level // 10))
+
+
+def grow_time(level: int, factor: float) -> float:
+    """Thorn Cage: seconds a vine takes to reach the answerer (2.2 − level
+    × 0.015, at least 1.0: 1.53 s at Lv45), × the speed factor."""
+    return max(1.0, 2.2 - level * 0.015) * factor
+
+
+def thick_chance(level: int) -> float:
+    """Thorn Cage: the chance a vine is thick (level ÷ 200, at most 0.4:
+    0.22 at Lv45)."""
+    return min(0.4, level / 200)
