@@ -119,3 +119,27 @@ VICTORY_UNDERTOW = Theme(
     water=((50, 120, 150), (16, 44, 76)),
     back_row_lift=0,
 )
+
+# Victory Road's Windswept Chasm (the Fly room): a broken ridge high in the
+# mountain, open to the sky, pale wind-scoured rock over gaps too wide to
+# jump; gusts blow through it (scenes/chasm.py).
+VICTORY_CHASM = Theme(
+    "victory_chasm", "Windswept Chasm",
+    Palette(fill=(118, 112, 116), fill_dark=(86, 80, 86), fill_light=(152, 146, 150),
+            top=(180, 176, 172), top_dark=(146, 140, 138), top_light=(212, 208, 202),
+            platform=(132, 124, 126), platform_dark=(92, 86, 90), platform_light=(170, 162, 164)),
+    pool=(
+        PoolEntry("fearow", 30, (66, 69)),
+        PoolEntry("golbat", 25, (66, 69)),
+        PoolEntry("pidgeot", 20, (67, 69)),
+        PoolEntry("venomoth", 15, (66, 68)),
+        PoolEntry("aerodactyl", 10, (68, 69)),
+    ),
+    backdrop=ROUTE_23.backdrop,
+    group_sizes=((1, 35), (2, 45), (3, 20)),
+    art="cave",
+    cave=CaveLook(sky_top=(70, 110, 170), sky_bottom=(186, 208, 232), far_rock=(118, 128, 150),
+                  near_rock=(92, 100, 122), glow=((150, 120, 210), (230, 210, 255))),
+    doorway="doorway_cave",
+    decor="mt_moon",
+)

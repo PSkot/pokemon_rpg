@@ -24,7 +24,7 @@ from ..engine.scene import Transition
 from ..mechanics.items import ITEMS, Gear
 from ..mechanics.loot import BOSS_GEAR, TRAINER_GEAR, ball_loot, boss_loot, chest_loot, dress, wild_loot
 from ..mechanics.pokemon import SPECIES, Monster, animations
-from ..world import fossils, hms, mansion, tower
+from ..world import fossils, hms, mansion, tileset, tower
 from ..world.instance import Instance, Stair, rival_species
 from ..world.level import SOLID, TILE, Spawn, extra_member
 from ..world.player import FOOT_SINK, Controls
@@ -48,6 +48,7 @@ from . import victory_fx
 from .rockfall import RockfallCave
 from .thorns import CUT_ITEM, ThornWalls
 from .undertow import UndertowGrotto
+from .chasm import WindChasm
 from .map_scene import MapScene  # noqa: F401  (re-exported: town.py, mart.py, ...)
 from .map_things import (HELP, SKATE_HELP, CONFIRM_KEYS, BACK_KEYS, WOOD, OUTLINE, TRACKED, EXTRA_FOE_CHANCE, LADDER_SEGMENT, GROUP_OVERLAP, BACK_ROW_SHADE, GROUP_JITTER, MIN_SQUEEZE, GROUP_REACH, FOLK_REACH, EVOLVE_COLOR, QUEST_MARK, EVOLVE_MARK, HAND_IN_MARK, quest_mark, door_label, draw_prompt, WildPokemon, _ghostly, _shaded, Chest, _flash_hole, _darkness, cut_light, Ball, Doorway, Ladder)  # noqa: F401  (re-exported)
 
@@ -62,6 +63,13 @@ class OverworldScene(MapScene):
         self.instance = instance
         level, palette = self.level, self.level.theme.palette
         route = instance.route
+        # Victory Road's Windswept Chasm: its gaps carved out first (the tiles
+        # drawn again; wild groups in the way moved aside), gusts.
+        self.chasm = None
+        if instance.room and instance.room.puzzle == "chasm":
+            self.chasm = WindChasm(level, [(c + 0.5) * TILE for c in level.stairs] + [x for x, _ in level.balls]
+                                   + [x for x, _ in level.chests], random.Random(instance.seed))
+            self.tiles = tileset.render(level)
         game.visited.add(route.key)
         # Trainers stand in for some of the map's wild groups (each always at
         # the same one, beaten or not); a gym has nothing else.
@@ -309,6 +317,17 @@ class OverworldScene(MapScene):
         self.wild.append(voltorb)
         self.show(quest_ui.Dialogue([("", line) for line in lines]), after=lambda: self._fight(voltorb))
 
+    @property
+    def rider(self):
+        """On the map: as MapScene's, but gliding over the Windswept Chasm, the bird carrying the player."""
+        if self.chasm and self.chasm.gliding and (flier := self._flier()):
+            return flier
+        return super().rider
+
+    def _flier(self):
+        """The party's first Flying Pokémon (it glides the player over the Chasm), or None."""
+        return next((m for m in self.party if "flying" in m.species.types), None)
+
     def interact(self) -> None:
         chest, ball = self._chest_at_player(), self._ball_at_player()
         folk = self._folk_at_player()
@@ -422,9 +441,11 @@ class OverworldScene(MapScene):
         else:
             here = inst.room.key
             index = next(i for i, room in enumerate(inst.route.rooms) if room.key == stair.to)
-            theme = inst.route.rooms[index].theme
-            if theme and theme.sea and (why := hms.can_surf(self.game)) and not DEV.open_doors:
-                self.show(quest_ui.Dialogue([("", why)]))  # (a flooded room: Surf first)
+            to = inst.route.rooms[index]
+            why = (hms.can_surf(self.game) if to.theme and to.theme.sea  # (a flooded room: Surf first)
+                   else quests.can_fly(self.game) if to.puzzle == "chasm" else "")  # (the chasm: Fly first)
+            if why and not DEV.open_doors:
+                self.show(quest_ui.Dialogue([("", why)]))
                 return
             inst.index = next(i for i, room in enumerate(inst.route.rooms) if room.key == stair.to)
             next_map = OverworldScene(inst, self.game, arrive=here)
@@ -594,6 +615,10 @@ class OverworldScene(MapScene):
                                  pulsed=bool(self.aura) and self.aura.crossed(self.t - dt, self.t))
         if self.thorns:
             self.thorns.update(dt, self.player, self.party)
+        if self.chasm and self.chasm.update(dt, self.player, self.party, touch.pressed()[pygame.K_SPACE],
+                                            self._flier(), pulsed=bool(self.aura) and self.aura.crossed(self.t - dt, self.t)):
+            self.place_player(self.chasm.safe_x)  # (fell: carried back)
+            self.player.vy = 0.0
         if self.undertow:
             self.undertow.update(dt, self.player, self.party,
                                  pulsed=bool(self.aura) and self.aura.crossed(self.t - dt, self.t))
@@ -735,6 +760,8 @@ class OverworldScene(MapScene):
             self.thorns.draw(layer, self.t)
         if self.undertow:
             self.undertow.draw_back(layer, self.t, self.camera)
+        if self.chasm:
+            self.chasm.draw_back(layer, self.t, self.camera)
         if self.boulders:
             self.boulders.draw(layer)
         for chest in self.chests:
@@ -755,6 +782,8 @@ class OverworldScene(MapScene):
             self.rockfall.draw_front(layer)
         if self.undertow:  # (surges, over everyone)
             self.undertow.draw_front(layer, self.t)
+        if self.chasm:  # (the wind)
+            self.chasm.draw_front(layer, self.player, self.t, self.camera)
         if self.thorns and self.thorns.flash:  # (stung: a red flash)
             tint = pygame.Surface(layer.get_size(), pygame.SRCALPHA)
             tint.fill((200, 30, 60, round(160 * self.thorns.flash)))
@@ -786,6 +815,8 @@ class OverworldScene(MapScene):
             ui.text(window, self.rockfall.toast, (320, 300), ui.WHITE, size=24, align="center")
         if self.thorns and self.thorns.toast_t:  # Cut, or the thorns growing back
             ui.text(window, self.thorns.toast, (320, 300), ui.WHITE, size=24, align="center")
+        if self.chasm and self.chasm.toast_t:  # a fall
+            ui.text(window, self.chasm.toast, (320, 300), ui.WHITE, size=24, align="center")
         if self.undertow and self.undertow.toast_t:  # a surge caught the player
             ui.text(window, self.undertow.toast, (320, 300), ui.WHITE, size=24, align="center")
         if self.dojo and self.dojo.toast_t:  # an invisible wall bumped, or a puff of gas

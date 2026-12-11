@@ -2097,6 +2097,24 @@ surge that catches the player on the water sweeps them back for 0.7 s at
 220 px/s (or until land stops them) and takes **5%** of each party
 member's max HP (leaving at least 1 HP; none in god mode).
 
+### Wind chasm
+
+Victory Road's Windswept Chasm (`scenes/chasm.py`), open to the sky (its
+ladder up needs Fly: *Learn to Fly* done and a Flying Pokémon in the
+party): 4 gaps, **8–11 tiles** wide, split the ground (flat ground either
+side, the far side never higher), at least 3 tiles from a stair or a
+Poké Ball; wild groups in the way move to the nearer edge (one landing
+within 4 tiles of another is left out). A running jump crosses about 5
+tiles. Holding Jump while falling, with a Flying Pokémon in the party,
+glides: falling at most **45 px/s**, a running glide crosses about 13
+tiles (walking, about 5). Gusts blow back towards the way in, at **110
+px/s** while off the ground, for 1.6 s after 1 s of warning (the wind
+rising); one every 5–7 s (the first 4 s after arriving), and with each
+psychic pulse (unless one came in the last 2 s). Falling down a gap, the
+Flying Pokémon carries the player back to the last ground stood on, and
+the fall takes **5%** of each party member's max HP (leaving at least 1
+HP; none in god mode).
+
 ### Who can use an HM
 
 By type (`clones.HM_TYPES`; Cut also Charmander, Charmeleon, Charizard,

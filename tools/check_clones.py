@@ -339,6 +339,49 @@ def check_victory_road() -> int:
         assert all(m.hp == m.max_hp for m in g.party), "a surge jumped"
         check.frame(scene)
         n += 1
+        # The Grotto's far ladder goes up to the Windswept Chasm: only with Fly. Its gaps are too wide to
+        # jump, but a Flying Pokémon glides the player across; a fall brings them back (never knocking one out).
+        assert cave.rooms[3].stairs[-1].to == "5f"
+        g.party[1] = Monster.create("alakazam", 66)  # (nobody to Fly)
+        scene._take(cave.rooms[3].stairs[-1])
+        assert not scene.next_scene and scene.panel, "no going up without Fly"
+        g.party[1] = Monster.create("pidgeot", 68)
+        inst.index = 4
+        scene = OverworldScene(inst, g, arrive="4f")
+        chasm, lv = scene.chasm, scene.level
+        assert chasm and len(chasm.gaps) >= 3, "the Windswept Chasm's gaps"
+        assert not any(chasm.in_gap(w.x) for w in scene.wild), "nobody stands over a gap"
+        packs = [w for w in scene.wild if w.clones]
+        battle = scene._battle(packs[-1], g.party, packs[-1].encounter, "Replica Pack", 0, boss=True)
+        assert all(e.monster.clone == "skyfall" for e in battle.enemies), "Skyfall replicas"
+        chasm.wait = 99
+
+        def leap(gap, glide):
+            scene.place_player(gap.left - 30)
+            held, fell = 0, False
+            for _ in range(150):
+                jump = scene.player.on_ground and scene.player.x > gap.left - 12
+                held = 12 if jump else max(0, held - 1)
+                scene.player.update(check.DT, Controls(right=True, run=True, jump=jump, jump_held=held > 0), lv)
+                if chasm.update(check.DT, scene.player, g.party, glide or held > 0, scene._flier()):
+                    scene.place_player(chasm.safe_x)
+                    fell = True
+                if fell or (scene.player.on_ground and scene.player.x > gap.right):
+                    return fell
+            return fell
+
+        for m in g.party:
+            m.hp = m.max_hp
+        for gap in chasm.gaps:
+            assert not leap(gap, True) and scene.player.x > gap.right, f"glided across the gap at {gap.col}"
+        assert all(m.hp == m.max_hp for m in g.party)
+        gap = max(chasm.gaps, key=lambda gp: gp.width)
+        for m in g.party:
+            m.hp = 2
+        assert leap(gap, False) and scene.player.x < gap.left, "fell without gliding, carried back"
+        assert all(m.hp == 1 for m in g.party), "a fall never knocks one out"
+        check.frame(scene)
+        n += 1
     except Exception:
         check.fail("victory_road")
     return n

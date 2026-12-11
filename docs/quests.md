@@ -1103,8 +1103,19 @@ five.
 - **Balance** (as above, at Lv69/68/68 with a Water answerer): the boss
   pack 72–95% with every Tidal Wave answered, 15–60% with 60% answered,
   0–35% with none: answering it matters more than in any room before.
-- **For now** the Grotto's far doorway comes back out at the gate (as the
-  Seafoam Islands' does); the rooms after it come next.
+  Its far ladder goes up (with Fly only) to:
+- **The Windswept Chasm** (room "5f", Fly; theme `VICTORY_CHASM`: a
+  broken ridge high in the mountain, open to the sky, pale wind-scoured
+  rock; `Room.puzzle` "chasm": gaps too wide to jump, glided across with a
+  Flying Pokémon, and gusts, see `mechanics.md`, *Wind chasm*): wild
+  Fearow, Golbat, Pidgeot, Venomoth and Aerodactyl (Lv66–69). Packs, all
+  with Skyfall: **Lone Replica** (Aerodactyl 69), **Replica Pair** (Pidgeot
+  69, Fearow 69), **Gale Trio** (Golbat 68, Butterfree 68, Fearow 68); a
+  giant **Replica Dragonite 70** with Aerodactyl 68 and Pidgeot 68 guards
+  the way on (a fancy chest).
+- **Balance:** being tuned.
+- **For now** the Chasm's far doorway comes back out at the gate (as the
+  Seafoam Islands' does); the mixed rooms after it come next.
 
 ### Ancient Pokémon
 

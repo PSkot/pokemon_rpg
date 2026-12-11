@@ -596,6 +596,12 @@ you are working on.
   map in a cave: `Theme.sea` with `art` "cave" keeps the cave's far wall)
   has `scenes/undertow.UndertowGrotto` (`OverworldScene.undertow`); a
   ladder up into a room with a water theme asks for Surf (`hms.can_surf`).
+  The Fly room (`Room.puzzle` "chasm") has `scenes/chasm.WindChasm`
+  (`OverworldScene.chasm`), made first in `OverworldScene.__init__`: it
+  carves its gaps out of the level (bottomless columns: `surface` ROWS),
+  moves wild groups out of their way and redraws the tiles; its ladder asks
+  for Fly (`quests.can_fly`), and `OverworldScene.rider` shows the bird
+  while gliding.
 - The sea routes (`world/sea_routes.py`, joining `ROUTES` from the end of
   instance.py like the Battle Tower): Route 19, Route 20 (theme
   `ROUTE_20`, Route 20 stop → town "seafoam") and the Seafoam Islands
