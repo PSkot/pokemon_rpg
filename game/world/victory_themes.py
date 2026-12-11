@@ -56,7 +56,7 @@ VICTORY_ROCKFALL = Theme(
         PoolEntry("primeape", 15, (63, 66)),
         PoolEntry("marowak", 15, (64, 66)),
     ),
-    backdrop=replace(DIGLETTS_CAVE.backdrop, sky_top=(56, 38, 24), sky_bottom=(120, 88, 58)),
+    backdrop=replace(DIGLETTS_CAVE.backdrop, art="victory_rockfall.png", sky_top=(56, 38, 24), sky_bottom=(120, 88, 58)),
     group_sizes=((1, 35), (2, 45), (3, 20)),
     ceiling=True,
     art="cave",

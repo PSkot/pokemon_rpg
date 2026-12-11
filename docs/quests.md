@@ -1060,7 +1060,8 @@ five.
   Its far ladder goes up to:
 - **The Rockfall Gallery** (room "2f", Strength; theme `VICTORY_ROCKFALL`:
   a crumbling cavern of layered amber rock, lit, its painted far wall
-  `walls/victory_rockfall.png` with faint violet glints in the cracks; `Room.puzzle` "rockfall": rocks
+  `walls/victory_rockfall.png` with faint violet glints in the cracks, and
+  battle backdrop `backdrops/victory_rockfall.png`; `Room.puzzle` "rockfall": rocks
   break off the ceiling, see `mechanics.md`, *Rockfall*): wild Graveler,
   Machoke, Onix, Primeape and Marowak (Lv63–66). Packs, all with
   Avalanche: **Lone Replica** (Golem 66), **Replica Pair** (Rhydon 66,
