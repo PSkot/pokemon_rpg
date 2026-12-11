@@ -20,13 +20,14 @@ import pygame
 
 from .. import settings
 from ..dev import DEV
-from ..world.level import EMPTY, PLATFORM, ROWS, TILE, Level
+from ..world.level import EMPTY, PLATFORM, ROWS, SOLID, TILE, Level
 from ..world.player import GRAVITY
 
 GAPS = 4               # along the room, between its first spot and the boss
 GAP_TILES = (8, 11)    # a gap's width (a running jump crosses ~5; a running glide ~13, walking ~5)
 KEEP_CLEAR = 3         # tiles from a stair or a Poké Ball; packs in the way move this far from its edge
 RISE, DROP = 0, 2      # rows the ground past a gap may be higher, or lower, than before it
+RUN_UP = 3             # flat columns either side of a gap (levelled)
 GLIDE_FALL = 45        # px/s: the most a glider falls
 GUST_GAP = (5.0, 7.0)  # seconds between gusts ...
 FIRST = 4.0            # ... the first this long after arriving
@@ -84,19 +85,22 @@ class WindChasm:
 
     def _fits(self, col: int, width: int, avoid: list[float]) -> bool:
         level = self.level
-        if col < 8 or col + width > level.cols - 9:  # (flat ground to take off from, and land on)
+        if col < 8 or col + width > level.cols - 9:
             return False
         if any(g.col - 6 < col + width and col < g.col + g.width + 6 for g in self.gaps):
-            return False
-        if not -RISE <= level.surface[col + width] - level.surface[col - 1] <= DROP:  # (rows: down is +)
-            return False
-        if (level.surface[col - 2] != level.surface[col - 1]
-                or level.surface[col + width] != level.surface[col + width + 1]):
             return False
         return all(not col - KEEP_CLEAR <= x / TILE <= col + width + KEEP_CLEAR for x in avoid)
 
     def _carve(self, gap: Gap) -> None:
         level = self.level
+        # Level the ground: RUN_UP flat columns to take off from, as many to
+        # land on (no higher, at most DROP rows lower).
+        take_off = level.surface[gap.col - 1]
+        land = min(max(level.surface[gap.col + gap.width], take_off + RISE), take_off + DROP)
+        for col in range(gap.col - RUN_UP, gap.col):
+            self._set_ground(col, take_off)
+        for col in range(gap.col + gap.width, gap.col + gap.width + RUN_UP):
+            self._set_ground(col, land)
         for col in range(gap.col, gap.col + gap.width):
             for row in range(ROWS):
                 if level.grid[row][col] != EMPTY and row >= level.surface[col] - 1:
@@ -108,6 +112,12 @@ class WindChasm:
                     if level.grid[row][col] == PLATFORM:
                         level.grid[row][col] = EMPTY
                 level.platforms.remove((row, a, b))
+
+    def _set_ground(self, col: int, row: int) -> None:
+        level = self.level
+        for r in range(min(row, level.surface[col]), ROWS):
+            level.grid[r][col] = SOLID if r >= row else EMPTY
+        level.surface[col] = row
 
     def _move_spawns(self) -> None:
         """Wild groups in a gap's way to its nearer edge; one that lands next

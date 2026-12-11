@@ -357,7 +357,7 @@ def check_victory_road() -> int:
         chasm.wait = 99
 
         def leap(gap, glide):
-            scene.place_player(gap.left - 30)
+            scene.place_player(gap.left - 24)
             held, fell = 0, False
             for _ in range(150):
                 jump = scene.player.on_ground and scene.player.x > gap.left - 12
