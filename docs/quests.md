@@ -1059,7 +1059,8 @@ five.
   Blackout answered, 80% with 60% answered, 40% with none.
   Its far ladder goes up to:
 - **The Rockfall Gallery** (room "2f", Strength; theme `VICTORY_ROCKFALL`:
-  a crumbling sandstone cavern, lit; `Room.puzzle` "rockfall": rocks
+  a crumbling cavern of layered amber rock, lit, its painted far wall
+  `walls/victory_rockfall.png` with faint violet glints in the cracks; `Room.puzzle` "rockfall": rocks
   break off the ceiling, see `mechanics.md`, *Rockfall*): wild Graveler,
   Machoke, Onix, Primeape and Marowak (Lv63–66). Packs, all with
   Avalanche: **Lone Replica** (Golem 66), **Replica Pair** (Rhydon 66,

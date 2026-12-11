@@ -60,6 +60,6 @@ VICTORY_ROCKFALL = Theme(
     group_sizes=((1, 35), (2, 45), (3, 20)),
     ceiling=True,
     art="cave",
-    cave=replace(DIGLETTS_CAVE.cave, sky_top=(40, 28, 18), sky_bottom=(96, 70, 46), dim=35),
+    cave=replace(DIGLETTS_CAVE.cave, sky_top=(40, 28, 18), sky_bottom=(96, 70, 46), wall="victory_rockfall.png", dim=20),
     doorway="doorway_cave",    decor="digletts_cave",
 )
