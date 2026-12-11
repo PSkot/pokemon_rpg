@@ -112,7 +112,7 @@ VICTORY_UNDERTOW = Theme(
     ceiling=True,
     art="cave",
     cave=CaveLook(sky_top=(8, 16, 28), sky_bottom=(30, 52, 76), far_rock=(22, 36, 54), near_rock=(34, 52, 74),
-                  glow=((120, 90, 190), (200, 180, 255))),
+                  glow=((120, 90, 190), (200, 180, 255)), wall="victory_undertow.png", dim=35),
     doorway="doorway_cave",
     decor="seafoam",
     sea=True,
