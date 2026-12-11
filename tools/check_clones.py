@@ -76,7 +76,7 @@ def check_clones() -> int:
     def play(party_keys, answer: str, special: str = "blackout"):
         party = [Monster.create(k, 40) for k in party_keys]
         enemy = Monster.create({"blackout": "alakazam", "avalanche": "machamp", "tidalwave": "lapras", "thorns": "venusaur"}.get(special, "pidgeot"), 40)
-        enemy.clone = special
+        enemy.make_replica(special)
         b = check._battle(party, [enemy])
         user = b.enemies[0]
         user.special_ready = True
@@ -189,6 +189,53 @@ def check_clones() -> int:
             n += 1
         except Exception:
             check.fail(f"clones: Clone Lab team {i}")
+    return n
+
+
+def check_victory_road() -> int:
+    """The road to the League: Route 23 shut from Viridian until the Earth
+    Badge, whose quest then starts the next on its own; the doorways join
+    up; reaching the Pokémon League Gate finishes it and opens Victory Road;
+    its replica packs and room boss fight as replicas, and its dark room
+    (their glow, the psychic pulse) draws."""
+    from game.mechanics.pokemon import Monster
+    from game.scenes.overworld import OverworldScene
+    from game.world import quests
+    from game.world.instance import ROUTES, Instance
+    from game.world.towns import TOWNS
+    n = 0
+    try:
+        road, cave = ROUTES["route_23"], ROUTES["victory_road"]
+        assert TOWNS["viridian"].exit_to(road.key) and TOWNS["league_gate"].exit_to(road.key) == "left"
+        assert TOWNS["league_gate"].exit_to(cave.key) == "right", "the cave's doorway"
+        assert road.towns == ("viridian", "league_gate") and cave.towns[0] == "league_gate"
+        g = check.new_game()
+        for key, quest in quests.QUESTS.items():
+            if key not in ("earth_badge", "victory_road"):
+                g.quests[key] = len(quest.steps)
+        g.quests["earth_badge"] = 0
+        assert not quests.open_for(g, road.needs) and not quests.is_active(g, "victory_road"), "open too soon"
+        quests.defeat(g, "viridian_gym")
+        assert quests.open_for(g, road.needs) and quests.is_active(g, "victory_road"), "not open after the badge"
+        assert not quests.open_for(g, cave.needs), "the cave open before the gate is reached"
+        quests.reach(g, "league_gate")
+        assert quests.is_done(g, "victory_road") and quests.open_for(g, cave.needs), "the gate reached"
+        n += 1
+        g.party = [Monster.create("alakazam", 66), Monster.create("charizard", 66)]
+        scene = OverworldScene(Instance(cave, "league_gate", came_from="league_gate"), g)
+        assert scene.level.theme.dark and scene.aura, "a dark room, with the pulse"
+        packs = [w for w in scene.wild if w.clones]
+        assert len(packs) == len(cave.trainers) + 1 and scene.boss in packs, "the replica packs on the map"
+        for wild in packs:
+            battle = scene._battle(wild, g.party, wild.encounter, "Replica Pack", 0, boss=wild is scene.boss)
+            assert all(e.monster.clone == "blackout" for e in battle.enemies), "replicas in battle"
+        for t in (0.5, 3.0, 4.2):  # (the pulse sweeping by)
+            scene.t = t
+            scene.place_player(packs[0].x - 200)
+            check.frame(scene)
+        n += 1
+    except Exception:
+        check.fail("victory_road")
     return n
 
 

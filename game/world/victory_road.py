@@ -1,0 +1,54 @@
+"""The road to the Pokémon League (quest "victory_road", once the Earth
+Badge is won): Route 23 from Viridian City up to the Pokémon League Gate,
+and Victory Road beyond it. They join `instance.ROUTES` (imported at the
+end of instance.py).
+
+Victory Road is where Mewtwo's power is first felt. The replicas made in
+the Pokémon Mansion's lab (mechanics/clones.py) have spread through its
+caves, and something far stronger stirs behind them. Each of its first
+rooms brings in one replica special, its room shaped by the HM that
+answers it (the dark for Flash, ...); later rooms mix them, and the last
+has all five.
+
+Built so far: its first room, the Lightless Hollow (Flash's Blackout).
+Until the rest is built, its far doorway comes back out at the gate (as
+the Seafoam Islands' does).
+"""
+
+from ..mechanics.loot import MID_BOSS
+from .instance import ROUTES, Room, Route, Stair, Trainer
+from .victory_themes import ROUTE_23, VICTORY_DARK
+
+BLACKOUT = "blackout"
+
+ROUTES.update({r.key: r for r in [
+    # Route 23, west of Viridian City then north (Red/Blue's badge checks:
+    # here, a Machamp at the gate), once all eight badges are won.
+    Route("route_23", "Route 23", ROUTE_23, maps=2, towns=("viridian", "league_gate"),
+          needs=("earth_badge", "done"), needs_from="viridian",
+          blocked="A Machamp guard folds all four arms. \"The road to the Pokémon League. Only for trainers "
+                  "with all eight badges.\"",
+          trainers=(
+              Trainer("route_23_1", "Summit Seekers", (("sandslash", 64), ("fearow", 63)), 0, 35),
+              Trainer("route_23_2", "Cliff Rangers", (("primeape", 64), ("arbok", 64)), 0, 35),
+              Trainer("route_23_3", "The Last Hurdle", (("fearow", 65), ("sandslash", 64), ("arbok", 64)), 1, 40),
+          )),
+    # Victory Road, from the Pokémon League Gate. Its rooms bring in the
+    # replicas' specials one at a time.
+    Route("victory_road", "Victory Road", VICTORY_DARK, maps=1, towns=("league_gate", "league_gate"),
+          boss_loot=MID_BOSS, needs=("victory_road", "done"),
+          blocked="Machamp: OSS! Victory Road is closed to those without all eight badges.",
+          rooms=(
+              # 1F, the Lightless Hollow (Flash): pitch dark. A lone replica, a pair, then a giant
+              # Replica Alakazam's pack guards the way on. All of them unleash Blackout.
+              Room("1f", "Lightless Hollow", 110, (Stair("out", "league_gate", 0), Stair("out", "league_gate", 1)),
+                   boss_group=(("alakazam", 68), ("gengar", 66), ("electrode", 66)), boss_scale=2,
+                   boss_clones=(BLACKOUT, BLACKOUT, BLACKOUT), trainer="Replica Pack",
+                   boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_DARK),
+          ),
+          trainers=(  # (`map`: the room's place in `rooms`)
+              Trainer("victory_1f_1", "Lone Replica", (("electrode", 65),), 0, 0, clones=(BLACKOUT,)),
+              Trainer("victory_1f_2", "Replica Pair", (("hypno", 65), ("magneton", 65)), 0, 0,
+                      clones=(BLACKOUT, BLACKOUT)),
+          )),
+]})

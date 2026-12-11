@@ -985,7 +985,8 @@ SECTIONS = {
     "mansion": check_mansion, "fossils": check_fossils,
     "cinnabar_gym": check_cinnabar_gym, "route_21": check_route_21,
     "cut": check_cut, "viridian_gym": check_viridian_gym, "spinners": check_spinners,
-    "clones": check_clones.check_clones, "touch": check_clones.check_touch,
+    "clones": check_clones.check_clones, "victory_road": check_clones.check_victory_road,
+    "touch": check_clones.check_touch,
 }
 SLOW = {"moves", "battles", "spinners"}
 

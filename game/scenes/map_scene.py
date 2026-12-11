@@ -176,6 +176,10 @@ class MapScene(Scene):
         carrying them (world/hms.py)."""
         return (self.player.surfing and hms.surfer(self.game)) or self.party[0]
 
+    def draw_over_dark(self, canvas: pygame.Surface) -> None:
+        """What shows over the dark, in screen coordinates (Victory Road's
+        replicas' glow, its psychic pulses)."""
+
     def draw_front(self, layer: pygame.Surface) -> None:
         """What's drawn over the player (the Safari Zone's tall grass)."""
 
@@ -202,6 +206,7 @@ class MapScene(Scene):
         canvas.blit(self.layer, (0, 0), pygame.Rect(self.camera, 0, *settings.LOGICAL_SIZE))
         if self.level.theme.dark:  # pitch dark: only Flash's light around the player
             canvas.blit(_darkness(self.player.x - self.camera, self.player.feet_y - 14, self.t), (0, 0))
+        self.draw_over_dark(canvas)
         if self.panel:
             self.panel.draw(canvas)
 

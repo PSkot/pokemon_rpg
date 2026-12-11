@@ -32,7 +32,7 @@ NODES: dict[str, tuple[float, float]] = {
     "celadon": (7.5, 7.5), "route_16": (3.6, 7.5), "route_18": (4.6, 13.2),
     "fuchsia": (8.5, 13.6), "silence_bridge": (14.5, 15.0), "route_15": (11.5, 15.0),
     "saffron": (12, 7.5), "route_20": (7.0, 15.2), "seafoam": (4.0, 15.2),
-    "cinnabar": (1.0, 15.2),
+    "cinnabar": (1.0, 15.2), "league_gate": (0, 6),
 }
 # The cities' names on the map: (dx, dy) from their spot in logical px, and alignment.
 CITY_LABELS = {"pallet": (8, -6, "left"), "viridian": (8, -6, "left"), "pewter": (8, -6, "left"),
@@ -50,6 +50,7 @@ PARTS = {"celadon": ("celadon", "celadon_square", "celadon_west")}
 EDGES: dict[str, tuple[tuple, str]] = {
     "route_1": (("pallet", "viridian"), "road"),
     "route_22": (("viridian", (0, 10)), "road"),  # (a dead end, west of Viridian)
+    "route_23": (("viridian", (0, 10), "league_gate"), "road"),  # (on from Route 22's end, north)
     "viridian_forest": (("viridian", "pewter"), "road"),
     "route_2_north": (("pewter", "route_2"), "road"),
     "route_3": (("pewter", "mt_moon"), "road"),

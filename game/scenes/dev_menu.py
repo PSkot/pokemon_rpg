@@ -569,7 +569,7 @@ def clone_lab(scene, picked: str):
     enemies = []
     for species, special in CLONE_LAB[int(picked)]:
         enemy = Monster.create(species, level, talents="half")
-        enemy.clone = special
+        enemy.make_replica(special)
         enemies.append(enemy)
     party = quests.fighters(game)
     return BattleScene(scene, party, enemies, game.bag, backdrop=ROCK_TUNNEL.backdrop, drops=False)

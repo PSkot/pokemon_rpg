@@ -84,6 +84,9 @@ class Trainer:
     blocks: bool = False
     boss_loot: bool = False
     spirit: bool = False  # drawn as a pale, see-through ghost on the map (the Pokémon Tower's Marowak)
+    # Replicas (mechanics/clones.py): each team member's special ("": a real
+    # Pokémon), in `team`'s order (Victory Road's packs).
+    clones: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -132,6 +135,8 @@ class Room:
     boss_scale: int = 0
     boss_chest: str = ""
     boss_loot: Rarities | None = None
+    boss_clones: tuple[str, ...] = ()  # its boss group's replicas (as `Trainer.clones`)
+    theme: Theme | None = None  # a look (and Pokémon) of its own, instead of its dungeon's (Victory Road)
 
 
 @dataclass(frozen=True)
@@ -1016,7 +1021,7 @@ STORY_ORDER = ("route_1", "route_22", "viridian_forest", "route_3", "mt_moon_cav
                "route_25", "route_5_south", "underground_path", "route_6_south", "route_11", "digletts_cave",
                "route_9", "rock_tunnel", "route_8", "underground_west", "route_16", "route_12", "skate_road", "route_18_east",
                "route_13", "route_14", "route_15", "silph_co", "route_19", "route_20", "seafoam_islands",
-               "route_20_west", "route_21")
+               "route_20_west", "route_21", "route_23", "victory_road")
 
 
 def from_route(first: str, route: str) -> bool:
@@ -1116,6 +1121,8 @@ class Instance:
     @property
     def theme(self) -> Theme:
         room, theme = self.room, self.route.theme
+        if room and room.theme:  # (a room with a theme of its own)
+            theme = room.theme
         if room and room.wall:  # (a room with a look of its own)
             theme = replace(theme, cave=replace(theme.cave, wall=room.wall),
                             backdrop=replace(theme.backdrop, art=room.wall))
@@ -1198,4 +1205,4 @@ ROUTES.update({r.key: r for r in [
         "Graveler: Grrrock. Deep into the tunnel. Stay close. Well, I'll stay close."),
 ]})
 
-from . import cinnabar, sea_routes, tower, viridian  # noqa: E402,F401  (the sea routes, Cinnabar's, the Viridian Gym and the Battle Tower's floors join ROUTES)
+from . import cinnabar, sea_routes, tower, victory_road, viridian  # noqa: E402,F401  (the sea routes, Cinnabar's, the Viridian Gym, Victory Road and the Battle Tower's floors join ROUTES)

@@ -570,6 +570,20 @@ you are working on.
   with big buttons like Avalanche's; `clone_thorns.ThornCage`, vines from
   four sides cut by side (key or tap); `make` picks the special's) is drawn
   over the field and takes keys and taps until `done`; `clone_fx.draw` draws a replica's sprite (tint, sheen, glow).
+  On the map (Victory Road): `Trainer.clones` / `Room.boss_clones` (each
+  member's special), copied onto `WildPokemon.clones`; `OverworldScene._battle`
+  makes them replicas (`Monster.make_replica`); `WildPokemon.draw` draws
+  them with `clone_fx.draw`, and over a dark room
+  `OverworldScene.draw_over_dark` (`MapScene`'s hook after the darkness)
+  draws their outlines (`clone_fx.draw_glow`) with Flash's light cut out
+  (`map_things.cut_light`).
+- The road to the League (`world/victory_road.py`, joining `ROUTES` like the
+  sea routes; its looks in `world/victory_themes.py`): Route 23 (Viridian's
+  doorway at col 4 → town "league_gate") and Victory Road, a dungeon whose
+  rooms each have a theme of their own (`Room.theme`, used by
+  `Instance.theme`), one per HM. `scenes/victory_fx.PsychicAura` (Mewtwo's
+  pressure: rings of violet light sweeping in from the right) is drawn over
+  everything on its maps (`OverworldScene.aura`).
 - The sea routes (`world/sea_routes.py`, joining `ROUTES` from the end of
   instance.py like the Battle Tower): Route 19, Route 20 (theme
   `ROUTE_20`, Route 20 stop → town "seafoam") and the Seafoam Islands

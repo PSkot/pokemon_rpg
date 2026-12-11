@@ -2018,14 +2018,20 @@ member (enemies are never fliers). Fliers hover above their place in line.
 ## Replicas
 
 `game/mechanics/clones.py`, `game/scenes/clone_battle.py`,
-`game/scenes/clone_games.py`; for now only in the dev mode's Clone Lab
-(Victory Road, later the League).
+`game/scenes/clone_games.py`; in Victory Road (`world/victory_road.py`:
+its packs, see `quests.md`) and the dev mode's Clone Lab (later the
+League too).
 
 Lab-made copies of Pokémon ("Replica Alakazam", drawn in a cold lavender
 with a glowing outline). `Monster.clone` is the key of its special.
 
 - **Stronger:** max HP ×1.5, Attack, Defense, Special and Speed ×1.1
-  (before gear).
+  (before gear); a replica starts at its full (boosted) HP
+  (`Monster.make_replica`).
+- **On the map** (Victory Road's packs: `Trainer.clones`, a room's
+  `Room.boss_clones`): drawn in the same violet cast; in a dark room their
+  outlines glow through the dark (but not inside Flash's light). Replica
+  packs are trainer battles (no running, trainer XP) with no prize money.
 - **Specials:** a replica charges its special at the end of round 1 and
   fires it on its turn in round 2, then every 3 rounds (rounds 5, 8, ...).
   In a team of replicas each starts a round later than the one before, so

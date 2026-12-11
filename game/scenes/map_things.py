@@ -22,6 +22,7 @@ from ..world.player import FOOT_SINK, SKATE_LIFT
 from ..world.water import SURF_SINK
 from ..world import quests
 from ..world.themes import Palette
+from . import clone_fx
 
 
 HELP = ("Left/Right: walk   Shift: run   Space: jump (hold = higher)   Up: open / go through"
@@ -96,6 +97,7 @@ class WildPokemon:
         self.armed = True
         self.came_from = -1  # the side the player met it from (-1: its left)
         self.trainer: Trainer | None = None  # a route trainer's team, or None (wild)
+        self.clones: tuple[str, ...] = ()  # which members are replicas (their specials; "": real)
         rng = random.Random(round(spawn.x * 31 + spawn.feet_y))
         self.jitter = [0.0] + [rng.uniform(-GROUP_JITTER, GROUP_JITTER) for _ in self.members[1:]]
         self._layout: list | None = None  # (worked out once: `_lay_out`)
@@ -104,9 +106,24 @@ class WildPokemon:
         """(species, idle animation, x, feet y, back row?) per member, in
         drawing order: the back row first, the leader last (in front; a
         boss first, behind its escort)."""
+        return [spot[:5] for spot in self._placed_members()]
+
+    def _placed_members(self):
+        """`_placed`, with each one's place in `encounter` last."""
         if self._layout is None:
             self._layout = self._lay_out()
         return self._layout
+
+    def is_clone(self, member: int) -> bool:
+        return member < len(self.clones) and bool(self.clones[member])
+
+    def draw_glow(self, surface: pygame.Surface, camera: float, t: float) -> None:
+        """Its replicas' glowing outlines, on the screen (over a dark map)."""
+        flip = self.facing < 0
+        for _, anim, x, y, _, member in self._placed_members():
+            if self.is_clone(member):
+                box = anim.place(0, x, y, flip).move(-round(camera), 0)
+                clone_fx.draw_glow(surface, anim.frame(0, flip), box, t + member * 0.7)
 
     def _lay_out(self) -> list[tuple]:
         """A loose cluster around the leader: the others beside it, by turns
@@ -145,9 +162,9 @@ class WildPokemon:
             feet = ground + (self.members[i].foot_sink + FOOT_SINK) * self.scales[i] - (lift if back else 0)
             if self.level and self.level.water_at(x):  # (swimming)
                 feet += SURF_SINK
-            spots.append((back, (i == 0) != self.boss, self.members[i], anims[i], x, feet))
+            spots.append((back, (i == 0) != self.boss, self.members[i], anims[i], x, feet, i))
         spots.sort(key=lambda s: (not s[0], s[1]))
-        return [(sp, anim, x, feet, back) for back, _, sp, anim, x, feet in spots]
+        return [(sp, anim, x, feet, back, i) for back, _, sp, anim, x, feet, i in spots]
 
     def _flat_run(self) -> tuple[float, float]:
         """The stretch around the leader (px from its x) where the ground is
@@ -205,13 +222,12 @@ class WildPokemon:
     def touches(self, rect: pygame.Rect, level: Level) -> bool:
         return rect.collidelist(self.reach_rects(level)) >= 0
 
-    def draw(self, surface: pygame.Surface, level: Level, debug: bool = False) -> None:
+    def draw(self, surface: pygame.Surface, level: Level, debug: bool = False, t: float = 0.0) -> None:
         flip = self.facing < 0
         spirit = self.trainer is not None and self.trainer.spirit
         skate = level.theme.skate  # (the skate road: everyone on a board)
-        for i, (sp, anim, x, y, back) in enumerate(self._placed()):
+        for i, (sp, anim, x, y, back, member) in enumerate(self._placed_members()):
             frame = anim.frame(0, flip)
-            frame = _ghostly(frame) if spirit else _shaded(frame) if back else frame
             leader = anim is self._leader_anim
             scale = self.scales[0] if leader else 1
             lift = SKATE_LIFT * scale if skate else 0
@@ -219,6 +235,10 @@ class WildPokemon:
                 ground = y - (sp.foot_sink + FOOT_SINK) * scale
                 tileset.draw_skateboard(surface, round(self.x) // TILE + i, x, ground, flip, scale)
             box = anim.place(0, x, y - lift, flip)
+            if self.is_clone(member):  # a replica: violet, glowing (as in battle)
+                clone_fx.draw(surface, _shaded(frame) if back else frame, box, t + member * 0.7, 1.0, False)
+                continue
+            frame = _ghostly(frame) if spirit else _shaded(frame) if back else frame
             surface.blit(frame, box)
             if self.hat >= 0 and leader:
                 hats.draw(surface, self.hat, sp.key, anim, 0, box, flip,
@@ -300,10 +320,16 @@ def _darkness(x: float, y: float, t: float) -> pygame.Surface:
     """The dark over the screen, with Flash's light around (`x`, `y`), flickering a little."""
     dark = pygame.Surface(settings.LOGICAL_SIZE, pygame.SRCALPHA)
     dark.fill(DARK)
-    hole = _flash_hole(round(2 * math.sin(t * 7) + 1.2 * math.sin(t * 17)))
-    dark.blit(hole, (round(x - hole.get_width() / 2), round(y - hole.get_height() / 2)),
-              special_flags=pygame.BLEND_RGBA_SUB)
+    cut_light(dark, x, y, t)
     return dark
+
+
+def cut_light(surface: pygame.Surface, x: float, y: float, t: float) -> None:
+    """Take Flash's light around (`x`, `y`) out of `surface` (only what's in
+    the dark is left)."""
+    hole = _flash_hole(round(2 * math.sin(t * 7) + 1.2 * math.sin(t * 17)))
+    surface.blit(hole, (round(x - hole.get_width() / 2), round(y - hole.get_height() / 2)),
+                 special_flags=pygame.BLEND_RGBA_SUB)
 
 
 class Ball:

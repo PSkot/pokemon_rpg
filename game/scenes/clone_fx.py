@@ -81,3 +81,25 @@ def draw(surface: pygame.Surface, frame: pygame.Surface, box: pygame.Rect, t: fl
         body = body.copy()
         body.set_alpha(round(255 * opacity))
     surface.blit(body, box)
+
+
+_rims: dict = {}
+
+
+def _rim(frame: pygame.Surface) -> pygame.Surface:
+    """`_glow`'s outline with the inside hollowed out, but for a faint fill:
+    a replica's shape traced in light (offset -2, as `_glow`)."""
+    if frame not in _rims:
+        rim = _glow(frame, GLOW).copy()
+        inside = pygame.mask.from_surface(frame).to_surface(setcolor=(0, 0, 0, 200), unsetcolor=(0, 0, 0, 0))
+        rim.blit(inside, (2, 2), special_flags=pygame.BLEND_RGBA_SUB)
+        _rims[frame] = rim
+    return _rims[frame]
+
+
+def draw_glow(surface: pygame.Surface, frame: pygame.Surface, box: pygame.Rect, t: float) -> None:
+    """Only a replica's glowing outline (seen through the dark on a map)."""
+    pulse = 0.5 + 0.5 * math.sin(t * 2.2)
+    rim = _rim(frame).copy()
+    rim.set_alpha(round(120 + 100 * pulse))
+    surface.blit(rim, (box.x - 2, box.y - 2))

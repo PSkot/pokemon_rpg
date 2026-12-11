@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from ..mechanics.items import ITEMS, Gear, Range
 from ..mechanics.pokemon import EVOLUTIONS, SPECIES
 from .level import EMPTY, ROWS, SOLID, TILE, Level
+from .victory_themes import ROUTE_23 as ROUTE_23_LOOK
 from .themes import CINNABAR as CINNABAR_LOOK, LAVENDER, MEADOW, SAFFRON as SAFFRON_LOOK, SEA, Theme
 
 GROUND = 4  # tiles of ground
@@ -163,7 +164,7 @@ TOWNS = {t.key: t for t in [
         Building("Poké Mart", (FUNCTIONAL, 2), 30, inside="mart"),
         Building("Recruitment Center", (HOUSES, 3), 42, inside="recruit"),
         Building("Viridian Gym", (FUNCTIONAL, 1), 53),
-    ), exits=(("left", "route_1"), ("right", "viridian_forest"), (39, "route_22")), home_col=21, board_col=50,
+    ), exits=(("left", "route_1"), ("right", "viridian_forest"), (39, "route_22"), (4, "route_23")), home_col=21, board_col=50,
        mart=("Potion", "Antidote", "Paralyze Heal", "Burn Heal"),
        gear=((5, 9), (("Common", 1),)),
        folk=(
@@ -707,6 +708,23 @@ TOWNS = {t.key: t for t in [
            )),
            smith(78),
        )),
+    # The Pokémon League Gate, at Route 23's north end (quest "victory_road"):
+    # the last Pokémon Center before Victory Road's cave mouth. A Machamp
+    # checks badges (Red/Blue's guards); an Alakazam feels something vast
+    # deep in the road (Mewtwo, not met here).
+    Town("league_gate", "Pokémon League Gate", 46, (
+        Building("Pokémon Center", (FUNCTIONAL, 0), 14),
+    ), exits=(("left", "route_23"), ("right", "victory_road")), home_col=10, theme=ROUTE_23_LOOK,
+       folk=(Folk("league_machamp", "Machamp", "machamp", 30, (
+           "OSS! Eight badges! Victory Road is open to you. The Pokémon League waits beyond it.",
+           "Strange Pokémon have come out of the road lately. Copies, glowing and cold. They don't fight fair.",
+           "Their tricks can only be answered with the old powers: Flash, Strength, Cut, Surf and Fly. The first "
+           "hollow is pitch dark. Bring an Electric or Psychic Pokémon!",
+       )), Folk("league_alakazam", "Alakazam", "alakazam", 37, (
+           "...Do you feel it? A mind, deep beyond the road. Vast. Cold. Angry.",
+           "...It was not born. It was made. The copies in the caves are only its echo.",
+           "...The closer you come to it, the louder it grows. I would not go further than the League.",
+       )))),
     # Bill's Sea Cottage at the end of Route 25. Bill got mixed up with a
     # Clefairy in his teleporter (quest "bill").
     Town("sea_cottage", "Sea Cottage", 40, (

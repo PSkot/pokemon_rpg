@@ -17,7 +17,7 @@ import zlib
 
 import pygame
 
-from .. import saves
+from .. import saves, settings
 from ..dev import DEV
 from ..engine import touch, ui
 from ..engine.scene import Transition
@@ -44,8 +44,9 @@ from .mansion import StatueHouse
 from .psychic_pads import PsychicHall
 from .boulders import STRENGTH, BoulderField
 from .spores import SporeGarden
+from . import victory_fx
 from .map_scene import MapScene  # noqa: F401  (re-exported: town.py, mart.py, ...)
-from .map_things import (HELP, SKATE_HELP, CONFIRM_KEYS, BACK_KEYS, WOOD, OUTLINE, TRACKED, EXTRA_FOE_CHANCE, LADDER_SEGMENT, GROUP_OVERLAP, BACK_ROW_SHADE, GROUP_JITTER, MIN_SQUEEZE, GROUP_REACH, FOLK_REACH, EVOLVE_COLOR, QUEST_MARK, EVOLVE_MARK, HAND_IN_MARK, quest_mark, door_label, draw_prompt, WildPokemon, _ghostly, _shaded, Chest, _flash_hole, _darkness, Ball, Doorway, Ladder)  # noqa: F401  (re-exported)
+from .map_things import (HELP, SKATE_HELP, CONFIRM_KEYS, BACK_KEYS, WOOD, OUTLINE, TRACKED, EXTRA_FOE_CHANCE, LADDER_SEGMENT, GROUP_OVERLAP, BACK_ROW_SHADE, GROUP_JITTER, MIN_SQUEEZE, GROUP_REACH, FOLK_REACH, EVOLVE_COLOR, QUEST_MARK, EVOLVE_MARK, HAND_IN_MARK, quest_mark, door_label, draw_prompt, WildPokemon, _ghostly, _shaded, Chest, _flash_hole, _darkness, cut_light, Ball, Doorway, Ladder)  # noqa: F401  (re-exported)
 
 
 class OverworldScene(MapScene):
@@ -87,6 +88,7 @@ class OverworldScene(MapScene):
             if (trainer and not quests.trainer_beaten(game, trainer.key)) or (not trainer and route.wild):
                 self.wild.append(WildPokemon(spawn, level=level))
                 self.wild[-1].trainer = trainer
+                self.wild[-1].clones = trainer.clones if trainer else ()
         room = instance.room
         self.trainer = room.trainer if room else route.trainer  # whose team the boss group is ("" = wild)
         # A boss is a boss once: beaten, it's an ordinary group there on later
@@ -114,6 +116,8 @@ class OverworldScene(MapScene):
         else:
             scale = (room.boss_scale if room and room.boss_scale else instance.route.boss_scale)
             self.boss = WildPokemon(level.boss, boss=True, scale=scale, level=level) if level.boss else None
+            if self.boss and room:
+                self.boss.clones = room.boss_clones
         if self.boss:
             self.wild.append(self.boss)
             # A one-of-a-kind piece its leader wears (Tony's Bike Helmet), shown on the map, until won.
@@ -171,6 +175,7 @@ class OverworldScene(MapScene):
         self.folk = [(folk, col * TILE + TILE / 2) for (_, folk), col in zip(room.folk, level.folk_cols)
                      if not (folk.gone_after and quests.gone(game, folk.gone_after))] if room else []
         self.chats: dict[str, int] = {}  # their key -> chat lines said
+        self.aura = victory_fx.PsychicAura() if victory_fx.has_aura(route.key) else None  # (Mewtwo, felt)
         self.fighting: tuple[WildPokemon, BattleScene] | None = None
         self.battle_event = quests.Event()  # quests started by the last battle's drops
         if str(instance.index) in instance.rooms:  # back in a room left earlier this trip
@@ -590,6 +595,9 @@ class OverworldScene(MapScene):
         # Trainers' and bosses' Pokémon have some talents (every other open tier); wild ones none.
         enemies = [Monster.create(species, level, talents="half" if boss or trainer else "none")
                    for species, level in encounter]
+        for enemy, special in zip(enemies, self._clones(wild)):  # replicas (Victory Road's packs)
+            if special:
+                enemy.make_replica(special)
         if boss:
             for enemy, scale in zip(enemies, wild.scales):
                 enemy.scale = scale
@@ -620,6 +628,13 @@ class OverworldScene(MapScene):
                              evolves=lambda m: quests.can_evolve(self.game, m), sky=route.sky, **extra)
         self.fighting = (wild, battle)
         return battle
+
+    def _clones(self, wild: WildPokemon) -> tuple[str, ...]:
+        """Which of `wild`'s members are replicas: each one's special ("": real)."""
+        if wild.trainer:
+            return wild.trainer.clones
+        room = self.instance.room
+        return room.boss_clones if room and wild is self.boss else ()
 
     def _fight(self, wild: WildPokemon) -> None:
         """Into battle with a group on the map, the active party members
@@ -690,12 +705,23 @@ class OverworldScene(MapScene):
             if not ball.taken:
                 ball.draw(layer)
         for wild in self.wild:
-            wild.draw(layer, self.level, self.debug)
+            wild.draw(layer, self.level, self.debug, self.t)
         for folk, x in self.folk:  # facing the player
             species, anim = self._folk_anim(folk)
             flip, index = self.player.x < x, anim.index_at(self.t)
             layer.blit(anim.frame(index, flip), anim.place(index, x, self.level.ground_y(x) + species.foot_sink + FOOT_SINK,
                                                            flip))
+
+    def draw_over_dark(self, canvas: pygame.Surface) -> None:
+        if self.level.theme.dark and any(wild.clones for wild in self.wild):  # (replicas glow in the dark)
+            glows = pygame.Surface(settings.LOGICAL_SIZE, pygame.SRCALPHA)
+            for wild in self.wild:
+                if wild.clones:
+                    wild.draw_glow(glows, self.camera, self.t)
+            cut_light(glows, self.player.x - self.camera, self.player.feet_y - 14, self.t)
+            canvas.blit(glows, (0, 0))
+        if self.aura:
+            self.aura.draw(canvas, self.t)
 
     def draw_overlay(self, window: pygame.Surface) -> None:
         super().draw_overlay(window)

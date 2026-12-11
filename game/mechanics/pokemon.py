@@ -655,6 +655,11 @@ class Monster:
             total += self.talent(mod)
         return total
 
+    def make_replica(self, special: str) -> None:
+        """Turn it into a replica (clones.py) with `special`, at its (boosted) full HP."""
+        self.clone = special
+        self.hp = self.max_hp
+
     def _cloned(self, stat: int) -> int:
         return round(stat * CLONE_STATS) if self.clone else stat
 

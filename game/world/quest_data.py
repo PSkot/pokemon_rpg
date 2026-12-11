@@ -1514,6 +1514,22 @@ QUESTS = {q.key: q for q in [
         done_dialogue=(("", "Eight badges. All of Kanto's gyms are beaten."),
                        ("", "West of Viridian City, past Route 22, the road to the Pokémon League lies open..."),),
     ),
+    # The road to the Pokémon League (world/victory_road.py): Route 23 north
+    # from Viridian City to the Pokémon League Gate, at Victory Road's mouth.
+    Quest(
+        "victory_road", "The Road to the League",
+        "Eight badges won. West of Viridian City, Route 23 climbs north to the Pokémon League Gate, and to "
+        "Victory Road beyond it: the last test before the Pokémon League.",
+        requires=("earth_badge",),
+        steps=(Step("reach", "league_gate", "Take Route 23 (west of Viridian City) north to the Pokémon League "
+                                            "Gate"),),
+        money=4400, xp=4200,
+        rewards=(("medicine", "Hyper Potion", 3), ("medicine", "Max Potion", 2), ("gear", None, "Rare", 66)),
+        done_dialogue=(("", "The Pokémon League Gate: a lonely Pokémon Center at the foot of the mountains. Past "
+                            "it, Victory Road's cave mouth yawns."),
+                       ("", "A pressure pushes at the back of your mind, faint but steady, from somewhere deep "
+                            "inside the mountain...")),
+    ),
     # Fossils (world/fossils.py): the Cinnabar Lab's scientist hands over an
     # Excavation Kit; glinting rocks turn up in old caves (Mt. Moon always
     # holds a fossil); the Lab revives what's dug up.

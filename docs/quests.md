@@ -1018,7 +1018,47 @@ the Route 8 Gate (east).
 - **Rewards:** ₽4,200, 4,000 XP, 3 Hyper Potions, 3 Max Potions, 2
   Revives, a Full Restore and an **Epic** gear piece (item level 66), on
   top of the Boss's prize and the gym's fancy chest. Afterwards the gym
-  stands empty. Then: the road to the Pokémon League (later).
+  stands empty. Then: *The Road to the League*.
+
+### The Road to the League
+
+- **Starts:** automatically when *The Earth Badge* is done.
+- **Before:** Viridian City's far-west doorway (col 4) onto **Route 23** is
+  shut: a Machamp guard, "Only for trainers with all eight badges" (`needs`
+  ("earth_badge", "done"), `needs_from` "viridian").
+- **Steps:** take **Route 23** (route "route_23", 2 maps, Route 3's dry
+  hills: Fearow, Arbok, Sandslash, Primeape Lv60–63, Spearow Lv58–60) to
+  the **Pokémon League Gate** (town "league_gate": a Pokémon Center, the
+  cave mouth of Victory Road at its right edge; a Machamp who checks
+  badges and warns of the replicas and the HMs that answer them, and an
+  Alakazam who feels a vast, made mind deep beyond the road: Mewtwo, not
+  met). Bands: **Summit Seekers** (Sandslash 64, Fearow 63), **Cliff
+  Rangers** (Primeape 64, Arbok 64), then **The Last Hurdle** (Fearow 65,
+  Sandslash 64, Arbok 64).
+- **Rewards:** ₽4,400, 4,200 XP, 3 Hyper Potions, 2 Max Potions and a
+  **Rare** gear piece (item level 66). Victory Road opens.
+
+### Victory Road (being built)
+
+Route "victory_road" (`world/victory_road.py`), from the Pokémon League
+Gate: Mewtwo's power is felt here (a faint psychic pulse ripples through
+its caves every 8 s, from further in). Replicas made in the Mansion's lab
+have spread through it, in packs (`Trainer.clones`). Each of its first
+five rooms brings in one special, the room shaped by the HM that answers
+it (Flash: the dark, Strength: falling rock, Cut: vines, Surf: water, Fly:
+a chasm open to the sky); then rooms that mix them, and a last with all
+five.
+
+- **The Lightless Hollow** (room "1f", Flash; theme `VICTORY_DARK`: pitch
+  dark, `Theme.dark`): wild Golbat, Graveler, Machoke, Onix and Marowak
+  (Lv62–65). Packs, all with Blackout: **Lone Replica** (Electrode 65),
+  **Replica Pair** (Hypno 65, Magneton 65); a giant **Replica Alakazam 68**
+  with Gengar 66 and Electrode 66 guards the way on (a fancy chest).
+- **Balance** (each fight on its own, a party of three at Lv66/65/65 with
+  an Electric or Psychic answerer): the boss pack about 99% with every
+  Blackout answered, 80% with 60% answered, 40% with none.
+- **For now** the Hollow's far doorway comes back out at the gate (as the
+  Seafoam Islands' does); the rooms after it come next.
 
 ### Ancient Pokémon
 
