@@ -1095,7 +1095,7 @@ five.
   Golduck, Seaking, Dewgong and Golbat (Lv65–68). Packs, all with Tidal
   Wave: **Lone Replica** (Cloyster 68), **Replica Pair** (Golduck 68,
   Kingler 68), **Riptide Trio** (Seadra 67, Tentacruel 67, Starmie 67); a
-  giant **Replica Gyarados 70** with Lapras 68 and Starmie 68 guards the
+  giant **Replica Gyarados 69** with Lapras 67 and Starmie 67 guards the
   way on (a fancy chest).
 - **Balance:** being tuned.
 - **For now** the Grotto's far doorway comes back out at the gate (as the

@@ -64,7 +64,7 @@ ROUTES.update({r.key: r for r in [
               # rolling through (`puzzle` "undertow", scenes/undertow.py). A lone replica, a pair, a trio,
               # then a giant Replica Gyarados's pack. All of them unleash Tidal Wave.
               Room("4f", "Undertow Grotto", 130, (Stair("down", "3f", 0), Stair("out", "league_gate", 1)),
-                   boss_group=(("gyarados", 70), ("lapras", 68), ("starmie", 68)), boss_scale=2,
+                   boss_group=(("gyarados", 69), ("lapras", 67), ("starmie", 67)), boss_scale=2,
                    boss_clones=(TIDALWAVE, TIDALWAVE, TIDALWAVE), trainer="Replica Pack",
                    boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_UNDERTOW, puzzle="undertow"),
           ),
