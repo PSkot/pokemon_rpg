@@ -1076,7 +1076,8 @@ five.
 - **The Thornwood Hollow** (room "3f", Cut; theme `VICTORY_THORNS`: a
   moss-green cave the replicas' thorns have overgrown, thorny vines
   budding violet, its painted far wall `walls/victory_thorns.png` a mesh of
-  tangled roots; `Room.puzzle` "thorns": walls of thorns bar the way, Cut
+  tangled roots, and battle backdrop `backdrops/victory_thorns.png`, a
+  bramble's arches over a wide, flat floor; `Room.puzzle` "thorns": walls of thorns bar the way, Cut
   them down and go before they grow back, see `mechanics.md`, *Thorn
   walls*): wild Venomoth, Parasect, Gloom, Weepinbell and Golbat
   (Lv64–67). Packs, all with Thorn Cage: **Lone Replica** (Vileplume 67),

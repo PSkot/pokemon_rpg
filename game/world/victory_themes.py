@@ -79,7 +79,7 @@ VICTORY_THORNS = Theme(
         PoolEntry("weepinbell", 20, (64, 66)),
         PoolEntry("golbat", 15, (64, 67)),
     ),
-    backdrop=replace(DIGLETTS_CAVE.backdrop, sky_top=(20, 30, 20), sky_bottom=(58, 76, 48),
+    backdrop=replace(DIGLETTS_CAVE.backdrop, art="victory_thorns.png", sky_top=(20, 30, 20), sky_bottom=(58, 76, 48),
                      hills=((60, 76, 48), (52, 66, 42)), field_far=(96, 118, 70), field_near=(80, 100, 58),
                      stripe=(88, 108, 64), shadow=(48, 60, 36)),
     group_sizes=((1, 35), (2, 45), (3, 20)),
