@@ -2059,6 +2059,18 @@ with a glowing outline). `Monster.clone` is the key of its special.
 The **speed factor** is the answerer's Speed ÷ the replica's, between ×0.75
 and ×1.5.
 
+### Rockfall
+
+Victory Road's Rockfall Gallery (`scenes/rockfall.py`): every 2.4–3.8 s
+(the first 2.5 s after arriving) a rock breaks off the ceiling, aimed
+within 44 px of where the player will be 0.6 s later at their pace. For
+1 s it hangs there working loose, a column of dust and grit under it and
+its shadow growing on the ground; then it drops (from 30 px/s, +1400
+px/s²). Each psychic pulse (every 8 s) shakes 2 more loose, 60–180 px to
+either side. A rock that lands on the player takes **6%** of each party
+member's max HP (leaving at least 1 HP; none in god mode) and shakes the
+screen.
+
 ### Who can use an HM
 
 By type (`clones.HM_TYPES`; Cut also Charmander, Charmeleon, Charizard,

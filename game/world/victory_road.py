@@ -10,16 +10,16 @@ rooms brings in one replica special, its room shaped by the HM that
 answers it (the dark for Flash, ...); later rooms mix them, and the last
 has all five.
 
-Built so far: its first room, the Lightless Hollow (Flash's Blackout).
-Until the rest is built, its far doorway comes back out at the gate (as
-the Seafoam Islands' does).
+Built so far: the Lightless Hollow (Flash's Blackout) and the Rockfall
+Gallery (Strength's Avalanche). Until the rest is built, the last one's
+far doorway comes back out at the gate (as the Seafoam Islands' does).
 """
 
 from ..mechanics.loot import MID_BOSS
 from .instance import ROUTES, Room, Route, Stair, Trainer
-from .victory_themes import ROUTE_23, VICTORY_DARK
+from .victory_themes import ROUTE_23, VICTORY_DARK, VICTORY_ROCKFALL
 
-BLACKOUT = "blackout"
+BLACKOUT, AVALANCHE = "blackout", "avalanche"
 
 ROUTES.update({r.key: r for r in [
     # Route 23, west of Viridian City then north (Red/Blue's badge checks:
@@ -35,20 +35,32 @@ ROUTES.update({r.key: r for r in [
           )),
     # Victory Road, from the Pokémon League Gate. Its rooms bring in the
     # replicas' specials one at a time.
-    Route("victory_road", "Victory Road", VICTORY_DARK, maps=1, towns=("league_gate", "league_gate"),
+    Route("victory_road", "Victory Road", VICTORY_DARK, maps=2, towns=("league_gate", "league_gate"),
           boss_loot=MID_BOSS, needs=("victory_road", "done"),
           blocked="Machamp: OSS! Victory Road is closed to those without all eight badges.",
           rooms=(
               # 1F, the Lightless Hollow (Flash): pitch dark. A lone replica, a pair, then a giant
               # Replica Alakazam's pack guards the way on. All of them unleash Blackout.
-              Room("1f", "Lightless Hollow", 110, (Stair("out", "league_gate", 0), Stair("out", "league_gate", 1)),
+              Room("1f", "Lightless Hollow", 110, (Stair("out", "league_gate", 0), Stair("up", "2f", 1)),
                    boss_group=(("alakazam", 68), ("gengar", 66), ("electrode", 66)), boss_scale=2,
                    boss_clones=(BLACKOUT, BLACKOUT, BLACKOUT), trainer="Replica Pack",
                    boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_DARK),
+              # 2F, the Rockfall Gallery (Strength): a crumbling cavern, rocks breaking off the ceiling
+              # (`puzzle` "rockfall", scenes/rockfall.py). A lone replica, a pair, a trio, then a giant
+              # Replica Machamp's pack. All of them unleash Avalanche.
+              Room("2f", "Rockfall Gallery", 120, (Stair("down", "1f", 0), Stair("out", "league_gate", 1)),
+                   boss_group=(("machamp", 68), ("golem", 66), ("primeape", 66)), boss_scale=2,
+                   boss_clones=(AVALANCHE, AVALANCHE, AVALANCHE), trainer="Replica Pack",
+                   boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_ROCKFALL, puzzle="rockfall"),
           ),
           trainers=(  # (`map`: the room's place in `rooms`)
               Trainer("victory_1f_1", "Lone Replica", (("electrode", 65),), 0, 0, clones=(BLACKOUT,)),
               Trainer("victory_1f_2", "Replica Pair", (("hypno", 65), ("magneton", 65)), 0, 0,
                       clones=(BLACKOUT, BLACKOUT)),
+              Trainer("victory_2f_1", "Lone Replica", (("golem", 66),), 1, 0, clones=(AVALANCHE,)),
+              Trainer("victory_2f_2", "Replica Pair", (("rhydon", 66), ("primeape", 66)), 1, 0,
+                      clones=(AVALANCHE, AVALANCHE)),
+              Trainer("victory_2f_3", "Rubble Trio", (("graveler", 65), ("machoke", 65), ("primeape", 65)), 1, 0,
+                      clones=(AVALANCHE, AVALANCHE, AVALANCHE)),
           )),
 ]})

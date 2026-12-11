@@ -3,7 +3,7 @@ Route 23 and Victory Road's rooms, each its own theme (`Room.theme`)."""
 
 from dataclasses import replace
 
-from .themes import ROCK_TUNNEL, ROUTE_3, CaveLook, Palette, PoolEntry, Theme
+from .themes import DIGLETTS_CAVE, ROCK_TUNNEL, ROUTE_3, CaveLook, Palette, PoolEntry, Theme
 
 # Route 23: the dry, rugged road from Viridian City north to the Pokémon
 # League Gate (Route 3's hills), with Red/Blue's Route 23 Pokémon, fully grown.
@@ -39,4 +39,27 @@ VICTORY_DARK = Theme(
     doorway="doorway_cave",
     decor="mt_moon",
     dark=True,
+)
+
+# Victory Road's Rockfall Gallery (the Strength room): a crumbling cavern of
+# warm, cracked sandstone, lit, hazy with dust; rocks break off its ceiling
+# (scenes/rockfall.py). Red/Blue's Victory Road Pokémon, the rock-hard ones.
+VICTORY_ROCKFALL = Theme(
+    "victory_rockfall", "Rockfall Gallery",
+    Palette(fill=(112, 82, 58), fill_dark=(80, 56, 38), fill_light=(150, 114, 80),
+            top=(170, 134, 94), top_dark=(132, 100, 68), top_light=(206, 172, 124),
+            platform=(128, 96, 66), platform_dark=(86, 62, 42), platform_light=(170, 132, 92)),
+    pool=(
+        PoolEntry("graveler", 25, (63, 66)),
+        PoolEntry("machoke", 25, (63, 66)),
+        PoolEntry("onix", 20, (64, 66)),
+        PoolEntry("primeape", 15, (63, 66)),
+        PoolEntry("marowak", 15, (64, 66)),
+    ),
+    backdrop=replace(DIGLETTS_CAVE.backdrop, sky_top=(56, 38, 24), sky_bottom=(120, 88, 58)),
+    group_sizes=((1, 35), (2, 45), (3, 20)),
+    ceiling=True,
+    art="cave",
+    cave=replace(DIGLETTS_CAVE.cave, sky_top=(40, 28, 18), sky_bottom=(96, 70, 46), dim=35),
+    doorway="doorway_cave",    decor="digletts_cave",
 )

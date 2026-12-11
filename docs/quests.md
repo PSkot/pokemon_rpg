@@ -1057,7 +1057,20 @@ five.
 - **Balance** (each fight on its own, a party of three at Lv66/65/65 with
   an Electric or Psychic answerer): the boss pack about 99% with every
   Blackout answered, 80% with 60% answered, 40% with none.
-- **For now** the Hollow's far doorway comes back out at the gate (as the
+  Its far ladder goes up to:
+- **The Rockfall Gallery** (room "2f", Strength; theme `VICTORY_ROCKFALL`:
+  a crumbling sandstone cavern, lit; `Room.puzzle` "rockfall": rocks
+  break off the ceiling, see `mechanics.md`, *Rockfall*): wild Graveler,
+  Machoke, Onix, Primeape and Marowak (Lv63–66). Packs, all with
+  Avalanche: **Lone Replica** (Golem 66), **Replica Pair** (Rhydon 66,
+  Primeape 66), **Rubble Trio** (Graveler 65, Machoke 65, Primeape 65); a
+  giant **Replica Machamp 68** with Golem 66 and Primeape 66 guards the way
+  on (a fancy chest).
+- **Balance** (as above, at Lv67/66/66 with a Fighting, Rock or Ground
+  answerer): the boss pack 85–100% with every Avalanche answered; with 60%
+  answered, 35–100%: it leans on the team (Water walks it; Electric moves
+  don't touch its Ground types), the room's step up from the Hollow.
+- **For now** the Gallery's far doorway comes back out at the gate (as the
   Seafoam Islands' does); the rooms after it come next.
 
 ### Ancient Pokémon

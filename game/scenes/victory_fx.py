@@ -23,6 +23,18 @@ class PsychicAura:
     def __init__(self, offset: float = 2.5):
         self.offset = offset  # (the first pulse comes this long after arriving)
 
+    def peak(self) -> float:
+        """Seconds into a pulse when its first ring crosses the screen's middle."""
+        w, h = settings.LOGICAL_SIZE
+        return math.hypot(SOURCE[0] - w / 2, SOURCE[1] - h / 2) / REACH * PULSE_TIME
+
+    def crossed(self, t0: float, t1: float) -> bool:
+        """Whether a pulse crossed the screen's middle between `t0` and `t1`
+        (the moment it shakes the cave)."""
+        k0 = math.floor((t0 - self.offset - self.peak()) / PULSE_EVERY)
+        k1 = math.floor((t1 - self.offset - self.peak()) / PULSE_EVERY)
+        return k1 > k0 and t1 - self.offset - self.peak() >= 0
+
     def draw(self, canvas: pygame.Surface, t: float) -> None:
         phase = (t - self.offset) % PULSE_EVERY if t >= self.offset else PULSE_EVERY
         p = phase / PULSE_TIME

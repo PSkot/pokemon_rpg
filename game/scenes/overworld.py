@@ -45,6 +45,7 @@ from .psychic_pads import PsychicHall
 from .boulders import STRENGTH, BoulderField
 from .spores import SporeGarden
 from . import victory_fx
+from .rockfall import RockfallCave
 from .map_scene import MapScene  # noqa: F401  (re-exported: town.py, mart.py, ...)
 from .map_things import (HELP, SKATE_HELP, CONFIRM_KEYS, BACK_KEYS, WOOD, OUTLINE, TRACKED, EXTRA_FOE_CHANCE, LADDER_SEGMENT, GROUP_OVERLAP, BACK_ROW_SHADE, GROUP_JITTER, MIN_SQUEEZE, GROUP_REACH, FOLK_REACH, EVOLVE_COLOR, QUEST_MARK, EVOLVE_MARK, HAND_IN_MARK, quest_mark, door_label, draw_prompt, WildPokemon, _ghostly, _shaded, Chest, _flash_hole, _darkness, cut_light, Ball, Doorway, Ladder)  # noqa: F401  (re-exported)
 
@@ -176,6 +177,9 @@ class OverworldScene(MapScene):
                      if not (folk.gone_after and quests.gone(game, folk.gone_after))] if room else []
         self.chats: dict[str, int] = {}  # their key -> chat lines said
         self.aura = victory_fx.PsychicAura() if victory_fx.has_aura(route.key) else None  # (Mewtwo, felt)
+        # Victory Road's Rockfall Gallery: rocks breaking off the ceiling.
+        self.rockfall = (RockfallCave(level, random.Random(instance.seed))
+                         if room and room.puzzle == "rockfall" else None)
         self.fighting: tuple[WildPokemon, BattleScene] | None = None
         self.battle_event = quests.Event()  # quests started by the last battle's drops
         if str(instance.index) in instance.rooms:  # back in a room left earlier this trip
@@ -565,6 +569,9 @@ class OverworldScene(MapScene):
             self.spores.update(dt, self.t, self.player.body_rect, self.party, random)
         if self.dojo:
             self.dojo.update(dt, self.t, self.player, self.party, random)
+        if self.rockfall:
+            self.rockfall.update(dt, self.player, self.party, pace=(self.player.x - before) / dt if dt else 0.0,
+                                 pulsed=bool(self.aura) and self.aura.crossed(self.t - dt, self.t))
         if self.boulders:
             keys = touch.pressed()
             pressing = (1 if keys[pygame.K_RIGHT] else 0) - (1 if keys[pygame.K_LEFT] else 0)
@@ -695,6 +702,8 @@ class OverworldScene(MapScene):
             self.house.draw(layer, self.t)
         if self.dig_site:
             self.dig_site.draw(layer, self.t)
+        if self.rockfall:
+            self.rockfall.draw_back(layer, self.t, self.camera)
         if self.quiz:
             self.quiz.draw(layer, self.t)
         if self.boulders:
@@ -711,6 +720,15 @@ class OverworldScene(MapScene):
             flip, index = self.player.x < x, anim.index_at(self.t)
             layer.blit(anim.frame(index, flip), anim.place(index, x, self.level.ground_y(x) + species.foot_sink + FOOT_SINK,
                                                            flip))
+
+    def draw_front(self, layer: pygame.Surface) -> None:
+        if self.rockfall:  # (falling rocks, over everyone)
+            self.rockfall.draw_front(layer)
+
+    def draw(self, canvas: pygame.Surface) -> None:
+        super().draw(canvas)
+        if self.rockfall and self.rockfall.shake:  # (a rock crashing down shakes the screen)
+            canvas.scroll(*self.rockfall.offset())
 
     def draw_over_dark(self, canvas: pygame.Surface) -> None:
         if self.level.theme.dark and any(wild.clones for wild in self.wild):  # (replicas glow in the dark)
@@ -729,6 +747,8 @@ class OverworldScene(MapScene):
             return
         if self.spores and self.spores.toast_t:  # what a spore cloud just did
             ui.text(window, self.spores.toast, (320, 300), ui.WHITE, size=24, align="center")
+        if self.rockfall and self.rockfall.toast_t:  # a falling rock hit the team
+            ui.text(window, self.rockfall.toast, (320, 300), ui.WHITE, size=24, align="center")
         if self.dojo and self.dojo.toast_t:  # an invisible wall bumped, or a puff of gas
             ui.text(window, self.dojo.toast, (320, 300), ui.WHITE, size=24, align="center")
         if self.boulders and self.boulders.toast_t:  # Strength

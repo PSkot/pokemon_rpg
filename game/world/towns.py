@@ -720,6 +720,8 @@ TOWNS = {t.key: t for t in [
            "Strange Pokémon have come out of the road lately. Copies, glowing and cold. They don't fight fair.",
            "Their tricks can only be answered with the old powers: Flash, Strength, Cut, Surf and Fly. The first "
            "hollow is pitch dark. Bring an Electric or Psychic Pokémon!",
+           "Past the dark, the caves are crumbling. Rocks fall from the ceiling: keep moving! And bring a Fighting, "
+           "Rock or Ground Pokémon. Strength holds up against an avalanche.",
        )), Folk("league_alakazam", "Alakazam", "alakazam", 37, (
            "...Do you feel it? A mind, deep beyond the road. Vast. Cold. Angry.",
            "...It was not born. It was made. The copies in the caves are only its echo.",

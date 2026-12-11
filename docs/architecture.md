@@ -583,7 +583,12 @@ you are working on.
   rooms each have a theme of their own (`Room.theme`, used by
   `Instance.theme`), one per HM. `scenes/victory_fx.PsychicAura` (Mewtwo's
   pressure: rings of violet light sweeping in from the right) is drawn over
-  everything on its maps (`OverworldScene.aura`).
+  everything on its maps (`OverworldScene.aura`; `PsychicAura.crossed`: a
+  pulse crossing the screen, which shakes rocks loose). The Strength room
+  (`Room.puzzle` "rockfall") has `scenes/rockfall.RockfallCave`
+  (`OverworldScene.rockfall`: drawn behind everyone, `draw_back`, and over
+  them through `MapScene.draw_front`; its shake scrolls the canvas in
+  `OverworldScene.draw`).
 - The sea routes (`world/sea_routes.py`, joining `ROUTES` from the end of
   instance.py like the Battle Tower): Route 19, Route 20 (theme
   `ROUTE_20`, Route 20 stop → town "seafoam") and the Seafoam Islands

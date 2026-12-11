@@ -225,7 +225,7 @@ def check_victory_road() -> int:
         scene = OverworldScene(Instance(cave, "league_gate", came_from="league_gate"), g)
         assert scene.level.theme.dark and scene.aura, "a dark room, with the pulse"
         packs = [w for w in scene.wild if w.clones]
-        assert len(packs) == len(cave.trainers) + 1 and scene.boss in packs, "the replica packs on the map"
+        assert len(packs) == len([t for t in cave.trainers if t.map == 0]) + 1 and scene.boss in packs, "packs"
         for wild in packs:
             battle = scene._battle(wild, g.party, wild.encounter, "Replica Pack", 0, boss=wild is scene.boss)
             assert all(e.monster.clone == "blackout" for e in battle.enemies), "replicas in battle"
@@ -233,6 +233,29 @@ def check_victory_road() -> int:
             scene.t = t
             scene.place_player(packs[0].x - 200)
             check.frame(scene)
+        n += 1
+        # The Hollow's far ladder goes up to the Rockfall Gallery, where rocks fall on a player standing still
+        # (hurting the party, never knocking one out) and its packs fight with Avalanche.
+        inst = Instance(cave, "league_gate", came_from="league_gate")
+        assert cave.rooms[0].stairs[-1].to == "2f" and inst.room_index("1f") == 1
+        inst.index = 1
+        scene = OverworldScene(inst, g, arrive="1f")
+        assert scene.rockfall and not scene.level.theme.dark, "the Rockfall Gallery"
+        packs = [w for w in scene.wild if w.clones]
+        battle = scene._battle(packs[-1], g.party, packs[-1].encounter, "Replica Pack", 0, boss=True)
+        assert all(e.monster.clone == "avalanche" for e in battle.enemies), "Avalanche replicas"
+        for m in g.party:
+            m.hp = 3
+        scene.place_player(packs[0].x - 150)
+        hits = 0
+        for i in range(30 * 40):  # (40 s standing still)
+            was = scene.rockfall.shake
+            scene.rockfall.update(check.DT, scene.player, g.party, pulsed=i % 240 == 0)
+            hits += scene.rockfall.shake > was and scene.rockfall.shake_size > 1
+        assert hits >= 3, f"only {hits} rocks hit a player standing still"
+        assert all(m.hp == 1 for m in g.party), "a rock knocked one out"
+        scene.t = 1.0
+        check.frame(scene)
         n += 1
     except Exception:
         check.fail("victory_road")
