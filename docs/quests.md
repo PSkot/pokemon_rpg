@@ -1106,7 +1106,8 @@ five.
   Its far ladder goes up (with Fly only) to:
 - **The Windswept Chasm** (room "5f", Fly; theme `VICTORY_CHASM`: a
   broken ridge high in the mountain, open to the sky, pale wind-scoured
-  rock; `Room.puzzle` "chasm": gaps too wide to jump, glided across with a
+  rock, its painted far wall `walls/victory_chasm.png` a storm-dark
+  chasm of broken spires and floating slabs crackling with violet light; `Room.puzzle` "chasm": gaps too wide to jump, glided across with a
   Flying Pokémon, and gusts, see `mechanics.md`, *Wind chasm*): wild
   Fearow, Golbat, Pidgeot, Venomoth and Aerodactyl (Lv66–69). Packs, all
   with Skyfall: **Lone Replica** (Aerodactyl 69), **Replica Pair** (Pidgeot

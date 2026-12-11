@@ -970,8 +970,8 @@ you are working on.
 - Cave walls (`assets/sprites/pixellab/walls/`, `CaveLook.wall`): 320×180
   paintings of Mt. Moon's, the Pewter Gym's, the Cerulean Gym's, the
   Underground Path's, the S.S. Anne's, the Vermilion Gym's, Diglett's Cave's, Rock Tunnel's, the Celadon Gym's, the Seafoam Islands' (cropped of PixelLab's black bars, stretched back to 180 px tall), the Viridian Gym's and the Battle Tower's far wall, drawn 2×,
-  mirrored every other copy, dimmed (`dim`); the code-drawn rock in front
-  stays (`near_rocks`, off in the gym).
+  mirrored every other copy, dimmed (`dim`); the code-drawn rock spikes (`near_rocks`) are only
+  drawn in front of an unpainted wall.
 - `assets/sprites/pokemon_icons/` holds reference icons. Species without a
   Pixellab sheet use their icon as a still placeholder sprite
   (`Species.icon`; mirrored to face right) until they get one.

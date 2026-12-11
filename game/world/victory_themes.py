@@ -139,7 +139,8 @@ VICTORY_CHASM = Theme(
     group_sizes=((1, 35), (2, 45), (3, 20)),
     art="cave",
     cave=CaveLook(sky_top=(70, 110, 170), sky_bottom=(186, 208, 232), far_rock=(118, 128, 150),
-                  near_rock=(92, 100, 122), glow=((150, 120, 210), (230, 210, 255))),
+                  near_rock=(92, 100, 122), glow=((150, 120, 210), (230, 210, 255)),
+                  wall="victory_chasm.png", dim=35),
     doorway="doorway_cave",
     decor="mt_moon",
 )

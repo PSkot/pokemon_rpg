@@ -647,7 +647,7 @@ def backgrounds(level: Level) -> list[tuple[pygame.Surface, float]]:
             x, y = rng.randrange(far_w), rng.randint(100, 280)
             pygame.draw.circle(far, look.glow[0], (x, y), 3)
             far.set_at((x, y), look.glow[1])
-    for x in range(0, near_w if look.near_rocks else 0, 40):
+    for x in range(0, near_w if look.near_rocks and not look.wall else 0, 40):  # (a painting has its own depth)
         w = rng.randint(24, 44)
         pygame.draw.polygon(near, look.near_rock, [(x, h), (x + w, h), (x + w // 2, h - rng.randint(90, 190))])
         pygame.draw.polygon(near, look.near_rock, [(x, 0), (x + w, 0), (x + w // 2, rng.randint(40, 110))])

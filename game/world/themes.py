@@ -59,7 +59,7 @@ class CaveLook:
     # drawn 2×, mirrored every other time so it joins up), dimmed by `dim`.
     wall: str = ""
     dim: int = 90
-    near_rocks: bool = True  # rock drawn in front of the far wall (not in halls)
+    near_rocks: bool = True  # rock drawn in front of an unpainted far wall (not in halls)
     # A built tunnel's far wall instead of rock: courses of wall tiles, and a
     # lamp (in `glow`'s colours) every `lamps` px (the Underground Path).
     lamps: int = 0
