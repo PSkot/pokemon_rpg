@@ -137,7 +137,7 @@ class BagScreen:
             self.choice = min(self.choice, max(0, len(entries) - 1))
             return
         if POCKETS[self.pocket] == "Key items" and item == RIBBON:
-            if quests.active_limit(self.game) >= MAX_PARTY:
+            if quests.earned_limit(self.game) >= MAX_PARTY:
                 self.message = "Your team can't grow any bigger."
                 return
             self.message = quests.use_ribbon(self.game)

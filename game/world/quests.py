@@ -67,7 +67,13 @@ def is_done(game, key: str) -> bool:
 
 def active_limit(game) -> int:
     """The party's size, all of whom fight: `Game.slots` (1, and one more
-    for each Teamwork Ribbon used)."""
+    for each Teamwork Ribbon used); all MAX_PARTY with dev mode's Open all
+    (off again, the next map sends the extras back to the reserve)."""
+    return MAX_PARTY if DEV.open_doors else earned_limit(game)
+
+
+def earned_limit(game) -> int:
+    """The party's size the Teamwork Ribbons have earned (dev mode aside)."""
     return min(MAX_PARTY, game.slots)
 
 
@@ -90,7 +96,7 @@ def use_ribbon(game) -> str:
     Returns what to say."""
     game.bag.key_items.remove(RIBBON)
     game.slots += 1
-    n = active_limit(game)
+    n = earned_limit(game)
     words = {2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}.get(n, str(n))
     text = f"{words} Pokémon can now fight at your side!"
     if game.reserve:

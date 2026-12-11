@@ -221,6 +221,26 @@ def check_items() -> int:
         assert len(g.party) == quests.active_limit(g) and g.reserve[-1].level == 37
     except Exception:
         fail("Add Pokémon")
+    try:  # dev mode's Open all: all four party places; off again, the next map trims the party back
+        from game.dev import DEV
+        from game.world import quests
+        from game.world.progress import MAX_PARTY
+        g = new_game()
+        assert quests.active_limit(g) == g.slots < MAX_PARTY
+        DEV.enabled = DEV.open_all = True
+        assert quests.active_limit(g) == MAX_PARTY and quests.earned_limit(g) == g.slots
+        from game.mechanics.pokemon import Monster
+        for _ in range(MAX_PARTY - len(g.party)):
+            assert g.add_member(Monster.create("pidgey", 10), quests.active_limit(g)) == "party"
+        assert len(g.party) == MAX_PARTY
+        DEV.enabled = DEV.open_all = False
+        quests.fit_party(g)
+        assert len(g.party) <= g.slots
+        n += 1
+    except Exception:
+        fail("Open all: party places")
+    finally:
+        DEV.enabled = DEV.open_all = False
     return n
 
 

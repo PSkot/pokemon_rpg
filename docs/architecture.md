@@ -768,7 +768,7 @@ you are working on.
   `DEV.xp_multiplier` in `_give_xp`), god mode (`DEV.god_mode`: the party
   takes no damage, every hit knocks an enemy out), skip packs, open all
   (`DEV.open_doors`: `quests.open_for` lets every doorway and gym in, Cut's
-  trees part), an item maker (`scenes/dev_menu.ItemMaker`: any gear with
+  trees part, and `quests.active_limit` opens all four party places), an item maker (`scenes/dev_menu.ItemMaker`: any gear with
   chosen rarity/level/affixes and random/min/max values, or "Random gear":
   any droppable piece, or one slot's, rolled at a chosen rarity and level;
   medicine; key items), Add Pokémon (`dev_menu.PokemonMaker`: any species at a
