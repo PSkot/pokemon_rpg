@@ -257,6 +257,42 @@ def check_victory_road() -> int:
         scene.t = 1.0
         check.frame(scene)
         n += 1
+        # The Gallery's far ladder goes up to the Thornwood Hollow: walls of thorns block the way until
+        # Cut (Up), grow back after a while, and sting (never knocking one out) whoever is in them then.
+        from game.scenes import thorns as T
+        from game.world.player import Controls
+        from game.world import hms
+        from game.world.quest_data import QUESTS
+        assert cave.rooms[1].stairs[-1].to == "3f"
+        inst.index = 2
+        scene = OverworldScene(inst, g, arrive="2f")
+        assert scene.thorns and len(scene.thorns.walls) >= 3, "the Thornwood Hollow's thorn walls"
+        packs = [w for w in scene.wild if w.clones]
+        battle = scene._battle(packs[-1], g.party, packs[-1].encounter, "Replica Pack", 0, boss=True)
+        assert all(e.monster.clone == "thorns" for e in battle.enemies), "Thorn Cage replicas"
+        wall = scene.thorns.walls[0]
+        scene.place_player(wall.rect.left - 40)
+        for _ in range(60):  # (walking into it: held back)
+            scene.player.update(check.DT, Controls(right=True), scene.level)
+        assert scene.player.x < wall.rect.left and scene.thorns.wall_at(scene.player) is wall, "a wall holds back"
+        scene.interact()
+        assert wall.state == "grown", "Cut needs HM01"
+        g.bag.key_items.append(T.CUT_ITEM)
+        g.quests[hms.CUT_BADGE] = len(QUESTS[hms.CUT_BADGE].steps)
+        scene.interact()
+        assert wall.state == "cut", "cut down"
+        for _ in range(30):
+            scene.player.update(check.DT, Controls(right=True), scene.level)
+        assert scene.player.x > wall.rect.right, "through a cut wall"
+        scene.place_player(wall.x)
+        for m in g.party:
+            m.hp = 2
+        for _ in range(round((T.REGROW + T.CREEP + 0.5) / check.DT)):
+            scene.thorns.update(check.DT, scene.player, g.party)
+        assert wall.state == "grown" and not wall.rect.colliderect(T.hitbox(scene.player)), "grown back, pushed out"
+        assert all(m.hp == 1 for m in g.party), "stung, never knocked out"
+        check.frame(scene)
+        n += 1
     except Exception:
         check.fail("victory_road")
     return n

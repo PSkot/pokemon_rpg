@@ -193,6 +193,26 @@ def _vine(s, x, y, rng, p):
     s.set_at((x, y + h + 1), rng.choice(((240, 110, 150), (200, 120, 240), (250, 220, 90))))
 
 
+def _thorn_vine(s, x, y, rng, p):
+    """A thorny vine hanging from the ceiling, a violet bud at its tip (Victory Road's Thornwood Hollow)."""
+    h, cx = rng.randint(8, 18), x
+    for dy in range(h):
+        cx += rng.choice((-1, 0, 0, 1)) if dy > 2 else 0
+        s.set_at((cx, y + dy), (46, 88, 44) if dy % 5 else (70, 120, 58))
+        if dy % 4 == 2:  # a thorn
+            s.set_at((cx + (1 if dy % 8 == 2 else -1), y + dy), (150, 140, 96))
+    s.set_at((cx, y + h), (190, 120, 240))
+    s.set_at((cx, y + h + 1), (140, 80, 200))
+
+
+def _sprout(s, x, y, rng, p):
+    """A thorny shoot pushing up through the rock, budding violet (the Thornwood Hollow)."""
+    h = rng.randint(3, 7)
+    pygame.draw.line(s, (52, 96, 48), (x, y), (x + rng.choice((-1, 1)), y - h))
+    s.set_at((x - 1, y - h // 2), (150, 140, 96))
+    s.set_at((x, y - h - 1), (180, 110, 230))
+
+
 def _icicle(s, x, y, rng, p):
     """An icicle hanging from an icy ceiling whose underside is at `y` (the Seafoam Islands)."""
     h = rng.randint(5, 12)
@@ -219,7 +239,7 @@ def _lamp(s, x, y, rng, p):
 CEILING_DECOR = {"pewter_gym": _stalactite, "mt_moon": _stalactite, "underground": _lamp, "ss_anne": _lamp,
                  "vermilion_gym": _lamp, "digletts_cave": _root,
                  "tower_1": _lamp, "tower_2": _lamp, "tower_3": _lamp, "tower_4": _lamp, "tower_5": _lamp,
-                 "celadon_gym": _vine, "seafoam": _icicle}  # theme -> what hangs
+                 "celadon_gym": _vine, "seafoam": _icicle, "victory_thorns": _thorn_vine}  # theme -> what hangs
 
 DECOR = {  # theme -> [(chance per ground tile, draw)] (code-drawn themes; the meadow's come from its tileset)
     "pewter_gym": [(0.12, _rock)],
@@ -233,6 +253,7 @@ DECOR = {  # theme -> [(chance per ground tile, draw)] (code-drawn themes; the m
     "sea": [(0.10, _rock), (0.06, _shell)],
     "route_21": [(1.0, _tuft)],
     "seafoam": [(0.08, _ice), (0.05, _rock)],
+    "victory_thorns": [(0.10, _sprout), (0.05, _rock)],
     "celadon_gym": [(0.10, _flower)],  # (flowers in the moss)  # (the Battle Tower's polished floors)
 }
 

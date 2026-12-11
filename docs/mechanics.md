@@ -2071,6 +2071,18 @@ either side. A rock that lands on the player takes **6%** of each party
 member's max HP (leaving at least 1 HP; none in god mode) and shakes the
 screen.
 
+### Thorn walls
+
+Victory Road's Thornwood Hollow (`scenes/thorns.py`): 4 walls of thorny
+vines, 2 tiles wide, run from the floor to the ceiling across the room
+(spread between its start and the boss, at least 4 tiles from a stair,
+pack or Poké Ball). Up beside one cuts it down with Cut (HM01 in the bag
+and the Cascade Badge; the first Cut-capable member of the party does it).
+A cut wall grows back after **8 s**, creeping back for **1 s**: whoever is
+in it then is stung once, **4%** of each party member's max HP (leaving at
+least 1 HP; none in god mode), and pushed out to the nearer side as it
+closes.
+
 ### Who can use an HM
 
 By type (`clones.HM_TYPES`; Cut also Charmander, Charmeleon, Charizard,

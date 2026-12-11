@@ -722,6 +722,8 @@ TOWNS = {t.key: t for t in [
            "hollow is pitch dark. Bring an Electric or Psychic Pokémon!",
            "Past the dark, the caves are crumbling. Rocks fall from the ceiling: keep moving! And bring a Fighting, "
            "Rock or Ground Pokémon. Strength holds up against an avalanche.",
+           "Deeper still, thorns have overgrown the road. Cut them down, and go, quick: they grow back! A Grass "
+           "or Bug Pokémon cuts free of their thorns.",
        )), Folk("league_alakazam", "Alakazam", "alakazam", 37, (
            "...Do you feel it? A mind, deep beyond the road. Vast. Cold. Angry.",
            "...It was not born. It was made. The copies in the caves are only its echo.",

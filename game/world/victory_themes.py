@@ -63,3 +63,30 @@ VICTORY_ROCKFALL = Theme(
     cave=replace(DIGLETTS_CAVE.cave, sky_top=(40, 28, 18), sky_bottom=(96, 70, 46), wall="victory_rockfall.png", dim=20),
     doorway="doorway_cave",    decor="digletts_cave",
 )
+
+# Victory Road's Thornwood Hollow (the Cut room): a cave the replicas'
+# thorns have overgrown, dank moss-green rock under hanging thorny vines
+# budding violet; walls of thorns bar the way (scenes/thorns.py).
+VICTORY_THORNS = Theme(
+    "victory_thorns", "Thornwood Hollow",
+    Palette(fill=(62, 74, 50), fill_dark=(40, 50, 34), fill_light=(88, 104, 68),
+            top=(96, 120, 64), top_dark=(70, 90, 46), top_light=(130, 158, 88),
+            platform=(80, 92, 58), platform_dark=(52, 62, 38), platform_light=(112, 128, 80)),
+    pool=(
+        PoolEntry("venomoth", 25, (64, 67)),
+        PoolEntry("parasect", 20, (64, 67)),
+        PoolEntry("gloom", 20, (64, 66)),
+        PoolEntry("weepinbell", 20, (64, 66)),
+        PoolEntry("golbat", 15, (64, 67)),
+    ),
+    backdrop=replace(DIGLETTS_CAVE.backdrop, sky_top=(20, 30, 20), sky_bottom=(58, 76, 48),
+                     hills=((60, 76, 48), (52, 66, 42)), field_far=(96, 118, 70), field_near=(80, 100, 58),
+                     stripe=(88, 108, 64), shadow=(48, 60, 36)),
+    group_sizes=((1, 35), (2, 45), (3, 20)),
+    ceiling=True,
+    art="cave",
+    cave=CaveLook(sky_top=(14, 22, 16), sky_bottom=(40, 56, 36), far_rock=(30, 42, 28), near_rock=(44, 58, 38),
+                  glow=((130, 80, 180), (210, 160, 255))),
+    doorway="doorway_cave",
+    decor="victory_thorns",
+)

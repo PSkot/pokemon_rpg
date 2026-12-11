@@ -1072,7 +1072,20 @@ five.
   answerer): the boss pack 85–100% with every Avalanche answered; with 60%
   answered, 35–100%: it leans on the team (Water walks it; Electric moves
   don't touch its Ground types), the room's step up from the Hollow.
-- **For now** the Gallery's far doorway comes back out at the gate (as the
+  Its far ladder goes up to:
+- **The Thornwood Hollow** (room "3f", Cut; theme `VICTORY_THORNS`: a
+  moss-green cave the replicas' thorns have overgrown, thorny vines
+  budding violet; `Room.puzzle` "thorns": walls of thorns bar the way, Cut
+  them down and go before they grow back, see `mechanics.md`, *Thorn
+  walls*): wild Venomoth, Parasect, Gloom, Weepinbell and Golbat
+  (Lv64–67). Packs, all with Thorn Cage: **Lone Replica** (Vileplume 67),
+  **Replica Pair** (Victreebel 67, Parasect 67), **Bramble Trio** (Tangela
+  66, Exeggutor 66, Venomoth 66); a giant **Replica Venusaur 69** with
+  Exeggutor 67 and Victreebel 67 guards the way on (a fancy chest).
+- **Balance** (as above, at Lv68/67/67 with a Grass or Bug answerer): the
+  boss pack 85–97% with every Thorn Cage answered, 47–90% with 60%
+  answered, 0–42% with none (Fire walks it; an all-Grass team struggles).
+- **For now** the Hollow's far doorway comes back out at the gate (as the
   Seafoam Islands' does); the rooms after it come next.
 
 ### Ancient Pokémon

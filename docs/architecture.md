@@ -588,7 +588,11 @@ you are working on.
   (`Room.puzzle` "rockfall") has `scenes/rockfall.RockfallCave`
   (`OverworldScene.rockfall`: drawn behind everyone, `draw_back`, and over
   them through `MapScene.draw_front`; its shake scrolls the canvas in
-  `OverworldScene.draw`).
+  `OverworldScene.draw`). The Cut room (`Room.puzzle` "thorns") has
+  `scenes/thorns.ThornWalls` (`OverworldScene.thorns`: walls of thorns
+  carved into the grid as solid columns after the tiles are drawn, like
+  the gyms' barriers; Up beside one cuts it, `uncarve`, and it carves
+  itself back in when it regrows).
 - The sea routes (`world/sea_routes.py`, joining `ROUTES` from the end of
   instance.py like the Battle Tower): Route 19, Route 20 (theme
   `ROUTE_20`, Route 20 stop → town "seafoam") and the Seafoam Islands

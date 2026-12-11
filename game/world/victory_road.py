@@ -10,16 +10,16 @@ rooms brings in one replica special, its room shaped by the HM that
 answers it (the dark for Flash, ...); later rooms mix them, and the last
 has all five.
 
-Built so far: the Lightless Hollow (Flash's Blackout) and the Rockfall
-Gallery (Strength's Avalanche). Until the rest is built, the last one's
+Built so far: the Lightless Hollow (Flash's Blackout), the Rockfall
+Gallery (Strength's Avalanche) and the Thornwood Hollow (Cut's Thorn Cage). Until the rest is built, the last one's
 far doorway comes back out at the gate (as the Seafoam Islands' does).
 """
 
 from ..mechanics.loot import MID_BOSS
 from .instance import ROUTES, Room, Route, Stair, Trainer
-from .victory_themes import ROUTE_23, VICTORY_DARK, VICTORY_ROCKFALL
+from .victory_themes import ROUTE_23, VICTORY_DARK, VICTORY_ROCKFALL, VICTORY_THORNS
 
-BLACKOUT, AVALANCHE = "blackout", "avalanche"
+BLACKOUT, AVALANCHE, THORNS = "blackout", "avalanche", "thorns"
 
 ROUTES.update({r.key: r for r in [
     # Route 23, west of Viridian City then north (Red/Blue's badge checks:
@@ -35,7 +35,7 @@ ROUTES.update({r.key: r for r in [
           )),
     # Victory Road, from the Pokémon League Gate. Its rooms bring in the
     # replicas' specials one at a time.
-    Route("victory_road", "Victory Road", VICTORY_DARK, maps=2, towns=("league_gate", "league_gate"),
+    Route("victory_road", "Victory Road", VICTORY_DARK, maps=3, towns=("league_gate", "league_gate"),
           boss_loot=MID_BOSS, needs=("victory_road", "done"),
           blocked="Machamp: OSS! Victory Road is closed to those without all eight badges.",
           rooms=(
@@ -48,10 +48,17 @@ ROUTES.update({r.key: r for r in [
               # 2F, the Rockfall Gallery (Strength): a crumbling cavern, rocks breaking off the ceiling
               # (`puzzle` "rockfall", scenes/rockfall.py). A lone replica, a pair, a trio, then a giant
               # Replica Machamp's pack. All of them unleash Avalanche.
-              Room("2f", "Rockfall Gallery", 120, (Stair("down", "1f", 0), Stair("out", "league_gate", 1)),
+              Room("2f", "Rockfall Gallery", 120, (Stair("down", "1f", 0), Stair("up", "3f", 1)),
                    boss_group=(("machamp", 68), ("golem", 66), ("primeape", 66)), boss_scale=2,
                    boss_clones=(AVALANCHE, AVALANCHE, AVALANCHE), trainer="Replica Pack",
                    boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_ROCKFALL, puzzle="rockfall"),
+              # 3F, the Thornwood Hollow (Cut): walls of thorns bar the way; Cut them down, but they
+              # grow back (`puzzle` "thorns", scenes/thorns.py). A lone replica, a pair, a trio, then a
+              # giant Replica Venusaur's pack. All of them unleash Thorn Cage.
+              Room("3f", "Thornwood Hollow", 120, (Stair("down", "2f", 0), Stair("out", "league_gate", 1)),
+                   boss_group=(("venusaur", 69), ("exeggutor", 67), ("victreebel", 67)), boss_scale=2,
+                   boss_clones=(THORNS, THORNS, THORNS), trainer="Replica Pack",
+                   boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_THORNS, puzzle="thorns"),
           ),
           trainers=(  # (`map`: the room's place in `rooms`)
               Trainer("victory_1f_1", "Lone Replica", (("electrode", 65),), 0, 0, clones=(BLACKOUT,)),
@@ -62,5 +69,10 @@ ROUTES.update({r.key: r for r in [
                       clones=(AVALANCHE, AVALANCHE)),
               Trainer("victory_2f_3", "Rubble Trio", (("graveler", 65), ("machoke", 65), ("primeape", 65)), 1, 0,
                       clones=(AVALANCHE, AVALANCHE, AVALANCHE)),
+              Trainer("victory_3f_1", "Lone Replica", (("vileplume", 67),), 2, 0, clones=(THORNS,)),
+              Trainer("victory_3f_2", "Replica Pair", (("victreebel", 67), ("parasect", 67)), 2, 0,
+                      clones=(THORNS, THORNS)),
+              Trainer("victory_3f_3", "Bramble Trio", (("tangela", 66), ("exeggutor", 66), ("venomoth", 66)), 2, 0,
+                      clones=(THORNS, THORNS, THORNS)),
           )),
 ]})

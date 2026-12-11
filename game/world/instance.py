@@ -121,7 +121,7 @@ class Room:
     # Who's there to talk to (as townsfolk: quests.talk): (how far along
     # the room, as `Stair.at`; who), on flat ground.
     folk: tuple[tuple[float, Folk], ...] = ()
-    puzzle: str = ""  # "spinners:<layout>": the Rocket Hideout's spinner floors (world/spinners.py); "rockfall" (scenes/rockfall.py)
+    puzzle: str = ""  # "spinners:<layout>": the Rocket Hideout's spinner floors (world/spinners.py); "rockfall" (scenes/rockfall.py); "thorns" (scenes/thorns.py)
     # A painted wall (walls/<wall>) and battle backdrop (backdrops/<wall>) of
     # its own, instead of its dungeon's (Silph Co.'s President's office).
     wall: str = ""

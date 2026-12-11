@@ -24,7 +24,7 @@ from ..engine.scene import Transition
 from ..mechanics.items import ITEMS, Gear
 from ..mechanics.loot import BOSS_GEAR, TRAINER_GEAR, ball_loot, boss_loot, chest_loot, dress, wild_loot
 from ..mechanics.pokemon import SPECIES, Monster, animations
-from ..world import fossils, mansion, tower
+from ..world import fossils, hms, mansion, tower
 from ..world.instance import Instance, Stair, rival_species
 from ..world.level import SOLID, TILE, Spawn, extra_member
 from ..world.player import FOOT_SINK, Controls
@@ -46,6 +46,7 @@ from .boulders import STRENGTH, BoulderField
 from .spores import SporeGarden
 from . import victory_fx
 from .rockfall import RockfallCave
+from .thorns import CUT_ITEM, ThornWalls
 from .map_scene import MapScene  # noqa: F401  (re-exported: town.py, mart.py, ...)
 from .map_things import (HELP, SKATE_HELP, CONFIRM_KEYS, BACK_KEYS, WOOD, OUTLINE, TRACKED, EXTRA_FOE_CHANCE, LADDER_SEGMENT, GROUP_OVERLAP, BACK_ROW_SHADE, GROUP_JITTER, MIN_SQUEEZE, GROUP_REACH, FOLK_REACH, EVOLVE_COLOR, QUEST_MARK, EVOLVE_MARK, HAND_IN_MARK, quest_mark, door_label, draw_prompt, WildPokemon, _ghostly, _shaded, Chest, _flash_hole, _darkness, cut_light, Ball, Doorway, Ladder)  # noqa: F401  (re-exported)
 
@@ -180,6 +181,10 @@ class OverworldScene(MapScene):
         # Victory Road's Rockfall Gallery: rocks breaking off the ceiling.
         self.rockfall = (RockfallCave(level, random.Random(instance.seed))
                          if room and room.puzzle == "rockfall" else None)
+        # ... and its Thornwood Hollow: walls of thorns to Cut (they grow back).
+        self.thorns = (ThornWalls(level, [thing.x for _, thing in self.stairs] + [w.x for w in self.wild]
+                                  + [c.x for c in self.chests] + [b.x for b in self.balls])
+                       if room and room.puzzle == "thorns" else None)
         self.fighting: tuple[WildPokemon, BattleScene] | None = None
         self.battle_event = quests.Event()  # quests started by the last battle's drops
         if str(instance.index) in instance.rooms:  # back in a room left earlier this trip
@@ -307,7 +312,10 @@ class OverworldScene(MapScene):
         statue = self.house.statue_at(self.player.x) if self.house else None
         journal = self.house.journal_at(self.player.x) if self.house else None
         machine = self.quiz.machine_at(self.player.x) if self.quiz else None
-        if machine is not None:
+        thorns = self.thorns.wall_at(self.player) if self.thorns else None
+        if thorns:
+            self.thorns.cut(thorns, CUT_ITEM in self.bag.key_items and hms.can_cut(self.game), self.party)
+        elif machine is not None:
             self._ask(machine)
         elif self.dig_site and self.dig_site.at(self.player.x):
             self._dig()
@@ -340,6 +348,9 @@ class OverworldScene(MapScene):
             self._take(at[0])
 
     def prompt(self) -> tuple[float, float] | None:
+        thorns = self.thorns.wall_at(self.player) if self.thorns else None
+        if thorns:
+            return thorns.x, self.player.feet_y - 44
         if self.dig_site and self.dig_site.at(self.player.x):
             return self.dig_site.x, self.dig_site.ground - 44
         machine = self.quiz.machine_at(self.player.x) if self.quiz else None
@@ -572,6 +583,8 @@ class OverworldScene(MapScene):
         if self.rockfall:
             self.rockfall.update(dt, self.player, self.party, pace=(self.player.x - before) / dt if dt else 0.0,
                                  pulsed=bool(self.aura) and self.aura.crossed(self.t - dt, self.t))
+        if self.thorns:
+            self.thorns.update(dt, self.player, self.party)
         if self.boulders:
             keys = touch.pressed()
             pressing = (1 if keys[pygame.K_RIGHT] else 0) - (1 if keys[pygame.K_LEFT] else 0)
@@ -706,6 +719,8 @@ class OverworldScene(MapScene):
             self.rockfall.draw_back(layer, self.t, self.camera)
         if self.quiz:
             self.quiz.draw(layer, self.t)
+        if self.thorns:
+            self.thorns.draw(layer, self.t)
         if self.boulders:
             self.boulders.draw(layer)
         for chest in self.chests:
@@ -724,6 +739,10 @@ class OverworldScene(MapScene):
     def draw_front(self, layer: pygame.Surface) -> None:
         if self.rockfall:  # (falling rocks, over everyone)
             self.rockfall.draw_front(layer)
+        if self.thorns and self.thorns.flash:  # (stung: a red flash)
+            tint = pygame.Surface(layer.get_size(), pygame.SRCALPHA)
+            tint.fill((200, 30, 60, round(160 * self.thorns.flash)))
+            layer.blit(tint, (0, 0))
 
     def draw(self, canvas: pygame.Surface) -> None:
         super().draw(canvas)
@@ -749,6 +768,8 @@ class OverworldScene(MapScene):
             ui.text(window, self.spores.toast, (320, 300), ui.WHITE, size=24, align="center")
         if self.rockfall and self.rockfall.toast_t:  # a falling rock hit the team
             ui.text(window, self.rockfall.toast, (320, 300), ui.WHITE, size=24, align="center")
+        if self.thorns and self.thorns.toast_t:  # Cut, or the thorns growing back
+            ui.text(window, self.thorns.toast, (320, 300), ui.WHITE, size=24, align="center")
         if self.dojo and self.dojo.toast_t:  # an invisible wall bumped, or a puff of gas
             ui.text(window, self.dojo.toast, (320, 300), ui.WHITE, size=24, align="center")
         if self.boulders and self.boulders.toast_t:  # Strength
