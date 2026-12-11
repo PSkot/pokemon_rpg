@@ -34,7 +34,8 @@ CAGE = (90, 60, 40)
 LIT = (255, 236, 140)
 WRONG = (240, 80, 80)
 SLASH = (240, 250, 255)
-READY_TIME = 1.2
+READY_TIME = 1.6
+LUNGE_TIME = 0.16
 SLASH_TIME = 0.18
 FALL_TIME = 0.45
 RESULT_TIME = 1.3
@@ -61,6 +62,7 @@ class Vine:
         self.state = ""               # "" (waiting/growing), "cut" or "caught"
         self.timer = 0.0              # s since cut (falling away)
         self.phase = random.uniform(0, 6)
+        self.base = 0.0               # a cut piece: where along the vine it starts (0: the edge)
 
 
 class ThornCage:
@@ -77,7 +79,9 @@ class ThornCage:
         self.next_at = READY_TIME     # s the next vine may start
         self.time = 0.0
         self.whiff = 0.0              # s left of a whiff (no cutting)
-        self.slashes: list[list] = []  # [side, s left]
+        self.slashes: list[list] = []  # [side, where (x, y), s left]
+        self.lunge = ["", 0.0]         # the side it last cut towards, s left of the lunge
+        self.missed_side = ""          # the side of the last whiff
         self.facing = 1
         self.hurt = 0.0               # s left of the red flash when a vine reaches it
         w = 640                       # brambles round the edges of the field
@@ -94,10 +98,15 @@ class ThornCage:
 
     @property
     def cut(self) -> int:
-        return sum(1 for v in self.vines if v.state == "cut")
+        return sum(1 for v in self.vines if v.state == "cut" and not v.base)
 
     def _growing(self, side: str) -> Vine | None:
         return next((v for v in self.vines if v.side == side and not v.state), None)
+
+    def _tip(self, v: Vine) -> tuple[float, float]:
+        ex, ey = _edge(v.side, (640, self.field_h))
+        tx, ty = _target(v.side)
+        return ex + (tx - ex) * v.grown, ey + (ty - ey) * v.grown
 
     def _goto(self, phase: str) -> None:
         self.phase, self.t = phase, 0.0
@@ -108,13 +117,18 @@ class ThornCage:
         if side in ("left", "right"):
             self.facing = 1 if side == "right" else -1
         vine = self._growing(side)
-        if vine is None:
-            self.whiff = clones.WHIFF_TIME
+        if vine is None or vine.grown < 0.04:  # (nothing there yet)
+            self.whiff, self.missed_side = clones.WHIFF_TIME, side
             return
-        self.slashes.append([side, SLASH_TIME])
+        self.slashes.append([side, self._tip(vine), SLASH_TIME])
+        self.lunge = [side, LUNGE_TIME]
         vine.cuts -= 1
-        if vine.cuts:
-            vine.grown = max(0.0, vine.grown - 0.12)  # (a thick one: knocked back, thinner now)
+        if vine.cuts:  # a thick one: its tip chopped off (falling away), the rest knocked back
+            piece = Vine(side, vine.start, False)
+            piece.state, piece.grown, piece.phase = "cut", vine.grown, vine.phase
+            vine.grown = max(0.0, vine.grown - clones.THICK_KNOCK)
+            piece.base = max(0.01, vine.grown)
+            self.vines.append(piece)
         else:
             vine.state = "cut"
 
@@ -137,8 +151,9 @@ class ThornCage:
         self.whiff = max(0.0, self.whiff - dt)
         self.hurt = max(0.0, self.hurt - dt)
         for s in self.slashes:
-            s[1] -= dt
-        self.slashes = [s for s in self.slashes if s[1] > 0]
+            s[2] -= dt
+        self.slashes = [s for s in self.slashes if s[2] > 0]
+        self.lunge[1] = max(0.0, self.lunge[1] - dt)
         for v in self.vines:
             if v.state == "cut":
                 v.timer += dt
@@ -153,7 +168,9 @@ class ThornCage:
         free = [s for s in SIDES if self._growing(s) is None]
         if self.pending and self.time >= self.next_at and free:
             self.vines.append(Vine(random.choice(free), self.time, self.pending.pop()))
-            self.next_at = self.time + random.uniform(*clones.VINE_GAP)
+            gap = random.uniform(*clones.VINE_GAP)
+            # (the first few come one at a time, to show how it goes)
+            self.next_at = self.time + (gap + 0.9 if len(self.vines) <= clones.EASY_VINES else gap)
         for v in self.vines:
             if v.state:
                 continue
@@ -181,15 +198,15 @@ class ThornCage:
         return 1.0
 
     def _points(self, v: Vine, size) -> list[tuple[float, float]]:
-        """The vine from its edge to its tip, wiggling."""
+        """The vine from its edge (or a cut piece's base) to its tip, wiggling."""
         ex, ey = _edge(v.side, size)
         tx, ty = _target(v.side)
         tip = v.grown
-        n = 18
+        n = max(4, round(18 * (tip - v.base) / max(tip, 0.01)))
         dx, dy = STEP[v.side]
         points = []
         for k in range(n + 1):
-            f = k / n * tip
+            f = v.base + k / n * (tip - v.base)
             x, y = ex + (tx - ex) * f, ey + (ty - ey) * f
             wiggle = math.sin(f * 14 + v.phase + self.time * 2) * 5 * (1 - f * 0.6)
             points.append((x - dy * wiggle, y + dx * wiggle))
@@ -219,22 +236,27 @@ class ThornCage:
         body = frame.copy()
         if self.whiff:
             body.fill((255, 120, 120, 255), special_flags=pygame.BLEND_RGBA_MULT)
-        layer.blit(body, anim.place(i, CENTER[0], FEET_Y, self.facing < 0))
-        for side, left in self.slashes:  # each cut: a white arc where the blade went through
+        side, left = self.lunge  # it lunges towards the side it cuts
+        reach = math.sin(math.pi * left / LUNGE_TIME) * 10 if left else 0.0
+        lx, ly = STEP[side] if side else (0, 0)
+        layer.blit(body, anim.place(i, CENTER[0] + lx * reach, FEET_Y + ly * reach, self.facing < 0))
+        for side, (cx, cy), left in self.slashes:  # each cut: a white slash across the vine where it was cut
             dx, dy = STEP[side]
-            cx, cy = CENTER[0] + dx * 48, CENTER[1] + dy * 40
             f = 1 - left / SLASH_TIME
-            span = 20
-            a = (cx - dy * span + dx * 6 * f, cy - dx * span + dy * 6 * f)
-            b = (cx + dy * span - dx * 6 * f, cy + dx * span - dy * 6 * f)
-            pygame.draw.line(layer, SLASH + (round(255 * (1 - f)),), a, b, 3)
-        # The keys: an arrow on each side, lit while a vine comes from there.
-        for side in SIDES:
-            dx, dy = STEP[side]
-            at = (CENTER[0] + dx * 62, CENTER[1] + dy * 54)
-            growing = self._growing(side)
-            color = (WRONG if growing.grown > 0.7 else LIT) if growing else (70, 90, 70)
-            _arrow(layer, side, at, color + (255,), scale=1.2)
+            span = 16 + 8 * f
+            a = (cx - dy * span - dx * 8, cy - dx * span - dy * 8)
+            b = (cx + dy * span + dx * 8, cy + dx * span + dy * 8)
+            pygame.draw.line(layer, SLASH + (round(255 * (1 - f)),), a, b, 4)
+            pygame.draw.line(layer, (255, 255, 255, round(255 * (1 - f))), a, b, 1)
+        # Each vine's key, on its tip; a whiff's side, crossed out.
+        for v in self.vines:
+            if not v.state and v.grown > 0:
+                self._draw_badge(layer, v)
+        if self.whiff and self.missed_side:
+            dx, dy = STEP[self.missed_side]
+            x, y = CENTER[0] + dx * 62, CENTER[1] + dy * 56
+            for sx in (-1, 1):
+                pygame.draw.line(layer, WRONG + (255,), (x - 6, y - 6 * sx), (x + 6, y + 6 * sx), 3)
         for i in range(clones.MAX_MISSES + 1):  # misses left
             used = i >= clones.MAX_MISSES + 1 - self.misses
             pygame.draw.circle(layer, ((70, 80, 70) if used else LIT) + (255,), (w - 110 + i * 12, 40), 4)
@@ -287,6 +309,21 @@ class ThornCage:
         tx, ty = points[-1]
         pygame.draw.circle(layer, (170, 60, 90, 255), (round(tx), round(ty)), width // 2 + 2)  # its bud
 
+    def _draw_badge(self, layer: pygame.Surface, v: Vine) -> None:
+        """The arrow key that cuts `v`, riding on its tip (the side it comes
+        from): yellow, red once it's close; a dot per cut a thick one needs."""
+        tx, ty = self._tip(v)
+        x, y = (tx, ty - 18) if v.side in ("left", "right") else (tx + 22, ty)  # (beside the tip, off the vine)
+        close = v.grown > 0.7
+        color = WRONG if close else LIT
+        pulse = 1 + 0.12 * math.sin(self.time * (16 if close else 6))
+        pygame.draw.circle(layer, (20, 20, 30, 255), (round(x), round(y)), round(11 * pulse))
+        pygame.draw.circle(layer, color + (255,), (round(x), round(y)), round(11 * pulse), 2)
+        _arrow(layer, v.side, (round(x), round(y)), color + (255,), scale=1.1)
+        if v.cuts > 1:
+            for k in range(v.cuts):
+                pygame.draw.circle(layer, color + (255,), (round(x - 4 + k * 8), round(y + 16)), 2)
+
     def _draw_fallen(self, layer: pygame.Surface, v: Vine) -> None:
         """A cut vine: its pieces dropping and fading."""
         points = self._points(v, (layer.get_width(), self.field_h))
@@ -300,13 +337,16 @@ class ThornCage:
             pygame.draw.lines(layer, VINE + (alpha,), False, moved, 4)
 
     def draw_overlay(self, window: pygame.Surface) -> None:
+        hint = "Press the arrow on a vine (the side it comes from), or tap that side"
         if self.phase == "ready":
-            text, color = f"Cut the vines before they reach {self.name}! Arrows, or tap that side", LIT
+            text, color = f"Vines! Cut each before it reaches {self.name}", LIT
         elif self.phase == "play":
-            text, color = ("Whiff!", WRONG) if self.whiff else ("", LIT)
+            text, color = ("Nothing there!", WRONG) if self.whiff else (hint, ui.WHITE)
         else:
             text, color = ("Cut free!", LIT) if self.success else ("Caged!", WRONG)
         if text and self._fade > 0.3:
-            ui.text(window, text, (320, 14), color, size=24, align="center")
+            ui.text(window, text, (320, 14), color, size=24 if text != hint else 20, align="center")
+        if self.phase == "ready" and self._fade > 0.3:
+            ui.text(window, hint, (320, 40), ui.WHITE, size=20, align="center")
         if self.phase == "play":
             ui.text(window, f"{self.cut}/{self.count}", (640 - 120, 33), ui.WHITE, size=20, align="right")

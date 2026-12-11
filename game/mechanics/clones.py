@@ -194,11 +194,13 @@ def wave_speed(level: int) -> float:
 
 # Thorn Cage (Cut): thorny vines creep in from the four sides towards the
 # answerer; the player cuts each before it reaches it, with its side's
-# arrow key (or a tap or swipe on it). An arrow with no vine on that side
+# arrow key (or a tap on that side). An arrow with no vine on that side
 # is a whiff: the answerer can't cut for WHIFF_TIME. Thick vines take
 # THICK_CUTS cuts. A vine that reaches the answerer is a miss: MAX_MISSES
 # are allowed, one more fails ("Caged!").
-WHIFF_TIME = 0.35
+WHIFF_TIME = 0.25
+THICK_KNOCK = 0.3   # a thick vine's first cut knocks it back this share of the way
+EASY_VINES = 3      # the first few come one at a time (+0.9 s between)
 THICK_CUTS = 2
 VINE_GAP = (0.22, 0.6)   # s from one vine to the next (at random)
 
