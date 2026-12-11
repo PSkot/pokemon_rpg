@@ -601,7 +601,9 @@ you are working on.
   carves its gaps out of the level (bottomless columns: `surface` ROWS),
   moves wild groups out of their way and redraws the tiles; its ladder asks
   for Fly (`quests.can_fly`), and `OverworldScene.rider` shows the bird
-  while gliding.
+  while gliding. The mixed rooms join puzzles with "+" (`Room.puzzles`)
+  and darkness (`Theme.dark`); in the dark the thorn walls' buds glow
+  (`ThornWalls.draw_glow`, from `OverworldScene.draw_over_dark`).
 - The sea routes (`world/sea_routes.py`, joining `ROUTES` from the end of
   instance.py like the Battle Tower): Route 19, Route 20 (theme
   `ROUTE_20`, Route 20 stop → town "seafoam") and the Seafoam Islands

@@ -1119,8 +1119,23 @@ five.
 - **Balance** (sim, four Lv-matched teams): the boss falls 65–97% with
   every Skyfall answered, 37–72% with 60% answered, 2–67% with none, a
   step up from the Grotto.
-- **For now** the Chasm's far doorway comes back out at the gate (as the
-  Seafoam Islands' does); the mixed rooms after it come next.
+  Its far ladder goes up to:
+- **The Blackthorn Warren** (room "6f", the first mixed room, Flash and
+  Cut; theme `VICTORY_BLACKTHORN`: the Thornwood's thorns grown on into
+  the dark, pitch black, the walls' violet buds glowing beyond Flash's
+  light; `Room.puzzle` "thorns", see `mechanics.md`, *Thorn walls*): wild
+  Haunter, Venomoth, Parasect, Golbat and Gloom (Lv67–70). Packs mixing
+  Blackout and Thorn Cage: **Replica Pair** (Haunter 70 Blackout,
+  Vileplume 70 Thorn Cage), **Nightshade Trio** (Hypno 70 Blackout,
+  Parasect 70 Thorn Cage, Golbat 70 Blackout), **Briar Trio** (Tangela 70
+  Thorn Cage, Haunter 70 Blackout, Exeggutor 70 Thorn Cage); a giant
+  **Replica Gengar 73** (Blackout) with Victreebel 71 and Venomoth 71
+  (Thorn Cage) guards the way on (a fancy chest).
+- **Balance** (sim, four Lv-matched teams): the boss falls 85–92% with
+  every special answered, 40–75% with 60% answered, 2–47% with none; the
+  trios fall 10–37% with none answered.
+- **For now** the Warren's far doorway comes back out at the gate (as the
+  Seafoam Islands' does); the other mixed rooms come next.
 
 ### Ancient Pokémon
 

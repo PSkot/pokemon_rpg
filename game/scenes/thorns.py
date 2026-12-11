@@ -35,6 +35,7 @@ LEAF = (78, 132, 60)
 THORN = (196, 184, 128)
 BUD = (190, 120, 240)
 BUD_DARK = (120, 64, 176)
+BUDS = 10  # glowing buds per wall, in the dark
 
 
 def hitbox(player) -> pygame.Rect:
@@ -183,6 +184,24 @@ class ThornWalls:
                 _draw_thicket(layer, r, 0.08 + 0.1 * stir, t * (1 + 3 * stir), i)
         for x, y, _, _, life in self.leaves:
             layer.fill(LEAF + (round(255 * min(1.0, life * 2)),), (round(x), round(y), 2, 2))
+
+    def draw_glow(self, surface: pygame.Surface, camera: float, t: float) -> None:
+        """The walls' violet buds glowing on the screen (over a dark map: the
+        Blackthorn Warren), so a wall shows beyond Flash's light."""
+        for i, wall in enumerate(self.walls):
+            r = wall.rect.move(-round(camera), 0)
+            if r.right < 0 or r.left > surface.get_width():
+                continue
+            grown = (1.0 if wall.state == "grown" else 1 - max(0.0, wall.timer) / CREEP
+                     if wall.state == "creeping" else 0.1)
+            rng = random.Random(i * 131)
+            for k in range(BUDS):
+                end, sign = (r.bottom, -1) if k % 2 else (r.top, 1)
+                x = r.left + rng.uniform(0, r.w)
+                y = end + sign * rng.uniform(0, r.h / 2) * grown
+                pulse = 0.5 + 0.5 * math.sin(t * 2 + k * 1.7 + i)
+                pygame.draw.circle(surface, BUD + (round(40 + 50 * pulse),), (round(x), round(y)), 4)
+                pygame.draw.circle(surface, BUD + (round(140 + 100 * pulse),), (round(x), round(y)), 1 + round(pulse))
 
 
 def _draw_thicket(layer: pygame.Surface, r: pygame.Rect, grown: float, t: float, seed: int,

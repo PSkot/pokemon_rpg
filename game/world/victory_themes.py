@@ -145,3 +145,22 @@ VICTORY_CHASM = Theme(
     doorway="doorway_cave",
     decor="mt_moon",
 )
+
+# Victory Road's Blackthorn Warren (the first mixed room: Flash and Cut): the
+# Thornwood's thorns grown on into the dark, pitch black but for Flash's light
+# and the violet buds; walls of thorns to Cut (scenes/thorns.py).
+VICTORY_BLACKTHORN = replace(
+    VICTORY_THORNS, key="victory_blackthorn", name="Blackthorn Warren",
+    palette=Palette(fill=(44, 46, 48), fill_dark=(28, 30, 32), fill_light=(66, 70, 70),
+                    top=(70, 88, 62), top_dark=(50, 64, 44), top_light=(98, 120, 84),
+                    platform=(58, 62, 56), platform_dark=(36, 40, 36), platform_light=(84, 92, 78)),
+    pool=(
+        PoolEntry("haunter", 25, (67, 70)),
+        PoolEntry("venomoth", 20, (67, 70)),
+        PoolEntry("parasect", 20, (67, 70)),
+        PoolEntry("golbat", 20, (67, 70)),
+        PoolEntry("gloom", 15, (67, 69)),
+    ),
+    cave=replace(VICTORY_THORNS.cave, sky_top=(6, 8, 8), sky_bottom=(22, 28, 22), dim=55),
+    dark=True,
+)

@@ -2081,7 +2081,8 @@ and the Cascade Badge; the first Cut-capable member of the party does it).
 A cut wall grows back after **8 s**, creeping back for **1 s**: whoever is
 in it then is stung once, **4%** of each party member's max HP (leaving at
 least 1 HP; none in god mode), and pushed out to the nearer side as it
-closes.
+closes. The Blackthorn Warren has them too, in the dark: their violet buds
+glow beyond Flash's light.
 
 ### Undertow
 

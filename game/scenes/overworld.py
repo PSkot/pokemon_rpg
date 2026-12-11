@@ -66,7 +66,7 @@ class OverworldScene(MapScene):
         # Victory Road's Windswept Chasm: its gaps carved out first (the tiles
         # drawn again; wild groups in the way moved aside), gusts.
         self.chasm = None
-        if instance.room and instance.room.puzzle == "chasm":
+        if instance.room and "chasm" in instance.room.puzzles:
             self.chasm = WindChasm(level, [(c + 0.5) * TILE for c in level.stairs] + [x for x, _ in level.balls]
                                    + [x for x, _ in level.chests], random.Random(instance.seed))
             self.tiles = tileset.render(level)
@@ -189,14 +189,14 @@ class OverworldScene(MapScene):
         self.aura = victory_fx.PsychicAura() if victory_fx.has_aura(route.key) else None  # (Mewtwo, felt)
         # Victory Road's Rockfall Gallery: rocks breaking off the ceiling.
         self.rockfall = (RockfallCave(level, random.Random(instance.seed))
-                         if room and room.puzzle == "rockfall" else None)
+                         if room and "rockfall" in room.puzzles else None)
         # ... and its Thornwood Hollow: walls of thorns to Cut (they grow back).
         self.thorns = (ThornWalls(level, [thing.x for _, thing in self.stairs] + [w.x for w in self.wild]
                                   + [c.x for c in self.chests] + [b.x for b in self.balls])
-                       if room and room.puzzle == "thorns" else None)
+                       if room and "thorns" in room.puzzles else None)
         # ... and its Undertow Grotto: the water runs back, surges roll through.
         self.undertow = (UndertowGrotto(level, random.Random(instance.seed))
-                         if room and room.puzzle == "undertow" else None)
+                         if room and "undertow" in room.puzzles else None)
         self.fighting: tuple[WildPokemon, BattleScene] | None = None
         self.battle_event = quests.Event()  # quests started by the last battle's drops
         if str(instance.index) in instance.rooms:  # back in a room left earlier this trip
@@ -443,7 +443,7 @@ class OverworldScene(MapScene):
             index = next(i for i, room in enumerate(inst.route.rooms) if room.key == stair.to)
             to = inst.route.rooms[index]
             why = (hms.can_surf(self.game) if to.theme and to.theme.sea  # (a flooded room: Surf first)
-                   else quests.can_fly(self.game) if to.puzzle == "chasm" else "")  # (the chasm: Fly first)
+                   else quests.can_fly(self.game) if "chasm" in to.puzzles else "")  # (the chasm: Fly first)
             if why and not DEV.open_doors:
                 self.show(quest_ui.Dialogue([("", why)]))
                 return
@@ -795,11 +795,13 @@ class OverworldScene(MapScene):
             canvas.scroll(*self.rockfall.offset())
 
     def draw_over_dark(self, canvas: pygame.Surface) -> None:
-        if self.level.theme.dark and any(wild.clones for wild in self.wild):  # (replicas glow in the dark)
-            glows = pygame.Surface(settings.LOGICAL_SIZE, pygame.SRCALPHA)
+        if self.level.theme.dark and (self.thorns or any(wild.clones for wild in self.wild)):
+            glows = pygame.Surface(settings.LOGICAL_SIZE, pygame.SRCALPHA)  # (replicas and thorn buds glow)
             for wild in self.wild:
                 if wild.clones:
                     wild.draw_glow(glows, self.camera, self.t)
+            if self.thorns:
+                self.thorns.draw_glow(glows, self.camera, self.t)
             cut_light(glows, self.player.x - self.camera, self.player.feet_y - 14, self.t)
             canvas.blit(glows, (0, 0))
         if self.aura:

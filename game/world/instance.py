@@ -121,7 +121,10 @@ class Room:
     # Who's there to talk to (as townsfolk: quests.talk): (how far along
     # the room, as `Stair.at`; who), on flat ground.
     folk: tuple[tuple[float, Folk], ...] = ()
-    puzzle: str = ""  # "spinners:<layout>": the Rocket Hideout's spinner floors (world/spinners.py); "rockfall" (scenes/rockfall.py); "thorns" (scenes/thorns.py); "undertow" (scenes/undertow.py); "chasm" (scenes/chasm.py)
+    # "spinners:<layout>": the Rocket Hideout's spinner floors (world/spinners.py); "rockfall"
+    # (scenes/rockfall.py); "thorns" (scenes/thorns.py); "undertow" (scenes/undertow.py); "chasm"
+    # (scenes/chasm.py); several joined by "+" ("rockfall+undertow": Victory Road's mixed rooms).
+    puzzle: str = ""
     # A painted wall (walls/<wall>) and battle backdrop (backdrops/<wall>) of
     # its own, instead of its dungeon's (Silph Co.'s President's office).
     wall: str = ""
@@ -137,6 +140,11 @@ class Room:
     boss_loot: Rarities | None = None
     boss_clones: tuple[str, ...] = ()  # its boss group's replicas (as `Trainer.clones`)
     theme: Theme | None = None  # a look (and Pokémon) of its own, instead of its dungeon's (Victory Road)
+
+    @property
+    def puzzles(self) -> tuple[str, ...]:
+        """Its puzzles (`puzzle`, split at "+")."""
+        return tuple(self.puzzle.split("+")) if self.puzzle else ()
 
 
 @dataclass(frozen=True)

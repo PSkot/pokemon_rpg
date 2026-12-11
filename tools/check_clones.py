@@ -382,6 +382,25 @@ def check_victory_road() -> int:
         assert all(m.hp == 1 for m in g.party), "a fall never knocks one out"
         check.frame(scene)
         n += 1
+        # The Chasm's far ladder goes up to the Blackthorn Warren, the first mixed room: pitch dark, walls
+        # of thorns to Cut, its packs mixing Blackout and Thorn Cage.
+        assert cave.rooms[4].stairs[-1].to == "6f"
+        inst.index = 5
+        scene = OverworldScene(inst, g, arrive="5f")
+        assert scene.level.theme.dark and scene.thorns and scene.thorns.walls, "the Blackthorn Warren"
+        packs = [w for w in scene.wild if w.clones]
+        assert len(packs) == 4, "three packs and the boss's"
+        for pack in packs:
+            battle = scene._battle(pack, g.party, pack.encounter, "Replica Pack", 0, boss=pack is packs[-1])
+            assert {e.monster.clone for e in battle.enemies} == {"blackout", "thorns"}, "mixed packs"
+        wall = scene.thorns.walls[0]
+        scene.place_player(wall.rect.left - 40)
+        for _ in range(60):
+            scene.player.update(check.DT, Controls(right=True), scene.level)
+        scene.interact()
+        assert wall.state == "cut", "Cut in the dark"
+        check.frame(scene)
+        n += 1
     except Exception:
         check.fail("victory_road")
     return n
