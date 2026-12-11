@@ -1097,7 +1097,9 @@ five.
   Kingler 68), **Riptide Trio** (Seadra 67, Tentacruel 67, Starmie 67); a
   giant **Replica Gyarados 69** with Lapras 67 and Starmie 67 guards the
   way on (a fancy chest).
-- **Balance:** being tuned.
+- **Balance** (as above, at Lv69/68/68 with a Water answerer): the boss
+  pack 72–95% with every Tidal Wave answered, 15–60% with 60% answered,
+  0–35% with none: answering it matters more than in any room before.
 - **For now** the Grotto's far doorway comes back out at the gate (as the
   Seafoam Islands' does); the rooms after it come next.
 
