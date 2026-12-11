@@ -107,7 +107,7 @@ VICTORY_UNDERTOW = Theme(
         PoolEntry("dewgong", 15, (66, 68)),
         PoolEntry("golbat", 20, (65, 67)),
     ),
-    backdrop=replace(SEAFOAM.backdrop, sky_top=(14, 24, 40), sky_bottom=(44, 70, 100)),
+    backdrop=replace(SEAFOAM.backdrop, art="victory_undertow.png", sky_top=(14, 24, 40), sky_bottom=(44, 70, 100)),
     group_sizes=((1, 35), (2, 45), (3, 20)),
     ceiling=True,
     art="cave",

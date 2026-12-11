@@ -1091,7 +1091,8 @@ five.
 - **The Undertow Grotto** (room "4f", Surf; theme `VICTORY_UNDERTOW`: a
   flooded cave of slate-blue rock over deep teal water, crossed by Surf,
   its painted far wall `walls/victory_undertow.png` worn pillars and thin
-  waterfalls, a violet glow breaking through deep inside;
+  waterfalls, a violet glow breaking through deep inside, and battle
+  backdrop `backdrops/victory_undertow.png`, a wet stone shelf;
   `Room.puzzle` "undertow": the water runs back towards the way in and
   surges roll through it, see `mechanics.md`, *Undertow*): wild Tentacruel,
   Golduck, Seaking, Dewgong and Golbat (Lv65–68). Packs, all with Tidal
