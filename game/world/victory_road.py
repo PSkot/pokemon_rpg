@@ -71,7 +71,7 @@ ROUTES.update({r.key: r for r in [
               # across them with a Flying Pokémon), gusts blowing back (`puzzle` "chasm", scenes/chasm.py).
               # A lone replica, a pair, a trio, then a giant Replica Dragonite's pack. All unleash Skyfall.
               Room("5f", "Windswept Chasm", 140, (Stair("down", "4f", 0), Stair("out", "league_gate", 1)),
-                   boss_group=(("dragonite", 70), ("aerodactyl", 68), ("pidgeot", 68)), boss_scale=2,
+                   boss_group=(("dragonite", 72), ("aerodactyl", 70), ("pidgeot", 70)), boss_scale=2,
                    boss_clones=(SKYFALL, SKYFALL, SKYFALL), trainer="Replica Pack",
                    boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_CHASM, puzzle="chasm"),
           ),
@@ -97,7 +97,7 @@ ROUTES.update({r.key: r for r in [
               Trainer("victory_5f_1", "Lone Replica", (("aerodactyl", 69),), 4, 0, clones=(SKYFALL,)),
               Trainer("victory_5f_2", "Replica Pair", (("pidgeot", 69), ("fearow", 69)), 4, 0,
                       clones=(SKYFALL, SKYFALL)),
-              Trainer("victory_5f_3", "Gale Trio", (("golbat", 68), ("butterfree", 68), ("fearow", 68)), 4, 0,
+              Trainer("victory_5f_3", "Gale Trio", (("golbat", 69), ("butterfree", 69), ("fearow", 69)), 4, 0,
                       clones=(SKYFALL, SKYFALL, SKYFALL)),
           )),
 ]})

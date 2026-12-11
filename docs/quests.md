@@ -1110,10 +1110,12 @@ five.
   Flying Pokémon, and gusts, see `mechanics.md`, *Wind chasm*): wild
   Fearow, Golbat, Pidgeot, Venomoth and Aerodactyl (Lv66–69). Packs, all
   with Skyfall: **Lone Replica** (Aerodactyl 69), **Replica Pair** (Pidgeot
-  69, Fearow 69), **Gale Trio** (Golbat 68, Butterfree 68, Fearow 68); a
-  giant **Replica Dragonite 70** with Aerodactyl 68 and Pidgeot 68 guards
+  69, Fearow 69), **Gale Trio** (Golbat 69, Butterfree 69, Fearow 69); a
+  giant **Replica Dragonite 72** with Aerodactyl 70 and Pidgeot 70 guards
   the way on (a fancy chest).
-- **Balance:** being tuned.
+- **Balance** (sim, four Lv-matched teams): the boss falls 65–97% with
+  every Skyfall answered, 37–72% with 60% answered, 2–67% with none, a
+  step up from the Grotto.
 - **For now** the Chasm's far doorway comes back out at the gate (as the
   Seafoam Islands' does); the mixed rooms after it come next.
 
