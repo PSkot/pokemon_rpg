@@ -248,10 +248,17 @@ class ThornCage:
             b = (cx + dy * span + dx * 8, cy + dx * span + dy * 8)
             pygame.draw.line(layer, SLASH + (round(255 * (1 - f)),), a, b, 4)
             pygame.draw.line(layer, (255, 255, 255, round(255 * (1 - f))), a, b, 1)
-        # Each vine's key, on its tip; a whiff's side, crossed out.
+        # The keys: an arrow on each side, lit while a vine comes from there
+        # (red once it's close); each vine's cuts left, on its tip; a
+        # whiff's side, crossed out.
+        for side in SIDES:
+            dx, dy = STEP[side]
+            growing = self._growing(side)
+            color = (WRONG if growing.grown > 0.7 else LIT) if growing else (70, 90, 70)
+            _arrow(layer, side, (CENTER[0] + dx * 62, CENTER[1] + dy * 54), color + (255,), scale=1.2)
         for v in self.vines:
             if not v.state and v.grown > 0:
-                self._draw_badge(layer, v)
+                self._draw_health(layer, v)
         if self.whiff and self.missed_side:
             dx, dy = STEP[self.missed_side]
             x, y = CENTER[0] + dx * 62, CENTER[1] + dy * 56
@@ -309,20 +316,17 @@ class ThornCage:
         tx, ty = points[-1]
         pygame.draw.circle(layer, (170, 60, 90, 255), (round(tx), round(ty)), width // 2 + 2)  # its bud
 
-    def _draw_badge(self, layer: pygame.Surface, v: Vine) -> None:
-        """The arrow key that cuts `v`, riding on its tip (the side it comes
-        from): yellow, red once it's close; a dot per cut a thick one needs."""
+    def _draw_health(self, layer: pygame.Surface, v: Vine) -> None:
+        """Cuts `v` still needs, over its tip: an orb each (like the misses'
+        orbs), the ones already cut grey; red once it's close."""
         tx, ty = self._tip(v)
-        x, y = (tx, ty - 18) if v.side in ("left", "right") else (tx + 22, ty)  # (beside the tip, off the vine)
-        close = v.grown > 0.7
-        color = WRONG if close else LIT
-        pulse = 1 + 0.12 * math.sin(self.time * (16 if close else 6))
-        pygame.draw.circle(layer, (20, 20, 30, 255), (round(x), round(y)), round(11 * pulse))
-        pygame.draw.circle(layer, color + (255,), (round(x), round(y)), round(11 * pulse), 2)
-        _arrow(layer, v.side, (round(x), round(y)), color + (255,), scale=1.1)
-        if v.cuts > 1:
-            for k in range(v.cuts):
-                pygame.draw.circle(layer, color + (255,), (round(x - 4 + k * 8), round(y + 16)), 2)
+        x, y = (tx, ty - 16) if v.side in ("left", "right") else (tx + 18, ty)  # (beside the tip, off the vine)
+        total = clones.THICK_CUTS if v.thick else 1
+        color = WRONG if v.grown > 0.7 else LIT
+        left = x - (total - 1) * 6
+        pygame.draw.rect(layer, (10, 14, 10, 255), (left - 7, y - 6, (total - 1) * 12 + 14, 12), border_radius=6)
+        for k in range(total):
+            pygame.draw.circle(layer, (color if k < v.cuts else (70, 80, 70)) + (255,), (round(left + k * 12), round(y)), 4)
 
     def _draw_fallen(self, layer: pygame.Surface, v: Vine) -> None:
         """A cut vine: its pieces dropping and fading."""
@@ -337,7 +341,7 @@ class ThornCage:
             pygame.draw.lines(layer, VINE + (alpha,), False, moved, 4)
 
     def draw_overlay(self, window: pygame.Surface) -> None:
-        hint = "Press the arrow on a vine (the side it comes from), or tap that side"
+        hint = "Arrow keys: cut the vine on that side (or tap that side)"
         if self.phase == "ready":
             text, color = f"Vines! Cut each before it reaches {self.name}", LIT
         elif self.phase == "play":
