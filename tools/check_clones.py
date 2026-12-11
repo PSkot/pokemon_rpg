@@ -293,6 +293,52 @@ def check_victory_road() -> int:
         assert all(m.hp == 1 for m in g.party), "stung, never knocked out"
         check.frame(scene)
         n += 1
+        # The Hollow's far ladder goes up to the Undertow Grotto, a flooded cave: only with Surf. Its water
+        # carries a swimmer back, and surges sweep one back (never knocking one out) unless jumped.
+        from game.world.level import TILE
+        assert cave.rooms[2].stairs[-1].to == "4f"
+        scene._take(cave.rooms[2].stairs[-1])
+        assert not scene.next_scene and scene.panel, "no going up without Surf"
+        g.hms.add("surf")
+        g.party[0] = Monster.create("blastoise", 68)
+        inst.index = 3
+        scene = OverworldScene(inst, g, arrive="3f")
+        assert scene.undertow and scene.level.has_water, "the Undertow Grotto"
+        packs = [w for w in scene.wild if w.clones]
+        battle = scene._battle(packs[-1], g.party, packs[-1].encounter, "Replica Pack", 0, boss=True)
+        assert all(e.monster.clone == "tidalwave" for e in battle.enemies), "Tidal Wave replicas"
+        lv, u = scene.level, scene.undertow
+        col = max(range(8, lv.cols - 20), key=lambda c: sum(lv.water_at((c + k) * TILE + 8) for k in range(-8, 14)))
+        scene.place_player(col * TILE + 8)
+        u.wait = 99
+
+        def swim(frames, jump_at=None):
+            held = 0
+            for _ in range(frames):
+                d = u.surges[0].x - scene.player.x if u.surges else 999
+                jump = jump_at is not None and jump_at[0] < d < jump_at[1] and not held
+                held = 12 if jump else max(0, held - 1)
+                scene.player.update(check.DT, Controls(jump=jump, jump_held=held > 0), lv)
+                u.update(check.DT, scene.player, g.party)
+
+        swim(2)
+        x = scene.player.x
+        swim(30)
+        assert scene.player.surfing and scene.player.x < x - 20, "carried back by the current"
+        for m in g.party:
+            m.hp = 2
+        u._start(scene.player)
+        swim(90)
+        assert all(m.hp == 1 for m in g.party), "caught by a surge, never knocked out"
+        for m in g.party:
+            m.hp = m.max_hp
+        scene.place_player(col * TILE + 8)
+        u.sweep, u.surges = 0.0, []
+        u._start(scene.player)
+        swim(90, jump_at=(50, 70))
+        assert all(m.hp == m.max_hp for m in g.party), "a surge jumped"
+        check.frame(scene)
+        n += 1
     except Exception:
         check.fail("victory_road")
     return n

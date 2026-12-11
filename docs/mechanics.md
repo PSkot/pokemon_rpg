@@ -2083,6 +2083,20 @@ in it then is stung once, **4%** of each party member's max HP (leaving at
 least 1 HP; none in god mode), and pushed out to the nearer side as it
 closes.
 
+### Undertow
+
+Victory Road's Undertow Grotto (`scenes/undertow.py`), a flooded cave
+crossed by Surf (its ladder up needs it): the water runs back towards the
+way in, carrying a swimmer back at **35 px/s** (walking on, they make 70
+px/s headway; running, 115). A surge rolls in every 4.5–6.5 s (the first 3
+s after arriving), and with each psychic pulse (unless one came in the
+last 1.5 s): it starts 330 px ahead of the player and races left at **190
+px/s** (faster than running). Jump it (clear its 13 px lip: leaving the
+water while it's 30–105 px away does it) or wait on an island or rock. A
+surge that catches the player on the water sweeps them back for 0.7 s at
+220 px/s (or until land stops them) and takes **5%** of each party
+member's max HP (leaving at least 1 HP; none in god mode).
+
 ### Who can use an HM
 
 By type (`clones.HM_TYPES`; Cut also Charmander, Charmeleon, Charizard,

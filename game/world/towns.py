@@ -724,6 +724,8 @@ TOWNS = {t.key: t for t in [
            "Rock or Ground Pokémon. Strength holds up against an avalanche.",
            "Deeper still, thorns have overgrown the road. Cut them down, and go, quick: they grow back! A Grass "
            "or Bug Pokémon cuts free of their thorns.",
+           "The deepest caves are flooded, and the water's running wild: surges roll through it. Jump them, or get "
+           "up on the rocks! A Water Pokémon rides out a tidal wave.",
        )), Folk("league_alakazam", "Alakazam", "alakazam", 37, (
            "...Do you feel it? A mind, deep beyond the road. Vast. Cold. Angry.",
            "...It was not born. It was made. The copies in the caves are only its echo.",

@@ -592,7 +592,10 @@ you are working on.
   `scenes/thorns.ThornWalls` (`OverworldScene.thorns`: walls of thorns
   carved into the grid as solid columns after the tiles are drawn, like
   the gyms' barriers; Up beside one cuts it, `uncarve`, and it carves
-  itself back in when it regrows).
+  itself back in when it regrows). The Surf room (`Room.puzzle` "undertow", a water
+  map in a cave: `Theme.sea` with `art` "cave" keeps the cave's far wall)
+  has `scenes/undertow.UndertowGrotto` (`OverworldScene.undertow`); a
+  ladder up into a room with a water theme asks for Surf (`hms.can_surf`).
 - The sea routes (`world/sea_routes.py`, joining `ROUTES` from the end of
   instance.py like the Battle Tower): Route 19, Route 20 (theme
   `ROUTE_20`, Route 20 stop → town "seafoam") and the Seafoam Islands

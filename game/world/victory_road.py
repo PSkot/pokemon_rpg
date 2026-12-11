@@ -11,15 +11,16 @@ answers it (the dark for Flash, ...); later rooms mix them, and the last
 has all five.
 
 Built so far: the Lightless Hollow (Flash's Blackout), the Rockfall
-Gallery (Strength's Avalanche) and the Thornwood Hollow (Cut's Thorn Cage). Until the rest is built, the last one's
+Gallery (Strength's Avalanche) and the Thornwood Hollow (Cut's Thorn Cage) and the Undertow Grotto
+(Surf's Tidal Wave). Until the rest is built, the last one's
 far doorway comes back out at the gate (as the Seafoam Islands' does).
 """
 
 from ..mechanics.loot import MID_BOSS
 from .instance import ROUTES, Room, Route, Stair, Trainer
-from .victory_themes import ROUTE_23, VICTORY_DARK, VICTORY_ROCKFALL, VICTORY_THORNS
+from .victory_themes import ROUTE_23, VICTORY_DARK, VICTORY_ROCKFALL, VICTORY_THORNS, VICTORY_UNDERTOW
 
-BLACKOUT, AVALANCHE, THORNS = "blackout", "avalanche", "thorns"
+BLACKOUT, AVALANCHE, THORNS, TIDALWAVE = "blackout", "avalanche", "thorns", "tidalwave"
 
 ROUTES.update({r.key: r for r in [
     # Route 23, west of Viridian City then north (Red/Blue's badge checks:
@@ -35,7 +36,7 @@ ROUTES.update({r.key: r for r in [
           )),
     # Victory Road, from the Pokémon League Gate. Its rooms bring in the
     # replicas' specials one at a time.
-    Route("victory_road", "Victory Road", VICTORY_DARK, maps=3, towns=("league_gate", "league_gate"),
+    Route("victory_road", "Victory Road", VICTORY_DARK, maps=4, towns=("league_gate", "league_gate"),
           boss_loot=MID_BOSS, needs=("victory_road", "done"),
           blocked="Machamp: OSS! Victory Road is closed to those without all eight badges.",
           rooms=(
@@ -55,10 +56,17 @@ ROUTES.update({r.key: r for r in [
               # 3F, the Thornwood Hollow (Cut): walls of thorns bar the way; Cut them down, but they
               # grow back (`puzzle` "thorns", scenes/thorns.py). A lone replica, a pair, a trio, then a
               # giant Replica Venusaur's pack. All of them unleash Thorn Cage.
-              Room("3f", "Thornwood Hollow", 120, (Stair("down", "2f", 0), Stair("out", "league_gate", 1)),
+              Room("3f", "Thornwood Hollow", 120, (Stair("down", "2f", 0), Stair("up", "4f", 1)),
                    boss_group=(("venusaur", 69), ("exeggutor", 67), ("victreebel", 67)), boss_scale=2,
                    boss_clones=(THORNS, THORNS, THORNS), trainer="Replica Pack",
                    boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_THORNS, puzzle="thorns"),
+              # 4F, the Undertow Grotto (Surf): a flooded cave, its water running back to the way in, surges
+              # rolling through (`puzzle` "undertow", scenes/undertow.py). A lone replica, a pair, a trio,
+              # then a giant Replica Gyarados's pack. All of them unleash Tidal Wave.
+              Room("4f", "Undertow Grotto", 130, (Stair("down", "3f", 0), Stair("out", "league_gate", 1)),
+                   boss_group=(("gyarados", 70), ("lapras", 68), ("starmie", 68)), boss_scale=2,
+                   boss_clones=(TIDALWAVE, TIDALWAVE, TIDALWAVE), trainer="Replica Pack",
+                   boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_UNDERTOW, puzzle="undertow"),
           ),
           trainers=(  # (`map`: the room's place in `rooms`)
               Trainer("victory_1f_1", "Lone Replica", (("electrode", 65),), 0, 0, clones=(BLACKOUT,)),
@@ -74,5 +82,10 @@ ROUTES.update({r.key: r for r in [
                       clones=(THORNS, THORNS)),
               Trainer("victory_3f_3", "Bramble Trio", (("tangela", 66), ("exeggutor", 66), ("venomoth", 66)), 2, 0,
                       clones=(THORNS, THORNS, THORNS)),
+              Trainer("victory_4f_1", "Lone Replica", (("cloyster", 68),), 3, 0, clones=(TIDALWAVE,)),
+              Trainer("victory_4f_2", "Replica Pair", (("golduck", 68), ("kingler", 68)), 3, 0,
+                      clones=(TIDALWAVE, TIDALWAVE)),
+              Trainer("victory_4f_3", "Riptide Trio", (("seadra", 67), ("tentacruel", 67), ("starmie", 67)), 3, 0,
+                      clones=(TIDALWAVE, TIDALWAVE, TIDALWAVE)),
           )),
 ]})

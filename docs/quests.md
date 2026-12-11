@@ -1087,7 +1087,18 @@ five.
 - **Balance** (as above, at Lv68/67/67 with a Grass or Bug answerer): the
   boss pack 85–97% with every Thorn Cage answered, 47–90% with 60%
   answered, 0–42% with none (Fire walks it; an all-Grass team struggles).
-- **For now** the Hollow's far doorway comes back out at the gate (as the
+  Its far ladder goes up (with Surf only) to:
+- **The Undertow Grotto** (room "4f", Surf; theme `VICTORY_UNDERTOW`: a
+  flooded cave of slate-blue rock over deep teal water, crossed by Surf;
+  `Room.puzzle` "undertow": the water runs back towards the way in and
+  surges roll through it, see `mechanics.md`, *Undertow*): wild Tentacruel,
+  Golduck, Seaking, Dewgong and Golbat (Lv65–68). Packs, all with Tidal
+  Wave: **Lone Replica** (Cloyster 68), **Replica Pair** (Golduck 68,
+  Kingler 68), **Riptide Trio** (Seadra 67, Tentacruel 67, Starmie 67); a
+  giant **Replica Gyarados 70** with Lapras 68 and Starmie 68 guards the
+  way on (a fancy chest).
+- **Balance:** being tuned.
+- **For now** the Grotto's far doorway comes back out at the gate (as the
   Seafoam Islands' does); the rooms after it come next.
 
 ### Ancient Pokémon

@@ -625,7 +625,7 @@ def backgrounds(level: Level) -> list[tuple[pygame.Surface, float]]:
     rng = random.Random(level.seed)
     if level.theme.art == "woods":
         return _meadow(level, rng)
-    if level.theme.sea:
+    if level.theme.sea and level.theme.art != "cave":  # (a flooded cave keeps its cave wall)
         return _open_sea(level, rng)
     h = settings.LOGICAL_SIZE[1]
     far_w, near_w = _layer_width(level, FAR), _layer_width(level, NEAR)

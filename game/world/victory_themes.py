@@ -3,7 +3,7 @@ Route 23 and Victory Road's rooms, each its own theme (`Room.theme`)."""
 
 from dataclasses import replace
 
-from .themes import DIGLETTS_CAVE, ROCK_TUNNEL, ROUTE_3, CaveLook, Palette, PoolEntry, Theme
+from .themes import DIGLETTS_CAVE, ROCK_TUNNEL, ROUTE_3, SEAFOAM, CaveLook, Palette, PoolEntry, Theme
 
 # Route 23: the dry, rugged road from Viridian City north to the Pokémon
 # League Gate (Route 3's hills), with Red/Blue's Route 23 Pokémon, fully grown.
@@ -89,4 +89,33 @@ VICTORY_THORNS = Theme(
                   glow=((130, 80, 180), (210, 160, 255)), wall="victory_thorns.png", dim=35),
     doorway="doorway_cave",
     decor="victory_thorns",
+)
+
+# Victory Road's Undertow Grotto (the Surf room): a flooded cave, dark
+# slate-blue rock over deep teal water with a violet sheen, crossed by Surf;
+# its water runs back towards the way in and surges roll through it
+# (scenes/undertow.py).
+VICTORY_UNDERTOW = Theme(
+    "victory_undertow", "Undertow Grotto",
+    Palette(fill=(58, 70, 88), fill_dark=(38, 46, 60), fill_light=(84, 100, 122),
+            top=(104, 124, 146), top_dark=(76, 94, 114), top_light=(140, 162, 184),
+            platform=(72, 86, 106), platform_dark=(46, 56, 70), platform_light=(108, 126, 150)),
+    pool=(
+        PoolEntry("tentacruel", 25, (65, 68)),
+        PoolEntry("golduck", 20, (65, 68)),
+        PoolEntry("seaking", 20, (65, 67)),
+        PoolEntry("dewgong", 15, (66, 68)),
+        PoolEntry("golbat", 20, (65, 67)),
+    ),
+    backdrop=replace(SEAFOAM.backdrop, sky_top=(14, 24, 40), sky_bottom=(44, 70, 100)),
+    group_sizes=((1, 35), (2, 45), (3, 20)),
+    ceiling=True,
+    art="cave",
+    cave=CaveLook(sky_top=(8, 16, 28), sky_bottom=(30, 52, 76), far_rock=(22, 36, 54), near_rock=(34, 52, 74),
+                  glow=((120, 90, 190), (200, 180, 255))),
+    doorway="doorway_cave",
+    decor="seafoam",
+    sea=True,
+    water=((50, 120, 150), (16, 44, 76)),
+    back_row_lift=0,
 )

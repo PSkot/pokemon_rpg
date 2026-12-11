@@ -47,6 +47,7 @@ from .spores import SporeGarden
 from . import victory_fx
 from .rockfall import RockfallCave
 from .thorns import CUT_ITEM, ThornWalls
+from .undertow import UndertowGrotto
 from .map_scene import MapScene  # noqa: F401  (re-exported: town.py, mart.py, ...)
 from .map_things import (HELP, SKATE_HELP, CONFIRM_KEYS, BACK_KEYS, WOOD, OUTLINE, TRACKED, EXTRA_FOE_CHANCE, LADDER_SEGMENT, GROUP_OVERLAP, BACK_ROW_SHADE, GROUP_JITTER, MIN_SQUEEZE, GROUP_REACH, FOLK_REACH, EVOLVE_COLOR, QUEST_MARK, EVOLVE_MARK, HAND_IN_MARK, quest_mark, door_label, draw_prompt, WildPokemon, _ghostly, _shaded, Chest, _flash_hole, _darkness, cut_light, Ball, Doorway, Ladder)  # noqa: F401  (re-exported)
 
@@ -185,6 +186,9 @@ class OverworldScene(MapScene):
         self.thorns = (ThornWalls(level, [thing.x for _, thing in self.stairs] + [w.x for w in self.wild]
                                   + [c.x for c in self.chests] + [b.x for b in self.balls])
                        if room and room.puzzle == "thorns" else None)
+        # ... and its Undertow Grotto: the water runs back, surges roll through.
+        self.undertow = (UndertowGrotto(level, random.Random(instance.seed))
+                         if room and room.puzzle == "undertow" else None)
         self.fighting: tuple[WildPokemon, BattleScene] | None = None
         self.battle_event = quests.Event()  # quests started by the last battle's drops
         if str(instance.index) in instance.rooms:  # back in a room left earlier this trip
@@ -417,6 +421,11 @@ class OverworldScene(MapScene):
                 next_map.show_event(quests.cleared(self.game, inst.route.key))
         else:
             here = inst.room.key
+            index = next(i for i, room in enumerate(inst.route.rooms) if room.key == stair.to)
+            theme = inst.route.rooms[index].theme
+            if theme and theme.sea and (why := hms.can_surf(self.game)) and not DEV.open_doors:
+                self.show(quest_ui.Dialogue([("", why)]))  # (a flooded room: Surf first)
+                return
             inst.index = next(i for i, room in enumerate(inst.route.rooms) if room.key == stair.to)
             next_map = OverworldScene(inst, self.game, arrive=here)
         saves.autosave(next_map)
@@ -585,6 +594,9 @@ class OverworldScene(MapScene):
                                  pulsed=bool(self.aura) and self.aura.crossed(self.t - dt, self.t))
         if self.thorns:
             self.thorns.update(dt, self.player, self.party)
+        if self.undertow:
+            self.undertow.update(dt, self.player, self.party,
+                                 pulsed=bool(self.aura) and self.aura.crossed(self.t - dt, self.t))
         if self.boulders:
             keys = touch.pressed()
             pressing = (1 if keys[pygame.K_RIGHT] else 0) - (1 if keys[pygame.K_LEFT] else 0)
@@ -721,6 +733,8 @@ class OverworldScene(MapScene):
             self.quiz.draw(layer, self.t)
         if self.thorns:
             self.thorns.draw(layer, self.t)
+        if self.undertow:
+            self.undertow.draw_back(layer, self.t, self.camera)
         if self.boulders:
             self.boulders.draw(layer)
         for chest in self.chests:
@@ -739,6 +753,8 @@ class OverworldScene(MapScene):
     def draw_front(self, layer: pygame.Surface) -> None:
         if self.rockfall:  # (falling rocks, over everyone)
             self.rockfall.draw_front(layer)
+        if self.undertow:  # (surges, over everyone)
+            self.undertow.draw_front(layer, self.t)
         if self.thorns and self.thorns.flash:  # (stung: a red flash)
             tint = pygame.Surface(layer.get_size(), pygame.SRCALPHA)
             tint.fill((200, 30, 60, round(160 * self.thorns.flash)))
@@ -770,6 +786,8 @@ class OverworldScene(MapScene):
             ui.text(window, self.rockfall.toast, (320, 300), ui.WHITE, size=24, align="center")
         if self.thorns and self.thorns.toast_t:  # Cut, or the thorns growing back
             ui.text(window, self.thorns.toast, (320, 300), ui.WHITE, size=24, align="center")
+        if self.undertow and self.undertow.toast_t:  # a surge caught the player
+            ui.text(window, self.undertow.toast, (320, 300), ui.WHITE, size=24, align="center")
         if self.dojo and self.dojo.toast_t:  # an invisible wall bumped, or a puff of gas
             ui.text(window, self.dojo.toast, (320, 300), ui.WHITE, size=24, align="center")
         if self.boulders and self.boulders.toast_t:  # Strength
