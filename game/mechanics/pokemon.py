@@ -28,6 +28,9 @@ class AnimSpec:
     baseline: int | tuple[int | None, ...] | None = None  # see Animation
     per_frame_baseline: bool = False
     cell: int = 64             # the sheet's frame size (square)
+    # Frames drawn facing left (all of them if True), mirrored on load so
+    # every animation faces right.
+    mirror: bool | tuple[int, ...] = False
 
 
 @dataclass(frozen=True)
@@ -92,20 +95,25 @@ def _placeholder(icon: str, name: str, stats: tuple[int, int, int, int, int], ty
 
 
 def _animated(key: str, name: str, stats: tuple[int, int, int, int, int], types: tuple[str, ...], exp: int,
-              hit: int, size: float = 1.0) -> Species:
+              hit: int, size: float = 1.0, mirror: dict[str, bool | tuple[int, ...]] | None = None) -> Species:
     """A species with a PixelLab sheet `<key>.png` (64 px cells): rows idle,
     walk and run (8 frames, looping), attack (9 frames: the still pose,
     then 8 generated) and jump (crouch, rise, fall, land). `hit` is the
     attack frame that strikes; the attack stops one frame later, as battles
-    strike on its second-to-last frame."""
-    sheet = f"{key}.png"
+    strike on its second-to-last frame. `mirror`: per animation, its frames
+    drawn facing left (`AnimSpec.mirror`)."""
+    sheet, mirror = f"{key}.png", mirror or {}
     return Species(name, *stats, types, fight_anim="attack", anims={
-        "idle": AnimSpec(sheet, 0, fps=6, loop=True),
-        "walk": AnimSpec(sheet, 1, fps=12, loop=True),
-        "run": AnimSpec(sheet, 2, fps=16, loop=True),
-        "attack": AnimSpec(sheet, 3, fps=12, frames=hit + 2),
-        "jump": AnimSpec(sheet, 4, fps=1, per_frame_baseline=True),
+        "idle": AnimSpec(sheet, 0, fps=6, loop=True, mirror=mirror.get("idle", False)),
+        "walk": AnimSpec(sheet, 1, fps=12, loop=True, mirror=mirror.get("walk", False)),
+        "run": AnimSpec(sheet, 2, fps=16, loop=True, mirror=mirror.get("run", False)),
+        "attack": AnimSpec(sheet, 3, fps=12, frames=hit + 2, mirror=mirror.get("attack", False)),
+        "jump": AnimSpec(sheet, 4, fps=1, per_frame_baseline=True, mirror=mirror.get("jump", False)),
     }, base_exp=exp, size=size)
+
+
+# Sheets whose animations (or some of their frames) PixelLab drew facing left.
+_ALL_LEFT = {"idle": True, "walk": True, "run": True, "attack": True, "jump": True}
 
 
 # The other species: Gen 1 base stats (HP, Attack, Defense, Speed), types and
@@ -198,7 +206,8 @@ SPECIES.update({
     # (Team Rocket's: the Rocket Hideout's bands)
     "koffing": _animated("koffing", "Koffing", (40, 65, 95, 35, 60), ("poison",), exp=114, hit=6),
     "weezing": _animated("weezing", "Weezing", (65, 90, 120, 60, 85), ("poison",), exp=173, hit=4),
-    "grimer": _animated("grimer", "Grimer", (80, 80, 50, 25, 40), ("poison",), exp=90, hit=5),
+    "grimer": _animated("grimer", "Grimer", (80, 80, 50, 25, 40), ("poison",), exp=90, hit=5,
+                        mirror={"attack": (3, 4)}),
     "muk": _animated("muk", "Muk", (105, 105, 75, 50, 65), ("poison",), exp=157, hit=5),
     "golbat": _animated("golbat", "Golbat", (75, 80, 70, 90, 75), ("poison", "flying"), exp=171, hit=3),
     "persian": _animated("persian", "Persian", (65, 70, 60, 115, 65), ("normal",), exp=148, hit=6),
@@ -227,8 +236,10 @@ SPECIES.update({
     "hypno": _animated("hypno", "Hypno", (85, 73, 70, 67, 115), ("psychic",), exp=165, hit=4),
     "dratini": _animated("dratini", "Dratini", (41, 64, 45, 50, 50), ('dragon',), exp=67, hit=5),
     "dragonair": _animated("dragonair", "Dragonair", (61, 84, 65, 70, 70), ('dragon',), exp=144, hit=5, size=1.25),
-    "dragonite": _animated("dragonite", "Dragonite", (91, 134, 95, 80, 100), ("dragon", "flying"), exp=218, hit=4),
-    "aerodactyl": _animated("aerodactyl", "Aerodactyl", (80, 105, 65, 130, 60), ("rock", "flying"), exp=202, hit=4),
+    "dragonite": _animated("dragonite", "Dragonite", (91, 134, 95, 80, 100), ("dragon", "flying"), exp=218, hit=4,
+                           mirror={"idle": True, "walk": True, "run": True, "jump": True, "attack": (0,)}),
+    "aerodactyl": _animated("aerodactyl", "Aerodactyl", (80, 105, 65, 130, 60), ("rock", "flying"), exp=202, hit=4,
+                            mirror=_ALL_LEFT),
     "magikarp": _placeholder("129_magikarp", "Magikarp", (20, 10, 55, 80, 20), ('water',), exp=20),
     "gyarados": _animated("gyarados", "Gyarados", (95, 125, 79, 81, 100), ("water", "flying"), exp=214, hit=4),
     "lapras": _animated("lapras", "Lapras", (130, 85, 80, 60, 95), ('water', 'ice'), exp=219, hit=4),
@@ -239,7 +250,8 @@ SPECIES.update({
     "marowak": _animated("marowak", "Marowak", (60, 80, 110, 45, 50), ("ground",), exp=124, hit=3),
     "gengar": _animated("gengar", "Gengar", (60, 65, 60, 110, 130), ("ghost", "poison"), exp=190, hit=5),
     "chansey": _animated("chansey", "Chansey", (250, 5, 5, 50, 105), ('normal',), exp=255, hit=4),
-    "scyther": _animated("scyther", "Scyther", (70, 110, 80, 105, 55), ('bug', 'flying'), exp=187, hit=4),
+    "scyther": _animated("scyther", "Scyther", (70, 110, 80, 105, 55), ('bug', 'flying'), exp=187, hit=4,
+                         mirror={"attack": (2, 3, 4, 5)}),
     "kangaskhan": _animated("kangaskhan", "Kangaskhan", (105, 95, 80, 90, 40), ("normal",), exp=175, hit=4),
     "tauros": _animated("tauros", "Tauros", (75, 100, 95, 110, 70), ('normal',), exp=211, hit=5),
     "rhyhorn": _animated("rhyhorn", "Rhyhorn", (80, 85, 95, 25, 30), ("ground", "rock"), exp=135, hit=4),
@@ -249,7 +261,8 @@ SPECIES.update({
     "hitmonlee": _animated("hitmonlee", "Hitmonlee", (50, 120, 53, 87, 35), ("fighting",), exp=139, hit=4),
     "hitmonchan": _animated("hitmonchan", "Hitmonchan", (50, 105, 79, 76, 35), ("fighting",), exp=140, hit=4),
     "mr_mime": _animated("mr_mime", "Mr. Mime", (40, 45, 65, 90, 100), ("psychic",), exp=136, hit=4),
-    "jynx": _animated("jynx", "Jynx", (65, 50, 35, 95, 95), ("ice", "psychic"), exp=137, hit=5),
+    "jynx": _animated("jynx", "Jynx", (65, 50, 35, 95, 95), ("ice", "psychic"), exp=137, hit=5,
+                      mirror={"idle": True, "walk": True, "run": True, "jump": True, "attack": (0, 1, 2, 3, 4)}),
     "electabuzz": _animated("electabuzz", "Electabuzz", (65, 83, 57, 105, 85), ("electric",), exp=156, hit=4),
     "magmar": _animated("magmar", "Magmar", (65, 95, 57, 93, 85), ("fire",), exp=167, hit=4),
     "pinsir": _animated("pinsir", "Pinsir", (65, 125, 100, 85, 55), ('bug',), exp=200, hit=4),
@@ -383,9 +396,16 @@ def animations(species: Species, scale: int = 1) -> dict[str, Animation]:
     anims = {}
     for name, spec in species.anims.items():
         frames = _sheet(spec.sheet, spec.cell)[spec.row][:spec.frames]
+        heads = hats.head_anchors(spec.sheet, spec.row, len(frames))
+        if spec.mirror:
+            left = range(len(frames)) if spec.mirror is True else spec.mirror
+            frames = [pygame.transform.flip(f, True, False) if i in left else f for i, f in enumerate(frames)]
+            if heads:
+                heads = [(f.get_width() - 1 - x, y) if i in left else (x, y)
+                         for i, (f, (x, y)) in enumerate(zip(frames, heads))]
         anims[name] = Animation(frames, spec.fps, spec.loop,
                                 per_frame_baseline=spec.per_frame_baseline, baseline=spec.baseline)
-        anims[name].heads = hats.head_anchors(spec.sheet, spec.row, len(frames))
+        anims[name].heads = heads
         if species.size != 1:
             anims[name] = anims[name].scaled(species.size)
     return anims

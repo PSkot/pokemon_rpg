@@ -931,6 +931,9 @@ you are working on.
   species' `fight_anim` does (no move-specific sheets for now).
 - Every species' animations are defined in `pokemon.py` (`AnimSpec`: sheet,
   row, fps, baseline, ...) and shared by the map player and battles.
+  Frames PixelLab drew facing left are mirrored on load (`AnimSpec.mirror`,
+  head anchors too): Aerodactyl's sheet, Dragonite's and Jynx's (but their
+  strike frames), and a few attack frames of Grimer and Scyther.
 - Background art (`tileset.py`): `background.png` (64×64 cells) rows 3–4
   are clouds (the white ones: `CLOUDS`). `background_far.png` (64×64,
   rows 3–4), `background_mid.png` (64×32, rows 2–7) and
