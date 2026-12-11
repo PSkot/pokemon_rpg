@@ -86,7 +86,7 @@ VICTORY_THORNS = Theme(
     ceiling=True,
     art="cave",
     cave=CaveLook(sky_top=(14, 22, 16), sky_bottom=(40, 56, 36), far_rock=(30, 42, 28), near_rock=(44, 58, 38),
-                  glow=((130, 80, 180), (210, 160, 255))),
+                  glow=((130, 80, 180), (210, 160, 255)), wall="victory_thorns.png", dim=35),
     doorway="doorway_cave",
     decor="victory_thorns",
 )
