@@ -1148,7 +1148,10 @@ five.
   **Breakwater Trio** (Onix 69 Avalanche, Cloyster 69 Tidal Wave, Kabutops
   69 Avalanche); a giant **Replica Blastoise 71** (Tidal Wave) with Kabutops
   69 and Golduck 69 (Avalanche) guards the way on (a fancy chest).
-- **Balance:** being tuned.
+- **Balance** (sim, four Lv-matched teams, each with a Water Pokémon, as
+  Surf is needed to get in): the boss falls 65–90% with every special
+  answered, 30–82% with 60% answered, 5–47% with none; the Quarry Trio
+  falls 0–57% with none answered.
 - **For now** the Quarry's far doorway comes back out at the gate (as the
   Seafoam Islands' does); the last mixed room comes next.
 
