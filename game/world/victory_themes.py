@@ -161,6 +161,8 @@ VICTORY_BLACKTHORN = replace(
         PoolEntry("golbat", 20, (67, 70)),
         PoolEntry("gloom", 15, (67, 69)),
     ),
+    backdrop=replace(VICTORY_THORNS.backdrop, art="victory_blackthorn.png", sky_top=(8, 10, 8),
+                     sky_bottom=(30, 36, 28), shadow=(26, 30, 24)),
     cave=replace(VICTORY_THORNS.cave, sky_top=(6, 8, 8), sky_bottom=(22, 28, 22), dim=55),
     dark=True,
 )

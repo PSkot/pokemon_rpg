@@ -1123,7 +1123,8 @@ five.
 - **The Blackthorn Warren** (room "6f", the first mixed room, Flash and
   Cut; theme `VICTORY_BLACKTHORN`: the Thornwood's thorns grown on into
   the dark, pitch black, the walls' violet buds glowing beyond Flash's
-  light; `Room.puzzle` "thorns", see `mechanics.md`, *Thorn walls*): wild
+  light; battle backdrop `backdrops/victory_blackthorn.png`, a pool of pale
+  light on stone, thorns fading into the dark; `Room.puzzle` "thorns", see `mechanics.md`, *Thorn walls*): wild
   Haunter, Venomoth, Parasect, Golbat and Gloom (Lv67–70). Packs mixing
   Blackout and Thorn Cage: **Replica Pair** (Haunter 70 Blackout,
   Vileplume 70 Thorn Cage), **Nightshade Trio** (Hypno 70 Blackout,
