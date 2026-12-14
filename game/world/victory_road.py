@@ -86,7 +86,7 @@ ROUTES.update({r.key: r for r in [
               # water that runs back, surges rolling through. Its packs mix Avalanche and Tidal Wave: a
               # pair, two trios, then a giant Replica Blastoise's pack.
               Room("7f", "Drowned Quarry", 140, (Stair("down", "6f", 0), Stair("out", "league_gate", 1)),
-                   boss_group=(("blastoise", 72), ("golem", 70), ("kabutops", 70)), boss_scale=2,
+                   boss_group=(("blastoise", 72), ("kabutops", 70), ("golduck", 70)), boss_scale=2,
                    boss_clones=(TIDALWAVE, AVALANCHE, AVALANCHE), trainer="Replica Pack",
                    boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_QUARRY, puzzle="rockfall+undertow"),
           ),
@@ -122,7 +122,7 @@ ROUTES.update({r.key: r for r in [
                       clones=(THORNS, BLACKOUT, THORNS)),
               Trainer("victory_7f_1", "Replica Pair", (("kabutops", 70), ("golduck", 70)), 6, 0,
                       clones=(AVALANCHE, TIDALWAVE)),
-              Trainer("victory_7f_2", "Quarry Trio", (("omastar", 69), ("golduck", 69), ("kingler", 69)), 6, 0,
+              Trainer("victory_7f_2", "Quarry Trio", (("seadra", 69), ("golduck", 69), ("kingler", 69)), 6, 0,
                       clones=(TIDALWAVE, AVALANCHE, TIDALWAVE)),
               Trainer("victory_7f_3", "Breakwater Trio", (("onix", 69), ("cloyster", 69), ("kabutops", 69)), 6, 0,
                       clones=(AVALANCHE, TIDALWAVE, AVALANCHE)),

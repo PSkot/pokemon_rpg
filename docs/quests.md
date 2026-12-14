@@ -1144,10 +1144,10 @@ five.
   *Rockfall* and *Undertow*): wild Kabutops, Omastar, Golduck, Kingler and
   Tentacruel (Lv68–71). Packs mixing Avalanche and Tidal Wave: **Replica
   Pair** (Kabutops 70 Avalanche, Golduck 70 Tidal Wave), **Quarry Trio**
-  (Omastar 69 Tidal Wave, Golduck 69 Avalanche, Kingler 69 Tidal Wave),
+  (Seadra 69 Tidal Wave, Golduck 69 Avalanche, Kingler 69 Tidal Wave),
   **Breakwater Trio** (Onix 69 Avalanche, Cloyster 69 Tidal Wave, Kabutops
-  69 Avalanche); a giant **Replica Blastoise 72** (Tidal Wave) with Golem
-  70 and Kabutops 70 (Avalanche) guards the way on (a fancy chest).
+  69 Avalanche); a giant **Replica Blastoise 72** (Tidal Wave) with Kabutops
+  70 and Golduck 70 (Avalanche) guards the way on (a fancy chest).
 - **Balance:** being tuned.
 - **For now** the Quarry's far doorway comes back out at the gate (as the
   Seafoam Islands' does); the last mixed room comes next.
