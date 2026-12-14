@@ -401,6 +401,29 @@ def check_victory_road() -> int:
         assert wall.state == "cut", "Cut in the dark"
         check.frame(scene)
         n += 1
+        # The Warren's far ladder goes up to the Drowned Quarry (Surf first): rocks fall (splashing
+        # into the water) while the current runs back; its packs mix Avalanche and Tidal Wave.
+        assert cave.rooms[5].stairs[-1].to == "7f"
+        inst.index = 6
+        scene = OverworldScene(inst, g, arrive="6f")
+        assert scene.rockfall and scene.undertow and scene.level.has_water, "the Drowned Quarry"
+        packs = [w for w in scene.wild if w.clones]
+        for pack in packs:
+            battle = scene._battle(pack, g.party, pack.encounter, "Replica Pack", 0, boss=pack is packs[-1])
+            assert {e.monster.clone for e in battle.enemies} == {"avalanche", "tidalwave"}, "mixed packs"
+        lv = scene.level
+        col = next(c for c in range(10, lv.cols - 10) if lv.water_at(c * TILE + 8))
+        scene.place_player(col * TILE + 8)
+        for m in g.party:
+            m.hp = 2
+        scene.rockfall.wait, scene.undertow.wait = 0, 99
+        for _ in range(120):  # (standing still under a rock: hit, never knocked out; it splashes)
+            scene.player.update(check.DT, Controls(), lv)
+            scene.rockfall.update(check.DT, scene.player, g.party)
+            scene.undertow.update(check.DT, scene.player, g.party)
+        assert all(m.hp == 1 for m in g.party), "a rock in the water, never knocking one out"
+        check.frame(scene)
+        n += 1
     except Exception:
         check.fail("victory_road")
     return n

@@ -166,3 +166,23 @@ VICTORY_BLACKTHORN = replace(
     cave=replace(VICTORY_THORNS.cave, sky_top=(6, 8, 8), sky_bottom=(22, 28, 22), dim=55),
     dark=True,
 )
+
+# Victory Road's Drowned Quarry (the second mixed room: Strength and Surf):
+# a sandstone quarry the sea has broken into, warm cracked rock over murky
+# green water; rocks break off its ceiling into the water (scenes/rockfall.py)
+# while its current runs back and surges roll through (scenes/undertow.py).
+VICTORY_QUARRY = replace(
+    VICTORY_UNDERTOW, key="victory_quarry", name="Drowned Quarry",
+    palette=VICTORY_ROCKFALL.palette,
+    pool=(
+        PoolEntry("kabutops", 20, (68, 71)),
+        PoolEntry("omastar", 20, (68, 71)),
+        PoolEntry("golduck", 20, (68, 70)),
+        PoolEntry("kingler", 20, (68, 70)),
+        PoolEntry("tentacruel", 20, (68, 70)),
+    ),
+    backdrop=replace(VICTORY_UNDERTOW.backdrop, sky_top=(40, 30, 20), sky_bottom=(96, 80, 58)),
+    cave=replace(VICTORY_ROCKFALL.cave, wall="victory_rockfall.png", dim=30),
+    decor="digletts_cave",
+    water=((70, 120, 110), (24, 52, 50)),
+)

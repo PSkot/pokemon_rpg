@@ -2069,7 +2069,8 @@ its shadow growing on the ground; then it drops (from 30 px/s, +1400
 px/s²). Each psychic pulse (every 8 s) shakes 2 more loose, 60–180 px to
 either side. A rock that lands on the player takes **6%** of each party
 member's max HP (leaving at least 1 HP; none in god mode) and shakes the
-screen.
+screen. The Drowned Quarry has falling rocks and the Undertow's current and
+surges at once; a rock that drops into water splashes and sinks.
 
 ### Thorn walls
 

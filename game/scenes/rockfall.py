@@ -40,6 +40,7 @@ ROCK = (132, 104, 78)
 ROCK_DARK = (82, 62, 46)
 ROCK_LIGHT = (176, 146, 112)
 SAND = (196, 164, 116)
+SPRAY = (190, 226, 240)  # a rock dropping into water (the Drowned Quarry) splashes instead
 
 
 class Rock:
@@ -65,7 +66,7 @@ class RockfallCave:
         self.shake = 0.0
         self.shake_size = 0
         self.toast, self.toast_t = "", 0.0
-        self.dust: list[list[float]] = []  # [x, y, vx, vy, life] of a landing's dust
+        self.dust: list[list] = []  # [x, y, vx, vy, life, colour] of a landing's dust (or spray)
         layout = random.Random(level.seed)
         self.streams: list[tuple[float, float]] = []  # (x, phase) of the sand streams
         col = layout.randint(6, 14)
@@ -123,16 +124,20 @@ class RockfallCave:
         for d in self.dust:
             d[0] += d[2] * dt
             d[1] += d[3] * dt
-            d[3] += 60 * dt
+            d[3] += (300 if d[5] == SPRAY else 60) * dt
             d[4] -= dt
         self.dust = [d for d in self.dust if d[4] > 0]
 
     def _land(self, rock: Rock) -> None:
         rock.landed, rock.rubble = True, RUBBLE_TIME
         rock.y = min(rock.y, rock.ground)
-        for _ in range(12):
+        wet = self.level.water_at(rock.x)
+        if wet:  # (it sinks: a splash, no shards)
+            rock.rubble = 0.01
+        for _ in range(20 if wet else 12):
             self.dust.append([rock.x + self.rng.uniform(-6, 6), rock.y - 3, self.rng.uniform(-60, 60),
-                              self.rng.uniform(-90, -20), self.rng.uniform(0.4, 0.9)])
+                              self.rng.uniform(-170, -60) if wet else self.rng.uniform(-90, -20),
+                              self.rng.uniform(0.4, 0.9), SPRAY if wet else (190, 164, 124)])
 
     def _hit(self, party) -> None:
         self.shake, self.shake_size = SHAKE_TIME, SHAKE
@@ -206,8 +211,8 @@ class RockfallCave:
                     sx = rock.x + (i - 1.5) * 6
                     layer.fill(ROCK_DARK + (a,), (round(sx), round(rock.ground) - 3 - i % 2, 4, 3))
                     layer.fill(ROCK + (a,), (round(sx), round(rock.ground) - 4 - i % 2, 3, 2))
-        for x, y, _, _, life in self.dust:
-            layer.fill((190, 164, 124, round(200 * min(1.0, life * 2))), (round(x), round(y), 2, 2))
+        for x, y, _, _, life, color in self.dust:
+            layer.fill(color + (round(200 * min(1.0, life * 2)),), (round(x), round(y), 2, 2))
 
 
 def _draw_rock(layer: pygame.Surface, x: float, y: float, spin: float) -> None:

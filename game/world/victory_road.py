@@ -12,14 +12,14 @@ has all five.
 
 Built so far: the Lightless Hollow (Flash's Blackout), the Rockfall
 Gallery (Strength's Avalanche), the Thornwood Hollow (Cut's Thorn Cage), the Undertow Grotto (Surf's
-Tidal Wave), the Windswept Chasm (Fly's Skyfall) and the first mixed room, the Blackthorn Warren
-(Blackout and Thorn Cage). Until the rest is built, the last one's
+Tidal Wave), the Windswept Chasm (Fly's Skyfall) and the mixed rooms the Blackthorn Warren
+(Blackout and Thorn Cage) and the Drowned Quarry (Avalanche and Tidal Wave). Until the rest is built, the last one's
 far doorway comes back out at the gate (as the Seafoam Islands' does).
 """
 
 from ..mechanics.loot import MID_BOSS
 from .instance import ROUTES, Room, Route, Stair, Trainer
-from .victory_themes import ROUTE_23, VICTORY_DARK, VICTORY_ROCKFALL, VICTORY_CHASM, VICTORY_THORNS, VICTORY_UNDERTOW, VICTORY_BLACKTHORN
+from .victory_themes import ROUTE_23, VICTORY_DARK, VICTORY_ROCKFALL, VICTORY_CHASM, VICTORY_THORNS, VICTORY_UNDERTOW, VICTORY_BLACKTHORN, VICTORY_QUARRY
 
 BLACKOUT, AVALANCHE, THORNS, TIDALWAVE, SKYFALL = "blackout", "avalanche", "thorns", "tidalwave", "skyfall"
 
@@ -37,7 +37,7 @@ ROUTES.update({r.key: r for r in [
           )),
     # Victory Road, from the Pokémon League Gate. Its rooms bring in the
     # replicas' specials one at a time.
-    Route("victory_road", "Victory Road", VICTORY_DARK, maps=6, towns=("league_gate", "league_gate"),
+    Route("victory_road", "Victory Road", VICTORY_DARK, maps=7, towns=("league_gate", "league_gate"),
           boss_loot=MID_BOSS, needs=("victory_road", "done"),
           blocked="Machamp: OSS! Victory Road is closed to those without all eight badges.",
           rooms=(
@@ -78,10 +78,17 @@ ROUTES.update({r.key: r for r in [
               # 6F, the Blackthorn Warren (Flash and Cut), the first mixed room: the thorns grown on
               # into the dark, pitch black, walls of thorns to Cut. Its packs mix Blackout and Thorn
               # Cage: a pair, two trios, then a giant Replica Gengar's pack.
-              Room("6f", "Blackthorn Warren", 140, (Stair("down", "5f", 0), Stair("out", "league_gate", 1)),
+              Room("6f", "Blackthorn Warren", 140, (Stair("down", "5f", 0), Stair("up", "7f", 1)),
                    boss_group=(("gengar", 73), ("victreebel", 71), ("venomoth", 71)), boss_scale=2,
                    boss_clones=(BLACKOUT, THORNS, THORNS), trainer="Replica Pack",
                    boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_BLACKTHORN, puzzle="thorns"),
+              # 7F, the Drowned Quarry (Strength and Surf): a quarry the sea broke into, rocks falling into
+              # water that runs back, surges rolling through. Its packs mix Avalanche and Tidal Wave: a
+              # pair, two trios, then a giant Replica Blastoise's pack.
+              Room("7f", "Drowned Quarry", 140, (Stair("down", "6f", 0), Stair("out", "league_gate", 1)),
+                   boss_group=(("blastoise", 72), ("golem", 70), ("kabutops", 70)), boss_scale=2,
+                   boss_clones=(TIDALWAVE, AVALANCHE, AVALANCHE), trainer="Replica Pack",
+                   boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_QUARRY, puzzle="rockfall+undertow"),
           ),
           trainers=(  # (`map`: the room's place in `rooms`)
               Trainer("victory_1f_1", "Lone Replica", (("electrode", 65),), 0, 0, clones=(BLACKOUT,)),
@@ -113,5 +120,11 @@ ROUTES.update({r.key: r for r in [
                       clones=(BLACKOUT, THORNS, BLACKOUT)),
               Trainer("victory_6f_3", "Briar Trio", (("tangela", 70), ("haunter", 70), ("exeggutor", 70)), 5, 0,
                       clones=(THORNS, BLACKOUT, THORNS)),
+              Trainer("victory_7f_1", "Replica Pair", (("kabutops", 70), ("golduck", 70)), 6, 0,
+                      clones=(AVALANCHE, TIDALWAVE)),
+              Trainer("victory_7f_2", "Quarry Trio", (("omastar", 69), ("golduck", 69), ("kingler", 69)), 6, 0,
+                      clones=(TIDALWAVE, AVALANCHE, TIDALWAVE)),
+              Trainer("victory_7f_3", "Breakwater Trio", (("onix", 69), ("cloyster", 69), ("kabutops", 69)), 6, 0,
+                      clones=(AVALANCHE, TIDALWAVE, AVALANCHE)),
           )),
 ]})

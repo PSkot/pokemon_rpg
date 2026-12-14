@@ -1135,8 +1135,22 @@ five.
 - **Balance** (sim, four Lv-matched teams): the boss falls 85–92% with
   every special answered, 40–75% with 60% answered, 2–47% with none; the
   trios fall 10–37% with none answered.
-- **For now** the Warren's far doorway comes back out at the gate (as the
-  Seafoam Islands' does); the other mixed rooms come next.
+  Its far ladder goes up (with Surf only) to:
+- **The Drowned Quarry** (room "7f", the second mixed room, Strength and
+  Surf; theme `VICTORY_QUARRY`: a sandstone quarry the sea broke into,
+  warm cracked rock over murky green water; `Room.puzzle`
+  "rockfall+undertow": rocks fall (splashing into the water) while the
+  current runs back and surges roll through, see `mechanics.md`,
+  *Rockfall* and *Undertow*): wild Kabutops, Omastar, Golduck, Kingler and
+  Tentacruel (Lv68–71). Packs mixing Avalanche and Tidal Wave: **Replica
+  Pair** (Kabutops 70 Avalanche, Golduck 70 Tidal Wave), **Quarry Trio**
+  (Omastar 69 Tidal Wave, Golduck 69 Avalanche, Kingler 69 Tidal Wave),
+  **Breakwater Trio** (Onix 69 Avalanche, Cloyster 69 Tidal Wave, Kabutops
+  69 Avalanche); a giant **Replica Blastoise 72** (Tidal Wave) with Golem
+  70 and Kabutops 70 (Avalanche) guards the way on (a fancy chest).
+- **Balance:** being tuned.
+- **For now** the Quarry's far doorway comes back out at the gate (as the
+  Seafoam Islands' does); the last mixed room comes next.
 
 ### Ancient Pokémon
 
