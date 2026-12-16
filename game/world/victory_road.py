@@ -45,67 +45,68 @@ ROUTES.update({r.key: r for r in [
           blocked="Machamp: OSS! Victory Road is closed to those without all eight badges.",
           rooms=(
               # 1F, the Lightless Hollow (Flash): pitch dark. A lone replica, a pair, then a giant
-              # Replica Alakazam's pack guards the way on. All of them unleash Blackout.
+              # Replica Haunter's pack guards the way on. All of them unleash Blackout.
               Room("1f", "Lightless Hollow", 110, (Stair("out", "league_gate", 0), Stair("up", "2f", 1)),
-                   boss_group=(("alakazam", 66), ("gengar", 65), ("electrode", 65)), boss_scale=2,
+                   boss_group=(("haunter", 66), ("kadabra", 65), ("electrode", 65)), boss_scale=2,
                    boss_clones=(BLACKOUT, BLACKOUT, BLACKOUT), trainer="Replica Pack",
                    boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_DARK),
               # 2F, the Rockfall Gallery (Strength): a crumbling cavern, rocks breaking off the ceiling
               # (`puzzle` "rockfall", scenes/rockfall.py). A lone replica, a pair, a trio, then a giant
-              # Replica Machamp's pack. All of them unleash Avalanche.
+              # Replica Machoke's pack. All of them unleash Avalanche.
               Room("2f", "Rockfall Gallery", 120, (Stair("down", "1f", 0), Stair("up", "3f", 1)),
-                   boss_group=(("machamp", 66), ("golem", 65), ("primeape", 65)), boss_scale=2,
+                   boss_group=(("machoke", 66), ("graveler", 65), ("primeape", 65)), boss_scale=2,
                    boss_clones=(AVALANCHE, AVALANCHE, AVALANCHE), trainer="Replica Pack",
                    boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_ROCKFALL, puzzle="rockfall"),
               # 3F, the Thornwood Hollow (Cut): walls of thorns bar the way; Cut them down, but they
               # grow back (`puzzle` "thorns", scenes/thorns.py). A lone replica, a pair, a trio, then a
-              # giant Replica Venusaur's pack. All of them unleash Thorn Cage.
+              # giant Replica Tangela's pack. All of them unleash Thorn Cage.
               Room("3f", "Thornwood Hollow", 120, (Stair("down", "2f", 0), Stair("up", "4f", 1)),
-                   boss_group=(("venusaur", 66), ("exeggutor", 65), ("victreebel", 65)), boss_scale=2,
+                   boss_group=(("tangela", 66), ("weepinbell", 65), ("parasect", 65)), boss_scale=2,
                    boss_clones=(THORNS, THORNS, THORNS), trainer="Replica Pack",
                    boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_THORNS, puzzle="thorns"),
               # 4F, the Undertow Grotto (Surf): a flooded cave, its water running back to the way in, surges
               # rolling through (`puzzle` "undertow", scenes/undertow.py). A lone replica, a pair, a trio,
-              # then a giant Replica Gyarados's pack. All of them unleash Tidal Wave.
+              # then a giant Replica Seadra's pack. All of them unleash Tidal Wave.
               Room("4f", "Undertow Grotto", 130, (Stair("down", "3f", 0), Stair("up", "5f", 1)),
-                   boss_group=(("gyarados", 67), ("lapras", 65), ("starmie", 65)), boss_scale=2,
+                   boss_group=(("seadra", 67), ("kingler", 65), ("golduck", 65)), boss_scale=2,
                    boss_clones=(TIDALWAVE, TIDALWAVE, TIDALWAVE), trainer="Replica Pack",
                    boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_UNDERTOW, puzzle="undertow"),
               # 5F, the Windswept Chasm (Fly): a broken ridge open to the sky, gaps too wide to jump (glide
               # across them with a Flying Pokémon), gusts blowing back (`puzzle` "chasm", scenes/chasm.py).
-              # A lone replica, a pair, a trio, then a giant Replica Dragonite's pack. All unleash Skyfall.
+              # A lone replica, a pair, a trio, then a giant Replica Dragonair's pack. All unleash Skyfall.
               Room("5f", "Windswept Chasm", 140, (Stair("down", "4f", 0), Stair("up", "6f", 1)),
-                   boss_group=(("dragonite", 67), ("aerodactyl", 66), ("pidgeot", 66)), boss_scale=2,
+                   boss_group=(("dragonair", 67), ("fearow", 66), ("golbat", 66)), boss_scale=2,
                    boss_clones=(SKYFALL, SKYFALL, SKYFALL), trainer="Replica Pack",
                    boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_CHASM, puzzle="chasm"),
               # 6F, the Blackthorn Warren (Flash and Cut), the first mixed room: the thorns grown on
               # into the dark, pitch black, walls of thorns to Cut. Its packs mix Blackout and Thorn
-              # Cage: a pair, two trios, then a giant Replica Gengar's pack.
+              # Cage: a pair, two trios, then a giant Replica Haunter's pack.
               Room("6f", "Blackthorn Warren", 140, (Stair("down", "5f", 0), Stair("up", "7f", 1)),
-                   boss_group=(("gengar", 68), ("victreebel", 66), ("venomoth", 66)), boss_scale=2,
+                   boss_group=(("haunter", 68), ("weepinbell", 66), ("venomoth", 66)), boss_scale=2,
                    boss_clones=(BLACKOUT, THORNS, THORNS), trainer="Replica Pack",
                    boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_BLACKTHORN, puzzle="thorns"),
               # 7F, the Drowned Quarry (Strength and Surf): a quarry the sea broke into, rocks falling into
               # water that runs back, surges rolling through. Its packs mix Avalanche and Tidal Wave: a
-              # pair, two trios, then a giant Replica Blastoise's pack.
+              # pair, two trios, then a giant Replica Kabutops's pack.
               Room("7f", "Drowned Quarry", 140, (Stair("down", "6f", 0), Stair("up", "8f", 1)),
-                   boss_group=(("blastoise", 68), ("kabutops", 67), ("golduck", 67)), boss_scale=2,
+                   boss_group=(("kabutops", 68), ("graveler", 67), ("golduck", 67)), boss_scale=2,
                    boss_clones=(TIDALWAVE, AVALANCHE, AVALANCHE), trainer="Replica Pack",
                    boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_QUARRY, puzzle="rockfall+undertow"),
               # 8F, the Starless Rift (Fly and Flash), the last mixed room: the broken ridge in a night
               # with no stars, pitch dark, gaps to glide. Its packs mix three specials each: Skyfall and
-              # Blackout with one more. A pair, two trios, then a giant Replica Charizard's pack.
+              # Blackout with one more. A pair, two trios, then a giant Replica Aerodactyl's pack.
               Room("8f", "Starless Rift", 150, (Stair("down", "7f", 0), Stair("up", "9f", 1)),
-                   boss_group=(("charizard", 68), ("alakazam", 67), ("machamp", 67)), boss_scale=2,
+                   boss_group=(("aerodactyl", 68), ("kadabra", 67), ("machoke", 67)), boss_scale=2,
                    boss_clones=(SKYFALL, BLACKOUT, AVALANCHE), trainer="Replica Pack",
                    boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_RIFT, puzzle="chasm"),
               # 9F, the Crystal Heart, the last room: a cavern of glowing crystal at the mountain's core,
               # pitch dark (Flash), a stretch for each of the others in turn: thorn walls (Cut), the
               # crumbling ceiling (Strength), a flooded basin (Surf), the chasm (Fly). Its packs bring
-              # three specials each; then the five giants of the rooms below, together, all five specials.
+              # three specials each; then a giant Replica Dragonair with four half-made copies (middle
+              # evolutions): all five specials.
               Room("9f", "Crystal Heart", 230, (Stair("down", "8f", 0), Stair("out", "indigo_plateau", 1)),
-                   boss_group=(("dragonite", 67), ("alakazam", 63), ("machamp", 63), ("venusaur", 63),
-                               ("gyarados", 63)), boss_scale=2,
+                   boss_group=(("dragonair", 66), ("kadabra", 57), ("machoke", 57), ("ivysaur", 57),
+                               ("wartortle", 57)), boss_scale=2,
                    boss_clones=(SKYFALL, BLACKOUT, AVALANCHE, THORNS, TIDALWAVE), trainer="Replica Pack",
                    boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_CRYSTAL,
                    puzzle="thorns>rockfall>undertow>chasm"),
@@ -158,7 +159,7 @@ ROUTES.update({r.key: r for r in [
                       clones=(AVALANCHE, TIDALWAVE, BLACKOUT)),
               Trainer("victory_9f_3", "Deepwater Trio", (("kingler", 67), ("aerodactyl", 67), ("parasect", 67)), 8, 0,
                       clones=(TIDALWAVE, SKYFALL, THORNS)),
-              Trainer("victory_9f_4", "Skybreak Trio", (("fearow", 66), ("starmie", 66), ("gengar", 66)), 8, 0,
+              Trainer("victory_9f_4", "Skybreak Trio", (("fearow", 66), ("starmie", 66), ("haunter", 66)), 8, 0,
                       clones=(SKYFALL, TIDALWAVE, BLACKOUT)),
           )),
 ]})
