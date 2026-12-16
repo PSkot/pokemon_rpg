@@ -2115,7 +2115,8 @@ rising); one every 5–7 s (the first 4 s after arriving), and with each
 psychic pulse (unless one came in the last 2 s). Falling down a gap, the
 Flying Pokémon carries the player back to the last ground stood on, and
 the fall takes **5%** of each party member's max HP (leaving at least 1
-HP; none in god mode).
+HP; none in god mode). The Starless Rift has the same gaps and gusts in the
+dark: the gaps' lips glow, and motes rise from them.
 
 ### Who can use an HM
 

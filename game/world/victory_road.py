@@ -13,13 +13,14 @@ has all five.
 Built so far: the Lightless Hollow (Flash's Blackout), the Rockfall
 Gallery (Strength's Avalanche), the Thornwood Hollow (Cut's Thorn Cage), the Undertow Grotto (Surf's
 Tidal Wave), the Windswept Chasm (Fly's Skyfall) and the mixed rooms the Blackthorn Warren
-(Blackout and Thorn Cage) and the Drowned Quarry (Avalanche and Tidal Wave). Until the rest is built, the last one's
+(Blackout and Thorn Cage) and the Drowned Quarry (Avalanche and Tidal Wave) and the
+Starless Rift (Skyfall and Blackout with a third). Until the rest is built, the last one's
 far doorway comes back out at the gate (as the Seafoam Islands' does).
 """
 
 from ..mechanics.loot import MID_BOSS
 from .instance import ROUTES, Room, Route, Stair, Trainer
-from .victory_themes import ROUTE_23, VICTORY_DARK, VICTORY_ROCKFALL, VICTORY_CHASM, VICTORY_THORNS, VICTORY_UNDERTOW, VICTORY_BLACKTHORN, VICTORY_QUARRY
+from .victory_themes import ROUTE_23, VICTORY_DARK, VICTORY_ROCKFALL, VICTORY_CHASM, VICTORY_THORNS, VICTORY_UNDERTOW, VICTORY_BLACKTHORN, VICTORY_QUARRY, VICTORY_RIFT
 
 BLACKOUT, AVALANCHE, THORNS, TIDALWAVE, SKYFALL = "blackout", "avalanche", "thorns", "tidalwave", "skyfall"
 
@@ -37,94 +38,107 @@ ROUTES.update({r.key: r for r in [
           )),
     # Victory Road, from the Pokémon League Gate. Its rooms bring in the
     # replicas' specials one at a time.
-    Route("victory_road", "Victory Road", VICTORY_DARK, maps=7, towns=("league_gate", "league_gate"),
+    Route("victory_road", "Victory Road", VICTORY_DARK, maps=8, towns=("league_gate", "league_gate"),
           boss_loot=MID_BOSS, needs=("victory_road", "done"),
           blocked="Machamp: OSS! Victory Road is closed to those without all eight badges.",
           rooms=(
               # 1F, the Lightless Hollow (Flash): pitch dark. A lone replica, a pair, then a giant
               # Replica Alakazam's pack guards the way on. All of them unleash Blackout.
               Room("1f", "Lightless Hollow", 110, (Stair("out", "league_gate", 0), Stair("up", "2f", 1)),
-                   boss_group=(("alakazam", 68), ("gengar", 66), ("electrode", 66)), boss_scale=2,
+                   boss_group=(("alakazam", 66), ("gengar", 65), ("electrode", 65)), boss_scale=2,
                    boss_clones=(BLACKOUT, BLACKOUT, BLACKOUT), trainer="Replica Pack",
                    boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_DARK),
               # 2F, the Rockfall Gallery (Strength): a crumbling cavern, rocks breaking off the ceiling
               # (`puzzle` "rockfall", scenes/rockfall.py). A lone replica, a pair, a trio, then a giant
               # Replica Machamp's pack. All of them unleash Avalanche.
               Room("2f", "Rockfall Gallery", 120, (Stair("down", "1f", 0), Stair("up", "3f", 1)),
-                   boss_group=(("machamp", 68), ("golem", 66), ("primeape", 66)), boss_scale=2,
+                   boss_group=(("machamp", 66), ("golem", 65), ("primeape", 65)), boss_scale=2,
                    boss_clones=(AVALANCHE, AVALANCHE, AVALANCHE), trainer="Replica Pack",
                    boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_ROCKFALL, puzzle="rockfall"),
               # 3F, the Thornwood Hollow (Cut): walls of thorns bar the way; Cut them down, but they
               # grow back (`puzzle` "thorns", scenes/thorns.py). A lone replica, a pair, a trio, then a
               # giant Replica Venusaur's pack. All of them unleash Thorn Cage.
               Room("3f", "Thornwood Hollow", 120, (Stair("down", "2f", 0), Stair("up", "4f", 1)),
-                   boss_group=(("venusaur", 69), ("exeggutor", 67), ("victreebel", 67)), boss_scale=2,
+                   boss_group=(("venusaur", 66), ("exeggutor", 65), ("victreebel", 65)), boss_scale=2,
                    boss_clones=(THORNS, THORNS, THORNS), trainer="Replica Pack",
                    boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_THORNS, puzzle="thorns"),
               # 4F, the Undertow Grotto (Surf): a flooded cave, its water running back to the way in, surges
               # rolling through (`puzzle` "undertow", scenes/undertow.py). A lone replica, a pair, a trio,
               # then a giant Replica Gyarados's pack. All of them unleash Tidal Wave.
               Room("4f", "Undertow Grotto", 130, (Stair("down", "3f", 0), Stair("up", "5f", 1)),
-                   boss_group=(("gyarados", 69), ("lapras", 67), ("starmie", 67)), boss_scale=2,
+                   boss_group=(("gyarados", 67), ("lapras", 65), ("starmie", 65)), boss_scale=2,
                    boss_clones=(TIDALWAVE, TIDALWAVE, TIDALWAVE), trainer="Replica Pack",
                    boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_UNDERTOW, puzzle="undertow"),
               # 5F, the Windswept Chasm (Fly): a broken ridge open to the sky, gaps too wide to jump (glide
               # across them with a Flying Pokémon), gusts blowing back (`puzzle` "chasm", scenes/chasm.py).
               # A lone replica, a pair, a trio, then a giant Replica Dragonite's pack. All unleash Skyfall.
               Room("5f", "Windswept Chasm", 140, (Stair("down", "4f", 0), Stair("up", "6f", 1)),
-                   boss_group=(("dragonite", 72), ("aerodactyl", 70), ("pidgeot", 70)), boss_scale=2,
+                   boss_group=(("dragonite", 67), ("aerodactyl", 66), ("pidgeot", 66)), boss_scale=2,
                    boss_clones=(SKYFALL, SKYFALL, SKYFALL), trainer="Replica Pack",
                    boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_CHASM, puzzle="chasm"),
               # 6F, the Blackthorn Warren (Flash and Cut), the first mixed room: the thorns grown on
               # into the dark, pitch black, walls of thorns to Cut. Its packs mix Blackout and Thorn
               # Cage: a pair, two trios, then a giant Replica Gengar's pack.
               Room("6f", "Blackthorn Warren", 140, (Stair("down", "5f", 0), Stair("up", "7f", 1)),
-                   boss_group=(("gengar", 73), ("victreebel", 71), ("venomoth", 71)), boss_scale=2,
+                   boss_group=(("gengar", 68), ("victreebel", 66), ("venomoth", 66)), boss_scale=2,
                    boss_clones=(BLACKOUT, THORNS, THORNS), trainer="Replica Pack",
                    boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_BLACKTHORN, puzzle="thorns"),
               # 7F, the Drowned Quarry (Strength and Surf): a quarry the sea broke into, rocks falling into
               # water that runs back, surges rolling through. Its packs mix Avalanche and Tidal Wave: a
               # pair, two trios, then a giant Replica Blastoise's pack.
-              Room("7f", "Drowned Quarry", 140, (Stair("down", "6f", 0), Stair("out", "league_gate", 1)),
-                   boss_group=(("blastoise", 71), ("kabutops", 69), ("golduck", 69)), boss_scale=2,
+              Room("7f", "Drowned Quarry", 140, (Stair("down", "6f", 0), Stair("up", "8f", 1)),
+                   boss_group=(("blastoise", 68), ("kabutops", 67), ("golduck", 67)), boss_scale=2,
                    boss_clones=(TIDALWAVE, AVALANCHE, AVALANCHE), trainer="Replica Pack",
                    boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_QUARRY, puzzle="rockfall+undertow"),
+              # 8F, the Starless Rift (Fly and Flash), the last mixed room: the broken ridge in a night
+              # with no stars, pitch dark, gaps to glide. Its packs mix three specials each: Skyfall and
+              # Blackout with one more. A pair, two trios, then a giant Replica Charizard's pack.
+              Room("8f", "Starless Rift", 150, (Stair("down", "7f", 0), Stair("out", "league_gate", 1)),
+                   boss_group=(("charizard", 68), ("alakazam", 67), ("machamp", 67)), boss_scale=2,
+                   boss_clones=(SKYFALL, BLACKOUT, AVALANCHE), trainer="Replica Pack",
+                   boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_RIFT, puzzle="chasm"),
           ),
           trainers=(  # (`map`: the room's place in `rooms`)
-              Trainer("victory_1f_1", "Lone Replica", (("electrode", 65),), 0, 0, clones=(BLACKOUT,)),
-              Trainer("victory_1f_2", "Replica Pair", (("hypno", 65), ("magneton", 65)), 0, 0,
+              Trainer("victory_1f_1", "Lone Replica", (("electrode", 64),), 0, 0, clones=(BLACKOUT,)),
+              Trainer("victory_1f_2", "Replica Pair", (("hypno", 64), ("magneton", 64)), 0, 0,
                       clones=(BLACKOUT, BLACKOUT)),
-              Trainer("victory_2f_1", "Lone Replica", (("golem", 66),), 1, 0, clones=(AVALANCHE,)),
-              Trainer("victory_2f_2", "Replica Pair", (("rhydon", 66), ("primeape", 66)), 1, 0,
+              Trainer("victory_2f_1", "Lone Replica", (("golem", 65),), 1, 0, clones=(AVALANCHE,)),
+              Trainer("victory_2f_2", "Replica Pair", (("rhydon", 65), ("primeape", 65)), 1, 0,
                       clones=(AVALANCHE, AVALANCHE)),
-              Trainer("victory_2f_3", "Rubble Trio", (("graveler", 65), ("machoke", 65), ("primeape", 65)), 1, 0,
+              Trainer("victory_2f_3", "Rubble Trio", (("graveler", 64), ("machoke", 64), ("primeape", 64)), 1, 0,
                       clones=(AVALANCHE, AVALANCHE, AVALANCHE)),
-              Trainer("victory_3f_1", "Lone Replica", (("vileplume", 67),), 2, 0, clones=(THORNS,)),
-              Trainer("victory_3f_2", "Replica Pair", (("victreebel", 67), ("parasect", 67)), 2, 0,
+              Trainer("victory_3f_1", "Lone Replica", (("vileplume", 65),), 2, 0, clones=(THORNS,)),
+              Trainer("victory_3f_2", "Replica Pair", (("victreebel", 65), ("parasect", 65)), 2, 0,
                       clones=(THORNS, THORNS)),
-              Trainer("victory_3f_3", "Bramble Trio", (("tangela", 66), ("exeggutor", 66), ("venomoth", 66)), 2, 0,
+              Trainer("victory_3f_3", "Bramble Trio", (("tangela", 65), ("exeggutor", 65), ("venomoth", 65)), 2, 0,
                       clones=(THORNS, THORNS, THORNS)),
-              Trainer("victory_4f_1", "Lone Replica", (("cloyster", 68),), 3, 0, clones=(TIDALWAVE,)),
-              Trainer("victory_4f_2", "Replica Pair", (("golduck", 68), ("kingler", 68)), 3, 0,
+              Trainer("victory_4f_1", "Lone Replica", (("cloyster", 66),), 3, 0, clones=(TIDALWAVE,)),
+              Trainer("victory_4f_2", "Replica Pair", (("golduck", 66), ("kingler", 66)), 3, 0,
                       clones=(TIDALWAVE, TIDALWAVE)),
-              Trainer("victory_4f_3", "Riptide Trio", (("seadra", 67), ("tentacruel", 67), ("starmie", 67)), 3, 0,
+              Trainer("victory_4f_3", "Riptide Trio", (("seadra", 65), ("tentacruel", 65), ("starmie", 65)), 3, 0,
                       clones=(TIDALWAVE, TIDALWAVE, TIDALWAVE)),
-              Trainer("victory_5f_1", "Lone Replica", (("aerodactyl", 69),), 4, 0, clones=(SKYFALL,)),
-              Trainer("victory_5f_2", "Replica Pair", (("pidgeot", 69), ("fearow", 69)), 4, 0,
+              Trainer("victory_5f_1", "Lone Replica", (("aerodactyl", 66),), 4, 0, clones=(SKYFALL,)),
+              Trainer("victory_5f_2", "Replica Pair", (("pidgeot", 66), ("fearow", 66)), 4, 0,
                       clones=(SKYFALL, SKYFALL)),
-              Trainer("victory_5f_3", "Gale Trio", (("golbat", 69), ("butterfree", 69), ("fearow", 69)), 4, 0,
+              Trainer("victory_5f_3", "Gale Trio", (("golbat", 66), ("butterfree", 66), ("fearow", 66)), 4, 0,
                       clones=(SKYFALL, SKYFALL, SKYFALL)),
-              Trainer("victory_6f_1", "Replica Pair", (("haunter", 70), ("vileplume", 70)), 5, 0,
+              Trainer("victory_6f_1", "Replica Pair", (("haunter", 66), ("vileplume", 66)), 5, 0,
                       clones=(BLACKOUT, THORNS)),
-              Trainer("victory_6f_2", "Nightshade Trio", (("hypno", 70), ("parasect", 70), ("golbat", 70)), 5, 0,
+              Trainer("victory_6f_2", "Nightshade Trio", (("hypno", 66), ("parasect", 66), ("golbat", 66)), 5, 0,
                       clones=(BLACKOUT, THORNS, BLACKOUT)),
-              Trainer("victory_6f_3", "Briar Trio", (("tangela", 70), ("haunter", 70), ("exeggutor", 70)), 5, 0,
+              Trainer("victory_6f_3", "Briar Trio", (("tangela", 66), ("haunter", 66), ("exeggutor", 66)), 5, 0,
                       clones=(THORNS, BLACKOUT, THORNS)),
-              Trainer("victory_7f_1", "Replica Pair", (("kabutops", 70), ("golduck", 70)), 6, 0,
+              Trainer("victory_7f_1", "Replica Pair", (("kabutops", 67), ("golduck", 67)), 6, 0,
                       clones=(AVALANCHE, TIDALWAVE)),
-              Trainer("victory_7f_2", "Quarry Trio", (("seadra", 69), ("golduck", 69), ("kingler", 69)), 6, 0,
+              Trainer("victory_7f_2", "Quarry Trio", (("seadra", 67), ("golduck", 67), ("kingler", 67)), 6, 0,
                       clones=(TIDALWAVE, AVALANCHE, TIDALWAVE)),
-              Trainer("victory_7f_3", "Breakwater Trio", (("onix", 69), ("cloyster", 69), ("kabutops", 69)), 6, 0,
+              Trainer("victory_7f_3", "Breakwater Trio", (("onix", 67), ("cloyster", 67), ("kabutops", 67)), 6, 0,
                       clones=(AVALANCHE, TIDALWAVE, AVALANCHE)),
+              Trainer("victory_8f_1", "Replica Pair", (("aerodactyl", 67), ("haunter", 67)), 7, 0,
+                      clones=(SKYFALL, BLACKOUT)),
+              Trainer("victory_8f_2", "Eclipse Trio", (("golbat", 67), ("hypno", 67), ("golem", 67)), 7, 0,
+                      clones=(SKYFALL, BLACKOUT, AVALANCHE)),
+              Trainer("victory_8f_3", "Tempest Trio", (("pidgeot", 67), ("electrode", 67), ("vileplume", 67)), 7, 0,
+                      clones=(SKYFALL, BLACKOUT, THORNS)),
           )),
 ]})

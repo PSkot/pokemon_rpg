@@ -1051,10 +1051,10 @@ five.
 
 - **The Lightless Hollow** (room "1f", Flash; theme `VICTORY_DARK`: pitch
   dark, `Theme.dark`): wild Golbat, Graveler, Machoke, Onix and Marowak
-  (Lv62–65). Packs, all with Blackout: **Lone Replica** (Electrode 65),
-  **Replica Pair** (Hypno 65, Magneton 65); a giant **Replica Alakazam 68**
-  with Gengar 66 and Electrode 66 guards the way on (a fancy chest).
-- **Balance** (each fight on its own, a party of three at Lv66/65/65 with
+  (Lv62–64). Packs, all with Blackout: **Lone Replica** (Electrode 64),
+  **Replica Pair** (Hypno 64, Magneton 64); a giant **Replica Alakazam 66**
+  with Gengar 65 and Electrode 65 guards the way on (a fancy chest).
+- **Balance** (each fight on its own, a party of three at Lv65/64/64 with
   an Electric or Psychic answerer): the boss pack about 99% with every
   Blackout answered, 80% with 60% answered, 40% with none.
   Its far ladder goes up to:
@@ -1063,12 +1063,12 @@ five.
   `walls/victory_rockfall.png` with faint violet glints in the cracks, and
   battle backdrop `backdrops/victory_rockfall.png`; `Room.puzzle` "rockfall": rocks
   break off the ceiling, see `mechanics.md`, *Rockfall*): wild Graveler,
-  Machoke, Onix, Primeape and Marowak (Lv63–66). Packs, all with
-  Avalanche: **Lone Replica** (Golem 66), **Replica Pair** (Rhydon 66,
-  Primeape 66), **Rubble Trio** (Graveler 65, Machoke 65, Primeape 65); a
-  giant **Replica Machamp 68** with Golem 66 and Primeape 66 guards the way
+  Machoke, Onix, Primeape and Marowak (Lv63–65). Packs, all with
+  Avalanche: **Lone Replica** (Golem 65), **Replica Pair** (Rhydon 65,
+  Primeape 65), **Rubble Trio** (Graveler 64, Machoke 64, Primeape 64); a
+  giant **Replica Machamp 66** with Golem 65 and Primeape 65 guards the way
   on (a fancy chest).
-- **Balance** (as above, at Lv67/66/66 with a Fighting, Rock or Ground
+- **Balance** (as above, at Lv65/65/65 with a Fighting, Rock or Ground
   answerer): the boss pack 85–100% with every Avalanche answered; with 60%
   answered, 35–100%: it leans on the team (Water walks it; Electric moves
   don't touch its Ground types), the room's step up from the Hollow.
@@ -1080,11 +1080,11 @@ five.
   bramble's arches over a wide, flat floor; `Room.puzzle` "thorns": walls of thorns bar the way, Cut
   them down and go before they grow back, see `mechanics.md`, *Thorn
   walls*): wild Venomoth, Parasect, Gloom, Weepinbell and Golbat
-  (Lv64–67). Packs, all with Thorn Cage: **Lone Replica** (Vileplume 67),
-  **Replica Pair** (Victreebel 67, Parasect 67), **Bramble Trio** (Tangela
-  66, Exeggutor 66, Venomoth 66); a giant **Replica Venusaur 69** with
-  Exeggutor 67 and Victreebel 67 guards the way on (a fancy chest).
-- **Balance** (as above, at Lv68/67/67 with a Grass or Bug answerer): the
+  (Lv64–65). Packs, all with Thorn Cage: **Lone Replica** (Vileplume 65),
+  **Replica Pair** (Victreebel 65, Parasect 65), **Bramble Trio** (Tangela
+  65, Exeggutor 65, Venomoth 65); a giant **Replica Venusaur 66** with
+  Exeggutor 65 and Victreebel 65 guards the way on (a fancy chest).
+- **Balance** (as above, at Lv66/65/65 with a Grass or Bug answerer): the
   boss pack 85–97% with every Thorn Cage answered, 47–90% with 60%
   answered, 0–42% with none (Fire walks it; an all-Grass team struggles).
   Its far ladder goes up (with Surf only) to:
@@ -1095,12 +1095,12 @@ five.
   backdrop `backdrops/victory_undertow.png`, a wet stone shelf;
   `Room.puzzle` "undertow": the water runs back towards the way in and
   surges roll through it, see `mechanics.md`, *Undertow*): wild Tentacruel,
-  Golduck, Seaking, Dewgong and Golbat (Lv65–68). Packs, all with Tidal
-  Wave: **Lone Replica** (Cloyster 68), **Replica Pair** (Golduck 68,
-  Kingler 68), **Riptide Trio** (Seadra 67, Tentacruel 67, Starmie 67); a
-  giant **Replica Gyarados 69** with Lapras 67 and Starmie 67 guards the
+  Golduck, Seaking, Dewgong and Golbat (Lv64–66). Packs, all with Tidal
+  Wave: **Lone Replica** (Cloyster 66), **Replica Pair** (Golduck 66,
+  Kingler 66), **Riptide Trio** (Seadra 65, Tentacruel 65, Starmie 65); a
+  giant **Replica Gyarados 67** with Lapras 65 and Starmie 65 guards the
   way on (a fancy chest).
-- **Balance** (as above, at Lv69/68/68 with a Water answerer): the boss
+- **Balance** (as above, at Lv66/66/66 with a Water answerer): the boss
   pack 72–95% with every Tidal Wave answered, 15–60% with 60% answered,
   0–35% with none: answering it matters more than in any room before.
   Its far ladder goes up (with Fly only) to:
@@ -1111,10 +1111,10 @@ five.
   and battle backdrop `backdrops/victory_chasm.png`, a stone shelf under
   slabs hanging in a violet aura; `Room.puzzle` "chasm": gaps too wide to jump, glided across with a
   Flying Pokémon, and gusts, see `mechanics.md`, *Wind chasm*): wild
-  Fearow, Golbat, Pidgeot, Venomoth and Aerodactyl (Lv66–69). Packs, all
-  with Skyfall: **Lone Replica** (Aerodactyl 69), **Replica Pair** (Pidgeot
-  69, Fearow 69), **Gale Trio** (Golbat 69, Butterfree 69, Fearow 69); a
-  giant **Replica Dragonite 72** with Aerodactyl 70 and Pidgeot 70 guards
+  Fearow, Golbat, Pidgeot, Venomoth and Aerodactyl (Lv65–66). Packs, all
+  with Skyfall: **Lone Replica** (Aerodactyl 66), **Replica Pair** (Pidgeot
+  66, Fearow 66), **Gale Trio** (Golbat 66, Butterfree 66, Fearow 66); a
+  giant **Replica Dragonite 67** with Aerodactyl 66 and Pidgeot 66 guards
   the way on (a fancy chest).
 - **Balance** (sim, four Lv-matched teams): the boss falls 65–97% with
   every Skyfall answered, 37–72% with 60% answered, 2–67% with none, a
@@ -1125,12 +1125,12 @@ five.
   the dark, pitch black, the walls' violet buds glowing beyond Flash's
   light; battle backdrop `backdrops/victory_blackthorn.png`, a pool of pale
   light on stone, thorns fading into the dark; `Room.puzzle` "thorns", see `mechanics.md`, *Thorn walls*): wild
-  Haunter, Venomoth, Parasect, Golbat and Gloom (Lv67–70). Packs mixing
-  Blackout and Thorn Cage: **Replica Pair** (Haunter 70 Blackout,
-  Vileplume 70 Thorn Cage), **Nightshade Trio** (Hypno 70 Blackout,
-  Parasect 70 Thorn Cage, Golbat 70 Blackout), **Briar Trio** (Tangela 70
-  Thorn Cage, Haunter 70 Blackout, Exeggutor 70 Thorn Cage); a giant
-  **Replica Gengar 73** (Blackout) with Victreebel 71 and Venomoth 71
+  Haunter, Venomoth, Parasect, Golbat and Gloom (Lv65–67). Packs mixing
+  Blackout and Thorn Cage: **Replica Pair** (Haunter 66 Blackout,
+  Vileplume 66 Thorn Cage), **Nightshade Trio** (Hypno 66 Blackout,
+  Parasect 66 Thorn Cage, Golbat 66 Blackout), **Briar Trio** (Tangela 66
+  Thorn Cage, Haunter 66 Blackout, Exeggutor 66 Thorn Cage); a giant
+  **Replica Gengar 68** (Blackout) with Victreebel 66 and Venomoth 66
   (Thorn Cage) guards the way on (a fancy chest).
 - **Balance** (sim, four Lv-matched teams): the boss falls 85–92% with
   every special answered, 40–75% with 60% answered, 2–47% with none; the
@@ -1145,18 +1145,34 @@ five.
   "rockfall+undertow": rocks fall (splashing into the water) while the
   current runs back and surges roll through, see `mechanics.md`,
   *Rockfall* and *Undertow*): wild Kabutops, Omastar, Golduck, Kingler and
-  Tentacruel (Lv68–71). Packs mixing Avalanche and Tidal Wave: **Replica
-  Pair** (Kabutops 70 Avalanche, Golduck 70 Tidal Wave), **Quarry Trio**
-  (Seadra 69 Tidal Wave, Golduck 69 Avalanche, Kingler 69 Tidal Wave),
-  **Breakwater Trio** (Onix 69 Avalanche, Cloyster 69 Tidal Wave, Kabutops
-  69 Avalanche); a giant **Replica Blastoise 71** (Tidal Wave) with Kabutops
-  69 and Golduck 69 (Avalanche) guards the way on (a fancy chest).
+  Tentacruel (Lv66–67). Packs mixing Avalanche and Tidal Wave: **Replica
+  Pair** (Kabutops 67 Avalanche, Golduck 67 Tidal Wave), **Quarry Trio**
+  (Seadra 67 Tidal Wave, Golduck 67 Avalanche, Kingler 67 Tidal Wave),
+  **Breakwater Trio** (Onix 67 Avalanche, Cloyster 67 Tidal Wave, Kabutops
+  67 Avalanche); a giant **Replica Blastoise 68** (Tidal Wave) with Kabutops
+  67 and Golduck 67 (Avalanche) guards the way on (a fancy chest).
 - **Balance** (sim, four Lv-matched teams, each with a Water Pokémon, as
   Surf is needed to get in): the boss falls 65–90% with every special
   answered, 30–82% with 60% answered, 5–47% with none; the Quarry Trio
   falls 0–57% with none answered.
-- **For now** the Quarry's far doorway comes back out at the gate (as the
-  Seafoam Islands' does); the last mixed room comes next.
+  Its far ladder goes up (with Fly only) to:
+- **The Starless Rift** (room "8f", the last mixed room, Fly and Flash;
+  theme `VICTORY_RIFT`: the broken ridge again, in a night with no stars,
+  pitch dark; `Room.puzzle` "chasm", see `mechanics.md`, *Wind chasm*):
+  wild Golbat, Haunter, Fearow, Venomoth and Aerodactyl (Lv66–67). Packs
+  mixing three specials, Skyfall and Blackout with one more: **Replica
+  Pair** (Aerodactyl 67 Skyfall, Haunter 67 Blackout), **Eclipse Trio**
+  (Golbat 67 Skyfall, Hypno 67 Blackout, Golem 67 Avalanche), **Tempest
+  Trio** (Pidgeot 67 Skyfall, Electrode 67 Blackout, Vileplume 67 Thorn
+  Cage); a giant **Replica Charizard 68** (Skyfall) with Alakazam 67
+  (Blackout) and Machamp 67 (Avalanche) guards the way on (a fancy chest).
+- **Balance:** being measured.
+- **For now** the Rift's far doorway comes back out at the gate (as the
+  Seafoam Islands' does); the last chamber, with all five specials, comes
+  next.
+- **Levels:** Victory Road climbs from Lv62 to Lv68 (a party arrives
+  around Lv64 from the Earth Badge): nothing reaches 70 before the
+  League.
 
 ### Ancient Pokémon
 

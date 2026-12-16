@@ -424,6 +424,26 @@ def check_victory_road() -> int:
         assert all(m.hp == 1 for m in g.party), "a rock in the water, never knocking one out"
         check.frame(scene)
         n += 1
+        # The Quarry's far ladder goes up to the Starless Rift (Fly first), the last mixed room: the
+        # chasm in the dark, every gap still glided across; its packs mix three specials each.
+        assert cave.rooms[6].stairs[-1].to == "8f"
+        inst.index = 7
+        g.party[1] = Monster.create("pidgeot", 66)
+        scene = OverworldScene(inst, g, arrive="7f")
+        chasm, lv = scene.chasm, scene.level
+        assert lv.theme.dark and chasm and len(chasm.gaps) >= 3, "the Starless Rift"
+        packs = [w for w in scene.wild if w.clones]
+        for pack in packs:
+            battle = scene._battle(pack, g.party, pack.encounter, "Replica Pack", 0, boss=pack is packs[-1])
+            kinds = {e.monster.clone for e in battle.enemies}
+            assert {"skyfall", "blackout"} <= kinds and len(kinds) == len(battle.enemies), "three specials mixed"
+        chasm.wait = 99
+        for m in g.party:
+            m.hp = m.max_hp
+        for gap in chasm.gaps:
+            assert not leap(gap, True) and scene.player.x > gap.right, f"glided across the gap at {gap.col}"
+        check.frame(scene)
+        n += 1
     except Exception:
         check.fail("victory_road")
     return n

@@ -795,13 +795,15 @@ class OverworldScene(MapScene):
             canvas.scroll(*self.rockfall.offset())
 
     def draw_over_dark(self, canvas: pygame.Surface) -> None:
-        if self.level.theme.dark and (self.thorns or any(wild.clones for wild in self.wild)):
-            glows = pygame.Surface(settings.LOGICAL_SIZE, pygame.SRCALPHA)  # (replicas and thorn buds glow)
+        if self.level.theme.dark and (self.thorns or self.chasm or any(wild.clones for wild in self.wild)):
+            glows = pygame.Surface(settings.LOGICAL_SIZE, pygame.SRCALPHA)  # (replicas, thorn buds, gaps glow)
             for wild in self.wild:
                 if wild.clones:
                     wild.draw_glow(glows, self.camera, self.t)
             if self.thorns:
                 self.thorns.draw_glow(glows, self.camera, self.t)
+            if self.chasm:
+                self.chasm.draw_glow(glows, self.camera, self.t)
             cut_light(glows, self.player.x - self.camera, self.player.feet_y - 14, self.t)
             canvas.blit(glows, (0, 0))
         if self.aura:

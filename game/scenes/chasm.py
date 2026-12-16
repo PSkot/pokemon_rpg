@@ -42,6 +42,10 @@ HAZE = (190, 214, 238)
 STREAK = (240, 248, 255)
 
 
+LIP_GLOW = (200, 180, 255)  # a gap's lips and motes, glowing in the dark
+MOTES = 8
+
+
 class Gap:
     def __init__(self, col: int, width: int):
         self.col, self.width = col, width
@@ -211,6 +215,27 @@ class WindChasm:
                 for k in (-1, 0, 1):
                     pygame.draw.circle(layer, CLOUD, (round(x + k * r * 0.8), round(y - (k == 0) * r * 0.3)),
                                        round(r * (0.7 if k else 1)))
+
+    def draw_glow(self, surface: pygame.Surface, camera: float, t: float) -> None:
+        """In the dark (the Starless Rift): the gaps' lips glow faintly and
+        motes ride the updraft, so a gap shows beyond Flash's light."""
+        w = surface.get_width()
+        for g in self.gaps:
+            if g.right < camera - 20 or g.left > camera + w + 20:
+                continue
+            for col, side in ((g.col - 1, 1), (g.col + g.width, -1)):  # the lips, and a glow down the drop
+                x = (col + (side > 0)) * TILE - round(camera)
+                y = self.level.surface[col] * TILE
+                pulse = 0.5 + 0.5 * math.sin(t * 2.5 + col)
+                for k in range(12):
+                    a = round((110 + 80 * pulse) * (1 - k / 12))
+                    surface.fill(LIP_GLOW + (a,), (x - (side < 0) * 5, y + k * 6, 5, 6))
+                surface.fill(LIP_GLOW + (round(170 + 85 * pulse),), (x - 14 if side > 0 else x, y - 2, 14, 3))
+            for k in range(MOTES):  # motes rising out of the gap
+                x = g.left + (k * 37.7) % (g.right - g.left) - camera
+                rise = (t * (30 + k % 3 * 12) + k * 53) % 200
+                y = surface.get_height() - rise
+                surface.fill(LIP_GLOW + (round(140 * min(1.0, rise / 60) * (1 - rise / 200)),), (round(x), round(y), 2, 2))
 
     def draw_front(self, layer: pygame.Surface, player, t: float, camera: int) -> None:
         """The wind: streaks blowing left (a few as it rises, many in a
