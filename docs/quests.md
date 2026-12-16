@@ -1055,8 +1055,8 @@ five.
   **Replica Pair** (Hypno 64, Magneton 64); a giant **Replica Alakazam 66**
   with Gengar 65 and Electrode 65 guards the way on (a fancy chest).
 - **Balance** (each fight on its own, a party of three at Lv65/64/64 with
-  an Electric or Psychic answerer): the boss pack about 99% with every
-  Blackout answered, 80% with 60% answered, 40% with none.
+  an Electric or Psychic answerer): the boss pack 97–100% with every
+  Blackout answered, 60–95% with 60% answered, 27–55% with none.
   Its far ladder goes up to:
 - **The Rockfall Gallery** (room "2f", Strength; theme `VICTORY_ROCKFALL`:
   a crumbling cavern of layered amber rock, lit, its painted far wall
@@ -1069,8 +1069,8 @@ five.
   giant **Replica Machamp 66** with Golem 65 and Primeape 65 guards the way
   on (a fancy chest).
 - **Balance** (as above, at Lv65/65/65 with a Fighting, Rock or Ground
-  answerer): the boss pack 85–100% with every Avalanche answered; with 60%
-  answered, 35–100%: it leans on the team (Water walks it; Electric moves
+  answerer): the boss pack 92–100% with every Avalanche answered; with 60%
+  answered, 47–97% (5–87% with none): it leans on the team (Water walks it; Electric moves
   don't touch its Ground types), the room's step up from the Hollow.
   Its far ladder goes up to:
 - **The Thornwood Hollow** (room "3f", Cut; theme `VICTORY_THORNS`: a
@@ -1085,8 +1085,8 @@ five.
   65, Exeggutor 65, Venomoth 65); a giant **Replica Venusaur 66** with
   Exeggutor 65 and Victreebel 65 guards the way on (a fancy chest).
 - **Balance** (as above, at Lv66/65/65 with a Grass or Bug answerer): the
-  boss pack 85–97% with every Thorn Cage answered, 47–90% with 60%
-  answered, 0–42% with none (Fire walks it; an all-Grass team struggles).
+  boss pack 92–100% with every Thorn Cage answered, 42–85% with 60%
+  answered, 2–57% with none (Fire walks it; an all-Grass team struggles).
   Its far ladder goes up (with Surf only) to:
 - **The Undertow Grotto** (room "4f", Surf; theme `VICTORY_UNDERTOW`: a
   flooded cave of slate-blue rock over deep teal water, crossed by Surf,
@@ -1101,8 +1101,8 @@ five.
   giant **Replica Gyarados 67** with Lapras 65 and Starmie 65 guards the
   way on (a fancy chest).
 - **Balance** (as above, at Lv66/66/66 with a Water answerer): the boss
-  pack 72–95% with every Tidal Wave answered, 15–60% with 60% answered,
-  0–35% with none: answering it matters more than in any room before.
+  pack 67–97% with every Tidal Wave answered, 15–52% with 60% answered,
+  0–25% with none: answering it matters more than in any room before.
   Its far ladder goes up (with Fly only) to:
 - **The Windswept Chasm** (room "5f", Fly; theme `VICTORY_CHASM`: a
   broken ridge high in the mountain, open to the sky, pale wind-scoured
@@ -1116,8 +1116,8 @@ five.
   66, Fearow 66), **Gale Trio** (Golbat 66, Butterfree 66, Fearow 66); a
   giant **Replica Dragonite 67** with Aerodactyl 66 and Pidgeot 66 guards
   the way on (a fancy chest).
-- **Balance** (sim, four Lv-matched teams): the boss falls 65–97% with
-  every Skyfall answered, 37–72% with 60% answered, 2–67% with none, a
+- **Balance** (sim, four Lv-matched teams): the boss falls 65–100% with
+  every Skyfall answered, 42–85% with 60% answered, 12–67% with none, a
   step up from the Grotto.
   Its far ladder goes up to:
 - **The Blackthorn Warren** (room "6f", the first mixed room, Flash and
@@ -1132,9 +1132,9 @@ five.
   Thorn Cage, Haunter 66 Blackout, Exeggutor 66 Thorn Cage); a giant
   **Replica Gengar 68** (Blackout) with Victreebel 66 and Venomoth 66
   (Thorn Cage) guards the way on (a fancy chest).
-- **Balance** (sim, four Lv-matched teams): the boss falls 85–92% with
-  every special answered, 40–75% with 60% answered, 2–47% with none; the
-  trios fall 10–37% with none answered.
+- **Balance** (sim, four Lv-matched teams): the boss falls 87–97% with
+  every special answered, 52–82% with 60% answered, 10–50% with none; the
+  trios fall 7–65% with none answered.
   Its far ladder goes up (with Surf only) to:
 - **The Drowned Quarry** (room "7f", the second mixed room, Strength and
   Surf; theme `VICTORY_QUARRY`: a sandstone quarry the sea broke into,
@@ -1152,9 +1152,9 @@ five.
   67 Avalanche); a giant **Replica Blastoise 68** (Tidal Wave) with Kabutops
   67 and Golduck 67 (Avalanche) guards the way on (a fancy chest).
 - **Balance** (sim, four Lv-matched teams, each with a Water Pokémon, as
-  Surf is needed to get in): the boss falls 65–90% with every special
-  answered, 30–82% with 60% answered, 5–47% with none; the Quarry Trio
-  falls 0–57% with none answered.
+  Surf is needed to get in): the boss falls 62–90% with every special
+  answered, 25–62% with 60% answered, 0–47% with none; the Quarry Trio
+  falls 0–52% with none answered.
   Its far ladder goes up (with Fly only) to:
 - **The Starless Rift** (room "8f", the last mixed room, Fly and Flash;
   theme `VICTORY_RIFT`: the broken ridge again, in a night with no stars,
@@ -1166,7 +1166,10 @@ five.
   Trio** (Pidgeot 67 Skyfall, Electrode 67 Blackout, Vileplume 67 Thorn
   Cage); a giant **Replica Charizard 68** (Skyfall) with Alakazam 67
   (Blackout) and Machamp 67 (Avalanche) guards the way on (a fancy chest).
-- **Balance:** being measured.
+- **Balance** (sim, four Lv68/67/67 teams, each with a Flying Pokémon, as
+  Fly is needed to get in): the boss falls 17–97% with every special
+  answered (a Grass-led team loses to Charizard), 12–72% with 60%
+  answered, 0–47% with none; the packs of three fall 5–85% with none.
 - **For now** the Rift's far doorway comes back out at the gate (as the
   Seafoam Islands' does); the last chamber, with all five specials, comes
   next.
