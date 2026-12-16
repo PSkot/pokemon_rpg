@@ -1138,7 +1138,10 @@ five.
   Its far ladder goes up (with Surf only) to:
 - **The Drowned Quarry** (room "7f", the second mixed room, Strength and
   Surf; theme `VICTORY_QUARRY`: a sandstone quarry the sea broke into,
-  warm cracked rock over murky green water; `Room.puzzle`
+  warm cracked rock over murky green water, its painted far wall
+  `walls/victory_quarry.png` the sea pouring through a breach in terraced
+  sandstone veined violet, battle backdrop `backdrops/victory_quarry.png`
+  a stone floor before thin waterfalls; `Room.puzzle`
   "rockfall+undertow": rocks fall (splashing into the water) while the
   current runs back and surges roll through, see `mechanics.md`,
   *Rockfall* and *Undertow*): wild Kabutops, Omastar, Golduck, Kingler and

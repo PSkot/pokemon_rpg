@@ -181,8 +181,9 @@ VICTORY_QUARRY = replace(
         PoolEntry("kingler", 20, (68, 70)),
         PoolEntry("tentacruel", 20, (68, 70)),
     ),
-    backdrop=replace(VICTORY_UNDERTOW.backdrop, sky_top=(40, 30, 20), sky_bottom=(96, 80, 58)),
-    cave=replace(VICTORY_ROCKFALL.cave, wall="victory_rockfall.png", dim=30),
+    backdrop=replace(VICTORY_UNDERTOW.backdrop, art="victory_quarry.png", sky_top=(40, 30, 20),
+                     sky_bottom=(96, 80, 58), shadow=(70, 52, 34)),
+    cave=replace(VICTORY_ROCKFALL.cave, wall="victory_quarry.png", dim=30),
     decor="digletts_cave",
     water=((70, 120, 110), (24, 52, 50)),
 )
