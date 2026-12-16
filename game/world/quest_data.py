@@ -1530,6 +1530,22 @@ QUESTS = {q.key: q for q in [
                        ("", "A pressure pushes at the back of your mind, faint but steady, from somewhere deep "
                             "inside the mountain...")),
     ),
+    # Victory Road itself (world/victory_road.py): nine rooms of replicas,
+    # up through the mountain to the Indigo Plateau.
+    Quest(
+        "indigo_plateau", "Victory Road",
+        "Past the Pokémon League Gate, Victory Road climbs through the mountain to the Indigo Plateau. Strange "
+        "glowing copies of Pokémon fill its caves, and every power the HMs give will be needed to get through.",
+        requires=("victory_road",),
+        steps=(Step("reach", "indigo_plateau", "Climb Victory Road (from the Pokémon League Gate) to the Indigo "
+                                              "Plateau"),),
+        money=6000, xp=6000,
+        rewards=(("medicine", "Full Restore", 2), ("medicine", "Revive", 2), ("gear", None, "Epic", 68)),
+        done_dialogue=(("", "Out of the dark, into thin cold air: the Indigo Plateau. The Pokémon League stands "
+                            "at the top of the world."),
+                       ("", "Behind you, deep in the mountain, the pressure fades... but it hasn't gone. "
+                            "Whatever made those copies is still out there, waiting.")),
+    ),
     # Fossils (world/fossils.py): the Cinnabar Lab's scientist hands over an
     # Excavation Kit; glinting rocks turn up in old caves (Mt. Moon always
     # holds a fossil); the Lab revives what's dug up.

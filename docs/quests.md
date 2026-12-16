@@ -1038,7 +1038,13 @@ the Route 8 Gate (east).
 - **Rewards:** ₽4,400, 4,200 XP, 3 Hyper Potions, 2 Max Potions and a
   **Rare** gear piece (item level 66). Victory Road opens.
 
-### Victory Road (being built)
+### Victory Road
+
+Quest "indigo_plateau", started when *The Road to the League* is done:
+climb Victory Road to the **Indigo Plateau** (town "indigo_plateau": a
+Pokémon Center, and a Machamp at the Pokémon League's doors, shut for
+now). **Rewards:** ₽6,000, 6,000 XP, 2 Full Restores, 2 Revives and an
+**Epic** gear piece (item level 68).
 
 Route "victory_road" (`world/victory_road.py`), from the Pokémon League
 Gate: Mewtwo's power is felt here (a faint psychic pulse ripples through
@@ -1170,9 +1176,26 @@ five.
   Fly is needed to get in): the boss falls 17–97% with every special
   answered (a Grass-led team loses to Charizard), 12–72% with 60%
   answered, 0–47% with none; the packs of three fall 5–85% with none.
-- **For now** the Rift's far doorway comes back out at the gate (as the
-  Seafoam Islands' does); the last chamber, with all five specials, comes
-  next.
+  Its far ladder goes up (with Surf and Fly) to:
+- **The Crystal Heart** (room "9f", the last room, all five; theme
+  `VICTORY_CRYSTAL`: a vast cavern of glowing crystal at the mountain's
+  core, pitch dark; `Room.puzzle` "thorns>rockfall>undertow>chasm", a
+  stretch of the room each, see `mechanics.md`, *The Crystal Heart*): wild
+  Haunter, Golbat, Golem, Electrode, Kabutops and Venomoth (Lv66–67).
+  Packs with three specials each, all different: **Thornlight Trio**
+  (Vileplume 67 Thorn Cage, Electrode 67 Blackout, Golem 67 Avalanche),
+  **Shatter Trio** (Rhydon 67 Avalanche, Cloyster 67 Tidal Wave, Hypno 67
+  Blackout), **Deepwater Trio** (Kingler 67 Tidal Wave, Aerodactyl 67
+  Skyfall, Parasect 67 Thorn Cage), **Skybreak Trio** (Fearow 67 Skyfall,
+  Starmie 67 Tidal Wave, Gengar 67 Blackout); then the five giants of the
+  rooms below together, all five specials: a giant **Replica Dragonite 68**
+  (Skyfall) with Alakazam 66 (Blackout), Machamp 66 (Avalanche), Venusaur
+  66 (Thorn Cage) and Gyarados 66 (Tidal Wave) guards the way out (a fancy
+  chest). Its far doorway comes out at the Indigo Plateau.
+- **Balance** (sim, four Lv68/67/67 teams, each with a Water and a Flying
+  Pokémon): the packs fall 20–85% with none answered (the Skybreak Trio at
+  Lv66 the hardest, 0–35%). The boss is being tuned: a party of three wins
+  only 0–42% with every special answered, a party of four 25–82%.
 - **Levels:** Victory Road climbs from Lv62 to Lv68 (a party arrives
   around Lv64 from the Earth Badge): nothing reaches 70 before the
   League.

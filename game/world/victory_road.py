@@ -14,13 +14,15 @@ Built so far: the Lightless Hollow (Flash's Blackout), the Rockfall
 Gallery (Strength's Avalanche), the Thornwood Hollow (Cut's Thorn Cage), the Undertow Grotto (Surf's
 Tidal Wave), the Windswept Chasm (Fly's Skyfall) and the mixed rooms the Blackthorn Warren
 (Blackout and Thorn Cage) and the Drowned Quarry (Avalanche and Tidal Wave) and the
-Starless Rift (Skyfall and Blackout with a third). Until the rest is built, the last one's
-far doorway comes back out at the gate (as the Seafoam Islands' does).
+Starless Rift (Skyfall and Blackout with a third), then the last room, the Crystal Heart:
+pitch dark, a stretch for each of the other four (thorns, rockfall, a flooded basin, the
+chasm; scenes/gauntlet.py), its packs with three specials each and its boss with all five.
+Its far doorway comes out at the Indigo Plateau.
 """
 
 from ..mechanics.loot import MID_BOSS
 from .instance import ROUTES, Room, Route, Stair, Trainer
-from .victory_themes import ROUTE_23, VICTORY_DARK, VICTORY_ROCKFALL, VICTORY_CHASM, VICTORY_THORNS, VICTORY_UNDERTOW, VICTORY_BLACKTHORN, VICTORY_QUARRY, VICTORY_RIFT
+from .victory_themes import ROUTE_23, VICTORY_DARK, VICTORY_ROCKFALL, VICTORY_CHASM, VICTORY_THORNS, VICTORY_UNDERTOW, VICTORY_BLACKTHORN, VICTORY_QUARRY, VICTORY_RIFT, VICTORY_CRYSTAL
 
 BLACKOUT, AVALANCHE, THORNS, TIDALWAVE, SKYFALL = "blackout", "avalanche", "thorns", "tidalwave", "skyfall"
 
@@ -38,7 +40,7 @@ ROUTES.update({r.key: r for r in [
           )),
     # Victory Road, from the Pokémon League Gate. Its rooms bring in the
     # replicas' specials one at a time.
-    Route("victory_road", "Victory Road", VICTORY_DARK, maps=8, towns=("league_gate", "league_gate"),
+    Route("victory_road", "Victory Road", VICTORY_DARK, maps=9, towns=("league_gate", "indigo_plateau"),
           boss_loot=MID_BOSS, needs=("victory_road", "done"),
           blocked="Machamp: OSS! Victory Road is closed to those without all eight badges.",
           rooms=(
@@ -93,10 +95,20 @@ ROUTES.update({r.key: r for r in [
               # 8F, the Starless Rift (Fly and Flash), the last mixed room: the broken ridge in a night
               # with no stars, pitch dark, gaps to glide. Its packs mix three specials each: Skyfall and
               # Blackout with one more. A pair, two trios, then a giant Replica Charizard's pack.
-              Room("8f", "Starless Rift", 150, (Stair("down", "7f", 0), Stair("out", "league_gate", 1)),
+              Room("8f", "Starless Rift", 150, (Stair("down", "7f", 0), Stair("up", "9f", 1)),
                    boss_group=(("charizard", 68), ("alakazam", 67), ("machamp", 67)), boss_scale=2,
                    boss_clones=(SKYFALL, BLACKOUT, AVALANCHE), trainer="Replica Pack",
                    boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_RIFT, puzzle="chasm"),
+              # 9F, the Crystal Heart, the last room: a cavern of glowing crystal at the mountain's core,
+              # pitch dark (Flash), a stretch for each of the others in turn: thorn walls (Cut), the
+              # crumbling ceiling (Strength), a flooded basin (Surf), the chasm (Fly). Its packs bring
+              # three specials each; then the five giants of the rooms below, together, all five specials.
+              Room("9f", "Crystal Heart", 230, (Stair("down", "8f", 0), Stair("out", "indigo_plateau", 1)),
+                   boss_group=(("dragonite", 67), ("alakazam", 63), ("machamp", 63), ("venusaur", 63),
+                               ("gyarados", 63)), boss_scale=2,
+                   boss_clones=(SKYFALL, BLACKOUT, AVALANCHE, THORNS, TIDALWAVE), trainer="Replica Pack",
+                   boss_chest="fancy", boss_loot=MID_BOSS, theme=VICTORY_CRYSTAL,
+                   puzzle="thorns>rockfall>undertow>chasm"),
           ),
           trainers=(  # (`map`: the room's place in `rooms`)
               Trainer("victory_1f_1", "Lone Replica", (("electrode", 64),), 0, 0, clones=(BLACKOUT,)),
@@ -140,5 +152,13 @@ ROUTES.update({r.key: r for r in [
                       clones=(SKYFALL, BLACKOUT, AVALANCHE)),
               Trainer("victory_8f_3", "Tempest Trio", (("pidgeot", 67), ("electrode", 67), ("vileplume", 67)), 7, 0,
                       clones=(SKYFALL, BLACKOUT, THORNS)),
+              Trainer("victory_9f_1", "Thornlight Trio", (("vileplume", 67), ("electrode", 67), ("golem", 67)), 8, 0,
+                      clones=(THORNS, BLACKOUT, AVALANCHE)),
+              Trainer("victory_9f_2", "Shatter Trio", (("rhydon", 67), ("cloyster", 67), ("hypno", 67)), 8, 0,
+                      clones=(AVALANCHE, TIDALWAVE, BLACKOUT)),
+              Trainer("victory_9f_3", "Deepwater Trio", (("kingler", 67), ("aerodactyl", 67), ("parasect", 67)), 8, 0,
+                      clones=(TIDALWAVE, SKYFALL, THORNS)),
+              Trainer("victory_9f_4", "Skybreak Trio", (("fearow", 66), ("starmie", 66), ("gengar", 66)), 8, 0,
+                      clones=(SKYFALL, TIDALWAVE, BLACKOUT)),
           )),
 ]})

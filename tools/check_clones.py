@@ -444,6 +444,39 @@ def check_victory_road() -> int:
             assert not leap(gap, True) and scene.player.x > gap.right, f"glided across the gap at {gap.col}"
         check.frame(scene)
         n += 1
+        # The Rift's far ladder goes up to the Crystal Heart, the last room: dark all through, a
+        # stretch each for thorns, rockfall, a flooded basin and the chasm, in that order; its packs
+        # bring three specials, its boss all five; its far doorway comes out at the Indigo Plateau.
+        from game.scenes.gauntlet import within
+        from game.world.level import TILE
+        assert cave.rooms[7].stairs[-1].to == "9f" and cave.rooms[8].stairs[-1].to == "indigo_plateau"
+        assert cave.towns[1] == "indigo_plateau" and TOWNS["indigo_plateau"].exit_to(cave.key) == "left"
+        inst.index = 8
+        scene = OverworldScene(inst, g, arrive="8f")
+        lv, spans, chasm = scene.level, scene.spans, scene.chasm
+        assert lv.theme.dark and list(spans) == ["thorns", "rockfall", "undertow", "chasm"], "the Crystal Heart"
+        assert scene.thorns.walls and all(within(spans["thorns"], w.x) for w in scene.thorns.walls), "thorns"
+        water = [c for c in range(lv.cols) if lv.water_at(c * TILE + 1)]
+        assert len(water) > 10 and all(within(spans["undertow"], c * TILE) for c in water), "the basin"
+        assert len(chasm.gaps) >= 2 and all(within(spans["chasm"], gp.left) for gp in chasm.gaps), "the gaps"
+        assert scene.crystals.spots, "the crystals"
+        scene.place_player(spans["thorns"][0] - 4 * TILE)
+        for _ in range(300):  # (out of its stretch, no rocks fall, no surges roll, no gusts blow)
+            scene.rockfall.update(check.DT, scene.player, g.party)
+            scene.undertow.update(check.DT, scene.player, g.party)
+            chasm.update(check.DT, scene.player, g.party, False, None)
+        assert not scene.rockfall.rocks and not scene.undertow.surges and not chasm.blow, "hazards out of place"
+        packs = [w for w in scene.wild if w.clones]
+        assert len(packs) == 5 and len(scene.boss.encounter) == 5
+        for pack in packs:
+            battle = scene._battle(pack, g.party, pack.encounter, "Replica Pack", 0, boss=pack is scene.boss)
+            kinds = {e.monster.clone for e in battle.enemies}
+            assert len(kinds) == len(battle.enemies) >= 3, "three specials (five for the boss), all different"
+        chasm.wait = 99
+        for gap in chasm.gaps:
+            assert not leap(gap, True) and scene.player.x > gap.right, f"glided across the gap at {gap.col}"
+        check.frame(scene)
+        n += 1
     except Exception:
         check.fail("victory_road")
     return n

@@ -733,6 +733,17 @@ TOWNS = {t.key: t for t in [
            "...It was not born. It was made. The copies in the caves are only its echo.",
            "...The closer you come to it, the louder it grows. I would not go further than the League.",
        )))),
+    # The Indigo Plateau, out of Victory Road's last room: the Pokémon League
+    # at the top of the mountains, with a Pokémon Center. (The League itself
+    # comes next; for now its doors stay shut.)
+    Town("indigo_plateau", "Indigo Plateau", 40, (
+        Building("Pokémon Center", (FUNCTIONAL, 0), 10),
+    ), exits=(("left", "victory_road"),), home_col=6, theme=ROUTE_23_LOOK,
+       folk=(Folk("league_doors_machamp", "Machamp", "machamp", 28, (
+           "OSS! You came through Victory Road? All of it? ...Then you've earned your place here.",
+           "The Pokémon League waits past these doors. The Elite Four are getting ready. Come back soon!",
+           "Those glowing copies came from the mountain's heart. Whatever made them is still out there.",
+       )),)),
     # Bill's Sea Cottage at the end of Route 25. Bill got mixed up with a
     # Clefairy in his teleporter (quest "bill").
     Town("sea_cottage", "Sea Cottage", 40, (

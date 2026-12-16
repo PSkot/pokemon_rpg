@@ -2118,6 +2118,22 @@ the fall takes **5%** of each party member's max HP (leaving at least 1
 HP; none in god mode). The Starless Rift has the same gaps and gusts in the
 dark: the gaps' lips glow, and motes rise from them.
 
+### The Crystal Heart
+
+Victory Road's last room (`scenes/gauntlet.py`), pitch dark all through,
+its ladder up needing both Surf and Fly. Between 14 tiles in and 10 tiles
+before the boss's arena it is cut into **4 equal stretches**, in order:
+**thorn walls** (as *Thorn walls*, 4 in their stretch), the **crumbling
+ceiling** (as *Rockfall*, rocks falling only while the player is in it),
+a **flooded basin** (the ground sunk a tile under the ground before it,
+3 levelled tiles at each side; 6–10 tiles of open water between islands
+2–5 wide standing 1–2 tiles over it; surges as *Undertow*, only while the
+player is in it, their white water glowing in the dark) and the
+**chasm** (as *Wind chasm*, its gaps in its stretch, gusts only within 4
+tiles of it; no clouds under the cave's roof). Crystal clusters stand
+every 7–13 tiles along the floor, glowing (brighter for 1.2 s with each
+psychic pulse).
+
 ### Who can use an HM
 
 By type (`clones.HM_TYPES`; Cut also Charmander, Charmeleon, Charizard,

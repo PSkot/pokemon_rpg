@@ -60,11 +60,12 @@ class Wall:
 
 
 class ThornWalls:
-    def __init__(self, level: Level, avoid: list[float]):
-        """`avoid`: x's to keep clear of (stairs, wild groups)."""
+    def __init__(self, level: Level, avoid: list[float], span: tuple[float, float] | None = None):
+        """`avoid`: x's to keep clear of (stairs, wild groups); `span`: the
+        stretch they grow in (the Crystal Heart's), else the whole room."""
         self.level = level
         boss_x = level.boss.x if level.boss else level.width - 8 * TILE
-        first, last = 14 * TILE, boss_x - 8 * TILE
+        first, last = span or (14 * TILE, boss_x - 8 * TILE)
         self.walls: list[Wall] = []
         for i in range(WALLS):
             want = round((first + (last - first) * (i + 0.5) / WALLS) / TILE)

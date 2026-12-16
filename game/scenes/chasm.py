@@ -60,13 +60,19 @@ class Gap:
 
 
 class WindChasm:
-    def __init__(self, level: Level, avoid: list[float], rng: random.Random):
+    def __init__(self, level: Level, avoid: list[float], rng: random.Random,
+                 span: tuple[float, float] | None = None):
         """`avoid`: x's to keep clear of (stairs, Poké Balls, chests). Made
         before the map's Pokémon are placed: its wild groups in the way
-        move to the nearer edge (`_move_spawns`)."""
+        move to the nearer edge (`_move_spawns`). `span`: the stretch it
+        splits (the Crystal Heart's; gusts only blow there), else the whole
+        room."""
         self.level, self.rng = level, rng
         boss_x = level.boss.x if level.boss else level.width - 8 * TILE
         first, last = 14, round(boss_x / TILE) - 12
+        self.span = span or (0.0, float(level.width))
+        if span:
+            first, last = round(span[0] / TILE) + 2, round(span[1] / TILE) - 2
         self.gaps: list[Gap] = []
         for i in range(GAPS):
             width = rng.randint(*GAP_TILES)
@@ -86,6 +92,8 @@ class WindChasm:
                          rng.uniform(0.7, 1.4)] for _ in range(40)]
         self.clouds = [(rng.uniform(0, level.width), rng.uniform(0, 26), rng.uniform(14, 30), rng.uniform(4, 10))
                        for _ in range(level.cols // 2)]
+        if level.theme.ceiling:  # (under a cave's roof, no clouds down there)
+            self.clouds = []
 
     def _fits(self, col: int, width: int, avoid: list[float]) -> bool:
         level = self.level
@@ -147,8 +155,9 @@ class WindChasm:
         """A frame; whether the player fell (then back to `safe_x`)."""
         self.toast_t = max(0.0, self.toast_t - dt)
         self.since += dt
-        self.wait -= dt
-        if not self.warn and not self.blow and (self.wait <= 0 or (pulsed and self.since > PULSE_QUIET)):
+        here = self.span[0] - 4 * TILE <= player.x <= self.span[1] + 4 * TILE
+        self.wait -= dt if here else 0.0
+        if here and not self.warn and not self.blow and (self.wait <= 0 or (pulsed and self.since > PULSE_QUIET)):
             self.warn, self.since = WARN, 0.0
             self.wait = self.rng.uniform(*GUST_GAP)
         if self.warn:

@@ -204,6 +204,30 @@ VICTORY_RIFT = replace(
         PoolEntry("venomoth", 15, (66, 67)),
         PoolEntry("aerodactyl", 15, (67, 67)),
     ),
+    backdrop=replace(VICTORY_CHASM.backdrop, art="victory_rift.png", sky_top=(6, 6, 16),
+                     sky_bottom=(26, 24, 46), shadow=(30, 26, 44)),
     cave=replace(VICTORY_CHASM.cave, sky_top=(6, 6, 16), sky_bottom=(26, 24, 46), dim=60),
     dark=True,
+)
+
+# Victory Road's last room, the Crystal Heart (all five specials; one
+# stretch per puzzle: scenes/gauntlet.py): a vast cavern of glowing crystal
+# at the mountain's core, pitch dark, a basin of black water half-way.
+VICTORY_CRYSTAL = replace(
+    VICTORY_DARK, key="victory_crystal", name="Crystal Heart",
+    palette=Palette(fill=(56, 48, 82), fill_dark=(36, 30, 56), fill_light=(84, 74, 118),
+                    top=(126, 140, 196), top_dark=(92, 100, 150), top_light=(176, 200, 240),
+                    platform=(78, 70, 112), platform_dark=(48, 42, 74), platform_light=(120, 112, 168)),
+    pool=(
+        PoolEntry("haunter", 20, (66, 67)),
+        PoolEntry("golbat", 20, (66, 67)),
+        PoolEntry("golem", 15, (66, 67)),
+        PoolEntry("electrode", 15, (66, 67)),
+        PoolEntry("kabutops", 15, (66, 67)),
+        PoolEntry("venomoth", 15, (66, 67)),
+    ),
+    backdrop=replace(VICTORY_DARK.backdrop, art="victory_crystal.png", sky_top=(10, 8, 24),
+                     sky_bottom=(40, 32, 70), shadow=(30, 24, 52)),
+    cave=replace(VICTORY_DARK.cave, wall="victory_crystal.png", dim=45, glow=((110, 150, 230), (200, 220, 255))),
+    water=((60, 90, 160), (14, 18, 50)),
 )

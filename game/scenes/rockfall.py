@@ -59,8 +59,11 @@ class Rock:
 
 
 class RockfallCave:
-    def __init__(self, level: Level, rng: random.Random):
+    def __init__(self, level: Level, rng: random.Random, span: tuple[float, float] | None = None):
+        """`span`: the stretch the ceiling crumbles over (the Crystal
+        Heart's), else the whole room."""
         self.level, self.rng = level, rng
+        self.span = span or (0.0, float(level.width))
         self.rocks: list[Rock] = []
         self.wait = FIRST
         self.shake = 0.0
@@ -71,9 +74,10 @@ class RockfallCave:
         self.streams: list[tuple[float, float]] = []  # (x, phase) of the sand streams
         col = layout.randint(6, 14)
         while col < level.cols - 6:
-            self.streams.append((col * TILE + layout.uniform(2, TILE - 2), layout.uniform(0, 10)))
+            if self.span[0] <= col * TILE <= self.span[1]:
+                self.streams.append((col * TILE + layout.uniform(2, TILE - 2), layout.uniform(0, 10)))
             col += layout.randint(*STREAM_EVERY)
-        self.motes = [(layout.uniform(0, level.width), layout.uniform(30, 300), layout.uniform(0, math.tau),
+        self.motes = [(layout.uniform(*self.span), layout.uniform(30, 300), layout.uniform(0, math.tau),
                        layout.uniform(4, 9)) for _ in range(level.cols // 2)]
 
     def ceiling_y(self, col: int) -> float:
@@ -95,11 +99,12 @@ class RockfallCave:
         `pulsed`: a psychic pulse just shook the cave."""
         self.toast_t = max(0.0, self.toast_t - dt)
         self.shake = max(0.0, self.shake - dt)
-        self.wait -= dt
+        here = self.span[0] <= player.x <= self.span[1]
+        self.wait -= dt if here else 0.0
         if self.wait <= 0:
             self.wait = self.rng.uniform(*GAP)
             self._drop(player.x + pace * LEAD + self.rng.uniform(-AIM, AIM))
-        if pulsed:  # (the pulse shakes the ceiling: further off, either side)
+        if pulsed and here:  # (the pulse shakes the ceiling: further off, either side)
             for _ in range(PULSE_ROCKS):
                 self._drop(player.x + self.rng.choice((-1, 1)) * self.rng.uniform(60, 180))
         body = player.body_rect

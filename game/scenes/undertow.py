@@ -47,8 +47,11 @@ class Surge:
 
 
 class UndertowGrotto:
-    def __init__(self, level: Level, rng: random.Random):
+    def __init__(self, level: Level, rng: random.Random, span: tuple[float, float] | None = None):
+        """`span`: the stretch surges roll through (the Crystal Heart's
+        basin), else the whole room."""
         self.level, self.rng = level, rng
+        self.span = span or (0.0, float(level.width))
         self.surges: list[Surge] = []
         self.wait = FIRST
         self.since = 99.0           # seconds since the last surge started
@@ -66,11 +69,12 @@ class UndertowGrotto:
     def update(self, dt: float, player, party, pulsed: bool = False) -> None:
         self.toast_t = max(0.0, self.toast_t - dt)
         self.since += dt
-        self.wait -= dt
+        here = self.span[0] <= player.x <= self.span[1]
+        self.wait -= dt if here else 0.0
         if self.wait <= 0:
             self._start(player)
             self.wait = self.rng.uniform(*GAP)
-        elif pulsed and self.since > PULSE_QUIET:  # (Mewtwo's pulse stirs the water)
+        elif pulsed and here and self.since > PULSE_QUIET:  # (Mewtwo's pulse stirs the water)
             self._start(player)
             self.wait = max(self.wait, GAP[0] - 1)
         level = self.level
@@ -133,6 +137,22 @@ class UndertowGrotto:
                 continue
             y = level.ground_y(x) + depth
             layer.fill(CREST, (round(x), round(y), round(length), 1))
+
+    def draw_glow(self, surface: pygame.Surface, camera: float) -> None:
+        """In the dark (the Crystal Heart): the surges glow faintly, white
+        water brightest, so one shows coming beyond Flash's light."""
+        level = self.level
+        for surge in self.surges:
+            for i in range(0, LENGTH, 2):
+                x = surge.x + i
+                if not level.water_at(x):
+                    continue
+                f = i / LENGTH
+                h = HEIGHT * (1 - f) ** 1.4 * (0.6 + 0.4 * i / 10 if i < 10 else 1)
+                top = level.ground_y(x) - h
+                surface.fill(CREST + (round(90 * (1 - f)),), (round(x - camera), round(top), 2, round(h) + 4))
+                if f < 0.45:
+                    surface.fill(FOAM + (round(230 * (1 - f / 0.45)),), (round(x - camera), round(top) - 1, 2, 3))
 
     def draw_front(self, layer: pygame.Surface, t: float) -> None:
         """The surges, over everyone: a curling crest over the water's columns

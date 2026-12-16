@@ -123,7 +123,8 @@ class Room:
     folk: tuple[tuple[float, Folk], ...] = ()
     # "spinners:<layout>": the Rocket Hideout's spinner floors (world/spinners.py); "rockfall"
     # (scenes/rockfall.py); "thorns" (scenes/thorns.py); "undertow" (scenes/undertow.py); "chasm"
-    # (scenes/chasm.py); several joined by "+" ("rockfall+undertow": Victory Road's mixed rooms).
+    # (scenes/chasm.py); several joined by "+" ("rockfall+undertow": Victory Road's mixed rooms),
+    # or by ">", one stretch of the room each, in that order (its last room: scenes/gauntlet.py).
     puzzle: str = ""
     # A painted wall (walls/<wall>) and battle backdrop (backdrops/<wall>) of
     # its own, instead of its dungeon's (Silph Co.'s President's office).
@@ -143,8 +144,13 @@ class Room:
 
     @property
     def puzzles(self) -> tuple[str, ...]:
-        """Its puzzles (`puzzle`, split at "+")."""
-        return tuple(self.puzzle.split("+")) if self.puzzle else ()
+        """Its puzzles (`puzzle`, split at "+" or ">")."""
+        return tuple(self.puzzle.replace(">", "+").split("+")) if self.puzzle else ()
+
+    @property
+    def zoned(self) -> bool:
+        """Its puzzles each have a stretch of the room (joined by ">")."""
+        return ">" in self.puzzle
 
 
 @dataclass(frozen=True)

@@ -603,7 +603,14 @@ you are working on.
   for Fly (`quests.can_fly`), and `OverworldScene.rider` shows the bird
   while gliding. The mixed rooms join puzzles with "+" (`Room.puzzles`)
   and darkness (`Theme.dark`); in the dark the thorn walls' buds glow
-  (`ThornWalls.draw_glow`, from `OverworldScene.draw_over_dark`).
+  (`ThornWalls.draw_glow`, from `OverworldScene.draw_over_dark`). The last
+  room joins them with ">" (`Room.zoned`): `scenes/gauntlet.spans` cuts the
+  room into a stretch per puzzle (`OverworldScene.spans`), each puzzle's
+  class taking its `span` (only acting there); `gauntlet.flood` sinks the
+  Surf stretch into a basin of `WATER` before the chasm carves its gaps and
+  the tiles are redrawn; `gauntlet.Crystals` (props/crystal_cluster.png, a
+  strip) glow in the dark. Its far doorway leads to town
+  "indigo_plateau" (the route's second town).
 - The sea routes (`world/sea_routes.py`, joining `ROUTES` from the end of
   instance.py like the Battle Tower): Route 19, Route 20 (theme
   `ROUTE_20`, Route 20 stop → town "seafoam") and the Seafoam Islands
