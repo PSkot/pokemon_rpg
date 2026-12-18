@@ -1236,27 +1236,27 @@ QUESTS = {q.key: q for q in [
     # the Town Map (`can_fly`).
     Quest(
         "learn_to_fly", "Learn to Fly",
-        "The old Pidgeot at the Route 16 Gate says a grown bird can learn to carry its trainer anywhere they've "
+        "The old Pidgeot at the Route 16 Gate says a Pokémon that can learn Fly can carry its trainer anywhere they've "
         "been. First it has to lead the way, then pass the Sky Trial on its own.",
         # (No quest needed first: he's only reachable past the Celadon Snorlax anyway, and a
         # requirement here only ever hid the quest from a player who got there another way.)
         giver="route_16_pidgeot", needs_species=FLY_SPECIES,
-        offer=(("Old Pidgeot", "Kaaw... That bird of yours. Strong wings. Strong enough to carry you, one day."),
-               ("Old Pidgeot", "A bird that carries its trainer has to lead. Let it go first into 5 wild battles, "
+        offer=(("Old Pidgeot", "Kaaw... That partner of yours. Strong wings. Strong enough to carry you, one day."),
+               ("Old Pidgeot", "A flier that carries its trainer has to lead. Let it go first into 5 wild battles, "
                                "anywhere from Route 8 on."),
                ("Old Pidgeot", "Then come back, and I'll take it up to the Skyward Cliffs for the Sky Trial.")),
         steps=(Step("lead_wins", "", "Win 5 wild battles with a Pokémon that can learn Fly leading "
                                      "(Route 8 or later)", count=5, route="route_8", species=FLY_SPECIES),
-               Step("talk", "route_16_pidgeot", "Tell the old Pidgeot your bird is ready (Route 16 Gate)",
+               Step("talk", "route_16_pidgeot", "Tell the old Pidgeot your flier is ready (Route 16 Gate)",
                     dialogue=(("Old Pidgeot", "Kaaw! It leads well. Now: the Skyward Cliffs."),
-                              ("Old Pidgeot", "Up there your bird fights alone, in the air, one foe after another, "
+                              ("Old Pidgeot", "Up there your flier fights alone, in the air, one foe after another, "
                                               "and the winds change every moment."),
                               ("Old Pidgeot", "Perch to rest its wings, fly up out of reach, and read the wind."),
-                              ("Old Pidgeot", "And if your bird's still a bit young for it (under Lv42), you can "
+                              ("Old Pidgeot", "And if your flier's still a bit young for it (under Lv42), you can "
                                               "borrow my old partner. Talk to me when you're ready."))),
                Step("defeat", "sky_trial", "Pass the Sky Trial on the Skyward Cliffs (talk to the old Pidgeot)",
                     dialogue=(("Old Pidgeot", "KAAAW! It flew like it was born up there. Because it was."),
-                              ("Old Pidgeot", "Your bird can carry you now: anywhere you've been. Open the Town Map "
+                              ("Old Pidgeot", "Your flier can carry you now: anywhere you've been. Open the Town Map "
                                               "(M), pick a town, and fly."),
                               ("", "You can now use Fly! (Town Map: Enter on a town you've visited, with a Flying "
                                    "Pokémon in the party.)")))),
