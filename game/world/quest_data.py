@@ -9,10 +9,9 @@ from dataclasses import dataclass
 
 from ..mechanics.items import BONE, RIBBON
 from ..mechanics.pokemon import SPECIES
-from .instance import RECRUITS, Recruit
+from .instance import FLY_SPECIES, RECRUITS, Recruit
 
 SMITH = "smith"  # the smith Machamp's townsfolk key (the same in every town he works in)
-FLY_SPECIES = ("pidgeotto", "pidgeot", "fearow")  # the birds that can learn to Fly (quest "learn_to_fly")
 
 Line = tuple[str, str]  # (speaker, text) of a dialogue page
 
@@ -1231,8 +1230,8 @@ QUESTS = {q.key: q for q in [
         done_dialogue=(("", "The skaters at the bottom of the hill cheer: there's a new King of the Hill."),),
     ),
     # Learn to Fly (Red/Blue's HM02, given on Route 16): the old Pidgeot at
-    # the Route 16 Gate teaches a grown bird (a Pidgeotto, Pidgeot or
-    # Fearow) to carry its trainer. Leading the way in 5 wild battles, then
+    # the Route 16 Gate teaches any Pokémon that can learn Fly
+    # (`FLY_SPECIES`) to carry its trainer. Leading the way in 5 wild battles, then
     # the Sky Trial, a sky battle it fights alone; then Fly: fast travel on
     # the Town Map (`can_fly`).
     Quest(
@@ -1246,8 +1245,8 @@ QUESTS = {q.key: q for q in [
                ("Old Pidgeot", "A bird that carries its trainer has to lead. Let it go first into 5 wild battles, "
                                "anywhere from Route 8 on."),
                ("Old Pidgeot", "Then come back, and I'll take it up to the Skyward Cliffs for the Sky Trial.")),
-        steps=(Step("lead_wins", "", "Win 5 wild battles with your Pidgeotto, Pidgeot or Fearow leading (Route 8 "
-                                     "or later)", count=5, route="route_8", species=FLY_SPECIES),
+        steps=(Step("lead_wins", "", "Win 5 wild battles with a Pokémon that can learn Fly leading "
+                                     "(Route 8 or later)", count=5, route="route_8", species=FLY_SPECIES),
                Step("talk", "route_16_pidgeot", "Tell the old Pidgeot your bird is ready (Route 16 Gate)",
                     dialogue=(("Old Pidgeot", "Kaaw! It leads well. Now: the Skyward Cliffs."),
                               ("Old Pidgeot", "Up there your bird fights alone, in the air, one foe after another, "

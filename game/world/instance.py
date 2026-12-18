@@ -36,6 +36,10 @@ from . import mansion
 from .spinners import carve, layout_of
 from .towns import Folk
 
+# The Pokémon in the game that can learn Fly (Red/Blue's HM02): who can take on
+# quest "learn_to_fly" and its Sky Trial.
+FLY_SPECIES = ("pidgey", "pidgeotto", "pidgeot", "spearow", "fearow", "charizard", "aerodactyl", "articuno")
+
 # The Power Plant (route "power_plant", recruitment too): the Vermilion Gym's
 # machine hall, full of Electric Pokémon.
 POWER_PLANT = replace(VERMILION_GYM, key="power_plant", name="Power Plant", decor="vermilion_gym",
@@ -679,7 +683,7 @@ ROUTES = {r.key: r for r in [
               Trainer("skate_rail", "Rail Riders", (("arbok", 46), ("golbat", 45)), 2, 40),
           )),
     # The Sky Trial (quest "learn_to_fly"), up the Skyward Cliffs from the
-    # Route 16 Gate: the bird alone (a Pidgeotto, Pidgeot or Fearow), sky
+    # Route 16 Gate: one Pokémon that can learn Fly alone (`FLY_SPECIES`), sky
     # battles (`sky`), one foe at a time, back to back: a Primeape leaping
     # off the cliffs, a Magneton's sparks, then a giant Electabuzz, the
     # storm itself (a lone bird at Lv44-45 with 2 Hyper Potions, perching
@@ -688,7 +692,7 @@ ROUTES = {r.key: r for r in [
           boss_group=(("electabuzz", 41),), boss_scale=2, trainer="Storm Guardian", boss_chest="battle",
           waves=(Wave("Cliff Climber", (("primeape", 42),), 0),
                  Wave("Static Spark", (("magneton", 42),), 0)),
-          wave_team=1, wave_species=("pidgeotto", "pidgeot", "fearow"), wild=False, cols=30, sky=True,
+          wave_team=1, wave_species=FLY_SPECIES, wild=False, cols=30, sky=True,
           wave_loan=("pidgeot", 45), wave_loan_below=42,
           folk="route_16_pidgeot",
           folk_line="Up you go. Remember: read the wind, perch to rest, and fly out of reach."),

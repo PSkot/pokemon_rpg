@@ -1286,14 +1286,16 @@ Electrode 44) and **Deep Sea Haul** (Seaking 44, Shellder 43, Horsea 43).
 
 - **Giver:** the **Old Pidgeot** at the Route 16 Gate (reachable once the
   Celadon Snorlax is awake; no quest needed first), only with a
-  **Pidgeotto, Pidgeot or Fearow** in the party or reserve (`Quest.needs_species`, `quests.FLY_SPECIES`).
+  **Pokémon that can learn Fly** in the party or reserve (`Quest.needs_species`,
+  `instance.FLY_SPECIES`: Red/Blue's HM02 learners in the game, i.e. Pidgey,
+  Pidgeotto, Pidgeot, Spearow, Fearow, Charizard, Aerodactyl, Articuno).
 - **Steps:**
-  1. Win **5 wild battles** with one of those birds **leading** the party
+  1. Win **5 wild battles** with one of them **leading** the party
      (`Step` "lead_wins"), on Route 8 or any route after it.
   2. Tell the Old Pidgeot.
   3. The **Sky Trial** (talk to him; route "sky_trial", the Skyward
-     Cliffs): the bird alone (`wave_species`: only a Pidgeotto, Pidgeot or
-     Fearow can be picked), in **sky battles** (`Route.sky`, see *Sky
+     Cliffs): the flier alone (`wave_species`: only a `FLY_SPECIES` can be
+     picked), in **sky battles** (`Route.sky`, see *Sky
      battles* in `mechanics.md`), one foe at a time, back to back: a
      Primeape 42 (Cliff Climber), a Magneton 42 (Static Spark), then the
      **Storm Guardian**, a giant Electabuzz 41. A bird at Lv44–45 with 2
@@ -1301,7 +1303,7 @@ Electrode 44) and **Deep Sea Haul** (Seaking 44, Shellder 43, Horsea 43).
      Pidgeot 76%, Fearow 60%); Fly's dodge and the winds are left out of
      that, so a player reading them does better. (Rock types resist every
      move the birds have: they'd make it unwinnable.) **A bird to borrow:**
-     if no Pidgeotto, Pidgeot or Fearow in the party is Lv42 or higher, the
+     if none of the party's `FLY_SPECIES` is Lv42 or higher, the
      team picker also offers the Old Pidgeot's own **Pidgeot (Lv45,
      lent)** (`Route.wave_loan`, `wave_loan_below`); it fights the trial
      and goes back afterwards, so a young bird needn't be leveled up for

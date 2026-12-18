@@ -88,7 +88,9 @@ class TeamPick:
             ui.text(window, f"Pick {self.needed} Pokémon to fight them all{alone}: {len(self.picked)}/{self.needed}",
                     (r.x + 12, r.y + self.PAD + 32), ui.GREY, size=20)
         else:
-            ui.text(window, f"Only your {SPECIES[route.wave_species[0]].name} can take this on (in the party, standing).",
+            who = (f"your {SPECIES[route.wave_species[0]].name}" if len(route.wave_species) == 1
+                   else "certain Pokémon")
+            ui.text(window, f"Only {who} can take this on (in the party, standing).",
                     (r.x + 12, r.y + self.PAD + 32), ui.GREY, size=20)
         for i, m in enumerate(self._rows()):
             y = self._row_y(i)
