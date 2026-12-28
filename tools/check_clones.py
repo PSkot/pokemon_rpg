@@ -28,24 +28,32 @@ def _sky_bot(s) -> None:
 
 
 def _surf_bot(s) -> None:
-    """Plays Tidal Wave: jumps or dives for the next obstacle just as soon
-    as the move clears it by the time it arrives."""
-    import math
-    from game.mechanics import clones
+    """Plays Tidal Wave: jumps or dives for the next obstacle so that the
+    move clears it with as much to spare either side as it can, cutting
+    the last move short (the other one) once its obstacle is past."""
     from game.scenes import clone_surf as W
-    if s.action:
-        return
     ahead = [o for o in s.obstacles if s.x_of(o) + o.half >= W.RIDER_X - W.BODY_HALF]
     if not ahead:
         return
     o = ahead[0]
-    edge = (s.x_of(o) - o.half - W.BODY_HALF - W.RIDER_X) / s.speed  # s till it reaches the answerer
-    if o.kind == "reef":
-        start = (1 - math.sqrt(1 - clones.JUMP_CLEAR / clones.JUMP_HEIGHT)) / 2 * s.jump_time
-    else:
-        start = math.asin(clones.DIVE_CLEAR / clones.DIVE_DEPTH) / math.pi * s.dive_time
-    if edge <= start + 0.03:
-        s.press("jump" if o.kind == "reef" else "dive")
+    move = "jump" if o.kind == "reef" else "dive"
+    if s.action == move:
+        return
+    reach = (o.half + W.BODY_HALF) / s.speed
+    mid = (s.x_of(o) - W.RIDER_X) / s.speed  # s till it's level with the answerer (it hits from mid - reach)
+    # When the move would clear it, pressed now (from the height the answerer is at).
+    saved = s.action, s.action_t, s.from_h
+    s.from_h, s.action = s.height, move
+    clear = []
+    for k in range(int((s.jump_time if move == "jump" else s.dive_time) * 200)):
+        s.action_t = k / 200
+        if s._clear(o):
+            clear.append(k / 200)
+    s.action, s.action_t, s.from_h = saved
+    if clear and mid - reach - clear[0] <= 0.01:  # (late: now)
+        s.press(move)
+    elif clear and (clear[0] + clear[-1]) / 2 >= mid:
+        s.press(move)
 
 
 def _thorn_bot(s) -> None:

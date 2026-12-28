@@ -168,28 +168,36 @@ def rock_width(factor: float) -> int:
 # them: Up) and the replica's water blasts fly at head height (dive under
 # them: Down). A jump lasts JUMP_TIME and a dive DIVE_TIME (× the speed
 # factor); one clears its obstacle while JUMP_CLEAR px up or DIVE_CLEAR px
-# down. Hitting one is a miss: MAX_MISSES are allowed, one more fails.
-# Past the last one, the answerer catches the replica.
-JUMP_TIME = 0.6
-DIVE_TIME = 0.6
+# down. The other move cuts one short (a plunge out of a jump, a leap out
+# of a dive), easing over from where the answerer was in SWITCH_BLEND.
+# The obstacles come in bursts of WAVE_BURST: a reef and a blast
+# WAVE_SWITCH s apart, two of a kind the move's time + WAVE_SPARE apart;
+# WAVE_BREATHER between bursts. Hitting one is a miss: MAX_MISSES are
+# allowed, one more fails. Past the last one, the answerer catches the
+# replica.
+JUMP_TIME = 0.45
+DIVE_TIME = 0.45
 JUMP_HEIGHT = 46      # px, at the top of a jump
-DIVE_DEPTH = 30       # px, at the bottom of a dive
+DIVE_DEPTH = 34       # px, at the bottom of a dive
 JUMP_CLEAR = 14
 DIVE_CLEAR = 14
-WAVE_GAP = (0.45, 0.85)  # s from one obstacle to the next (at random), at least the action's time + WAVE_SPARE
-WAVE_SPARE = 0.25
+SWITCH_BLEND = 0.08   # s
+WAVE_BURST = (2, 4)            # obstacles in a burst
+WAVE_SWITCH = (0.36, 0.52)     # s from one obstacle to the next of the other kind, in a burst
+WAVE_SPARE = (0.1, 0.3)        # s more than the move's time from one to the next of the same kind
+WAVE_BREATHER = (0.75, 1.05)   # s from a burst's last obstacle to the next one (at least as above)
 
 
 def wave_count(level: int) -> int:
-    """Tidal Wave: obstacles to get past (10 + level ÷ 10, between 10 and
-    18: 14 at Lv45)."""
-    return max(10, min(18, 10 + level // 10))
+    """Tidal Wave: obstacles to get past (16 + level ÷ 6, between 16 and
+    28: 23 at Lv45)."""
+    return max(16, min(28, 16 + level // 6))
 
 
 def wave_speed(level: int) -> float:
-    """Tidal Wave: px/s the sea scrolls by (220 + level × 2.5, at most 400:
-    332 at Lv45)."""
-    return min(400, 220 + level * 2.5)
+    """Tidal Wave: px/s the sea scrolls by (180 + level × 2, at most 320:
+    270 at Lv45). (Not too fast: the next few obstacles stay in view.)"""
+    return min(320, 180 + level * 2)
 
 
 # Thorn Cage (Cut): thorny vines creep in from the four sides towards the

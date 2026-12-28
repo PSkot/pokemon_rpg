@@ -566,7 +566,8 @@ you are working on.
   (Doodle Jump style: rocks generated within `clones.reach`, the view
   only scrolls up, a rescue rock after a fall) reading held keys through
   `touch.pressed()` and the challenge's own `handle_key_up`;
-  `clone_surf.TidalWave`, a two-move runner (jump reefs, dive blasts)
+  `clone_surf.TidalWave`, a two-move runner (jump reefs, dive blasts,
+  either cutting the other short; obstacles laid in bursts by `_lay`)
   with big buttons like Avalanche's; `clone_thorns.ThornCage`, vines from
   four sides cut by side (key or tap); `make` picks the special's) is drawn
   over the field and takes keys and taps until `done`; `clone_fx.draw` draws a replica's sprite (tint, sheen, glow).

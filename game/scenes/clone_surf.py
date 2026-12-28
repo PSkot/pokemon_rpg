@@ -7,6 +7,8 @@ the sea scrolling past. Reefs jut up from the water: jump over them (Up,
 Space, the big Jump button, or a tap above the water). The replica's
 water blasts fly at head height: dive under them (Down, the big Dive
 button, or a tap on the water). Hitting either is a miss; too many fail.
+The other move cuts one short (a plunge out of a jump, a leap out of a
+dive), so the obstacles can come in quick bursts.
 Past the last one, the answerer catches the replica.
 """
 
@@ -21,8 +23,8 @@ from ..mechanics import clones
 from . import clone_fx
 
 SEA_Y = 190           # the water's surface
-RIDER_X = 170         # where the answerer rides
-CLONE_X = (610, 500)  # the replica's x at the start and once caught up with
+RIDER_X = 110         # where the answerer rides (well left: the sea ahead in view)
+CLONE_X = (612, 584)  # the replica's x at the start and at the last obstacle
 BODY_HALF = 10        # px either side of the answerer's centre that obstacles hit
 REEF_W, REEF_H = 24, 22
 BLAST_R = 8
@@ -83,14 +85,10 @@ class TidalWave:
         self.jump_time = clones.JUMP_TIME * factor
         self.dive_time = clones.DIVE_TIME * factor
         self.obstacles: list[Obstacle] = []
-        t = READY_TIME + LEAD_TIME
-        for _ in range(count):
-            kind = random.choice(("reef", "blast"))
-            self.obstacles.append(Obstacle(kind, t))
-            spare = (self.jump_time if kind == "reef" else self.dive_time) + clones.WAVE_SPARE
-            t += max(spare, random.uniform(*clones.WAVE_GAP))
+        self._lay(count)
         self.time = 0.0                # s since the start (the obstacles' clock)
         self.action, self.action_t = "", 0.0   # "jump" / "dive" and its s so far
+        self.from_h = 0.0              # px up when the move began (out of the other one), eased off
         self.flash = {"jump": 0.0, "dive": 0.0}  # the big buttons, lit when pressed
         self.hurt = 0.0                # s left of the hit flash
         self.catch_t = 0.0
@@ -99,6 +97,24 @@ class TidalWave:
         self.success = False
         self.done = False
 
+    def _lay(self, count: int) -> None:
+        """The obstacles, in bursts: a reef and a blast close together (the
+        other move cuts the first short), two of a kind a move apart, and a
+        breather between bursts."""
+        t = READY_TIME + LEAD_TIME
+        kind, left = "", random.randint(*clones.WAVE_BURST)
+        for _ in range(count):
+            new = random.choice(("reef", "blast")) if random.random() < 0.35 else ("blast" if kind == "reef" else "reef")
+            if kind:
+                same = (self.jump_time if kind == "reef" else self.dive_time) + random.uniform(*clones.WAVE_SPARE)
+                gap = same if new == kind else random.uniform(*clones.WAVE_SWITCH)
+                if not left:  # a new burst, after a breather
+                    left = random.randint(*clones.WAVE_BURST)
+                    gap = max(gap, random.uniform(*clones.WAVE_BREATHER))
+                t += gap
+            kind, left = new, left - 1
+            self.obstacles.append(Obstacle(kind, t))
+
     # ----------------------------------------------------------- playing
 
     def _goto(self, phase: str) -> None:
@@ -106,7 +122,8 @@ class TidalWave:
 
     def press(self, action: str) -> None:
         self.flash[action] = 0.2
-        if self.phase == "play" and not self.action:
+        if self.phase == "play" and self.action != action:  # (the other move cuts one short)
+            self.from_h = self.height
             self.action, self.action_t = action, 0.0
 
     def handle_key(self, key: int) -> None:
@@ -128,11 +145,12 @@ class TidalWave:
     @property
     def height(self) -> float:
         """px the answerer is above the surface (-: under it)."""
+        ease = self.from_h * max(0.0, 1 - self.action_t / clones.SWITCH_BLEND)
         if self.action == "jump":
             f = self.action_t / self.jump_time
-            return 4 * clones.JUMP_HEIGHT * f * (1 - f)
+            return 4 * clones.JUMP_HEIGHT * f * (1 - f) + ease
         if self.action == "dive":
-            return -clones.DIVE_DEPTH * math.sin(math.pi * self.action_t / self.dive_time)
+            return -clones.DIVE_DEPTH * math.sin(math.pi * self.action_t / self.dive_time) + ease
         return 0.0
 
     def _clear(self, o: Obstacle) -> bool:
@@ -162,7 +180,7 @@ class TidalWave:
         if self.action:
             self.action_t += dt
             if self.action_t >= (self.jump_time if self.action == "jump" else self.dive_time):
-                self.action = ""
+                self.action, self.from_h = "", 0.0
         if self.phase == "result":
             self.done = self.t >= RESULT_TIME
             return
@@ -254,7 +272,7 @@ class TidalWave:
                 self._draw_blast(glass, o)
         layer.blit(glass, (0, 0))
         # How far to the replica, and the misses left.
-        bar = pygame.Rect(220, 40, 200, 5)
+        bar = pygame.Rect(220, 66, 200, 5)  # (under the battle's message box)
         pygame.draw.rect(layer, (30, 50, 80), bar)
         pygame.draw.rect(layer, LIT, (bar.x, bar.y, round(bar.w * self.progress), bar.h))
         for i in range(clones.MAX_MISSES + 1):
@@ -371,4 +389,4 @@ class TidalWave:
         if text and fade > 0.3:
             ui.text(window, text, (320, 14), color, size=24, align="center")
         if self.phase == "play":
-            ui.text(window, f"{self.passed}/{len(self.obstacles)}", (196, 33), ui.WHITE, size=20, align="right")
+            ui.text(window, f"{self.passed}/{len(self.obstacles)}", (196, 59), ui.WHITE, size=20, align="right")
