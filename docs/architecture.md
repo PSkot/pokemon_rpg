@@ -580,9 +580,15 @@ you are working on.
   (`map_things.cut_light`).
 - The road to the League (`world/victory_road.py`, joining `ROUTES` like the
   sea routes; its looks in `world/victory_themes.py`): Route 23 (Viridian's
-  doorway at col 4 → town "league_gate") and Victory Road, a dungeon whose
-  rooms each have a theme of their own (`Room.theme`, used by
-  `Instance.theme`), one per HM. `scenes/victory_fx.PsychicAura` (Mewtwo's
+  doorway at col 4 → town "league_gate") and Victory Road, two dungeons
+  (route "victory_road", the Trials, 1F-5F; route "victory_summit", the
+  Summit, 6F-9F) with town "victory_camp" (a Pokémon Center: the
+  checkpoint) between them, whose rooms each have a theme of their own
+  (`Room.theme`, used by `Instance.theme`), one per HM. Its quests are in
+  `world/victory_quests.py` (spliced into `QUESTS` after the Earth Badge);
+  a room boss beaten also fires `quests.defeat` with its `_boss_key`
+  ("boss:<route>/<room>"), the Trials' steps; `saves._split_victory_road`
+  carries saves from when it was one route over. `scenes/victory_fx.PsychicAura` (Mewtwo's
   pressure: rings of violet light sweeping in from the right) is drawn over
   everything on its maps (`OverworldScene.aura`; `PsychicAura.crossed`: a
   pulse crossing the screen, which shakes rocks loose). The Strength room

@@ -209,7 +209,7 @@ def check_victory_road() -> int:
     from game.mechanics.pokemon import Monster
     from game.scenes.overworld import OverworldScene
     from game.world import quests
-    from game.world.instance import ROUTES, Instance
+    from game.world.instance import ROUTES, Instance, Stair
     from game.world.towns import TOWNS
     n = 0
     try:
@@ -371,7 +371,8 @@ def check_victory_road() -> int:
                 jump = scene.player.on_ground and scene.player.x > gap.left - 12
                 held = 12 if jump else max(0, held - 1)
                 scene.player.update(check.DT, Controls(right=True, run=True, jump=jump, jump_held=held > 0), lv)
-                if chasm.update(check.DT, scene.player, g.party, glide or held > 0, scene._flier()):
+                gliding = glide and scene.player.x < gap.right + 8  # (let go past it: land, as a player would)
+                if chasm.update(check.DT, scene.player, g.party, gliding or held > 0, scene._flier()):
                     scene.place_player(chasm.safe_x)
                     fell = True
                 if fell or (scene.player.on_ground and scene.player.x > gap.right):
@@ -390,11 +391,18 @@ def check_victory_road() -> int:
         assert all(m.hp == 1 for m in g.party), "a fall never knocks one out"
         check.frame(scene)
         n += 1
-        # The Chasm's far ladder goes up to the Blackthorn Warren, the first mixed room: pitch dark, walls
-        # of thorns to Cut, its packs mixing Blackout and Thorn Cage.
-        assert cave.rooms[4].stairs[-1].to == "6f"
-        inst.index = 5
-        scene = OverworldScene(inst, g, arrive="5f")
+        # The Chasm's far end comes out at Victory Camp (a Pokémon Center: the checkpoint), and the
+        # Summit goes on from there: first the Blackthorn Warren, the first mixed room: pitch dark,
+        # walls of thorns to Cut, its packs mixing Blackout and Thorn Cage.
+        summit = ROUTES["victory_summit"]
+        assert cave.rooms[4].stairs[-1] == Stair("out", "victory_camp", 1) and cave.towns[1] == "victory_camp"
+        camp = TOWNS["victory_camp"]
+        assert camp.exit_to(cave.key) == "left" and camp.exit_to(summit.key) == "right", "the camp's ways"
+        assert any(b.name == "Pokémon Center" for b in camp.buildings), "the camp's Pokémon Center"
+        assert summit.towns == ("victory_camp", "indigo_plateau") and summit.rooms[0].stairs[0].to == "victory_camp"
+        inst = Instance(summit, "indigo_plateau", came_from="victory_camp")
+        assert inst.index == 0
+        scene = OverworldScene(inst, g)
         assert scene.level.theme.dark and scene.thorns and scene.thorns.walls, "the Blackthorn Warren"
         packs = [w for w in scene.wild if w.clones]
         assert len(packs) == 4, "three packs and the boss's"
@@ -402,17 +410,16 @@ def check_victory_road() -> int:
             battle = scene._battle(pack, g.party, pack.encounter, "Replica Pack", 0, boss=pack is packs[-1])
             assert {e.monster.clone for e in battle.enemies} == {"blackout", "thorns"}, "mixed packs"
         wall = scene.thorns.walls[0]
-        scene.place_player(wall.rect.left - 40)
-        for _ in range(60):
-            scene.player.update(check.DT, Controls(right=True), scene.level)
+        scene.place_player(wall.x)  # (on its footing: the way up to it can be a jump)
+        assert scene.thorns.wall_at(scene.player) is wall
         scene.interact()
         assert wall.state == "cut", "Cut in the dark"
         check.frame(scene)
         n += 1
         # The Warren's far ladder goes up to the Drowned Quarry (Surf first): rocks fall (splashing
         # into the water) while the current runs back; its packs mix Avalanche and Tidal Wave.
-        assert cave.rooms[5].stairs[-1].to == "7f"
-        inst.index = 6
+        assert summit.rooms[0].stairs[-1].to == "7f"
+        inst.index = 1
         scene = OverworldScene(inst, g, arrive="6f")
         assert scene.rockfall and scene.undertow and scene.level.has_water, "the Drowned Quarry"
         packs = [w for w in scene.wild if w.clones]
@@ -425,17 +432,19 @@ def check_victory_road() -> int:
         for m in g.party:
             m.hp = 2
         scene.rockfall.wait, scene.undertow.wait = 0, 99
-        for _ in range(120):  # (standing still under a rock: hit, never knocked out; it splashes)
+        for _ in range(30 * 40):  # (standing still: a rock hits sooner or later, never knocking one out)
             scene.player.update(check.DT, Controls(), lv)
             scene.rockfall.update(check.DT, scene.player, g.party)
             scene.undertow.update(check.DT, scene.player, g.party)
+            if any(m.hp < 2 for m in g.party):
+                break
         assert all(m.hp == 1 for m in g.party), "a rock in the water, never knocking one out"
         check.frame(scene)
         n += 1
         # The Quarry's far ladder goes up to the Starless Rift (Fly first), the last mixed room: the
         # chasm in the dark, every gap still glided across; its packs mix three specials each.
-        assert cave.rooms[6].stairs[-1].to == "8f"
-        inst.index = 7
+        assert summit.rooms[1].stairs[-1].to == "8f"
+        inst.index = 2
         g.party[1] = Monster.create("pidgeot", 66)
         scene = OverworldScene(inst, g, arrive="7f")
         chasm, lv = scene.chasm, scene.level
@@ -457,9 +466,9 @@ def check_victory_road() -> int:
         # bring three specials, its boss all five; its far doorway comes out at the Indigo Plateau.
         from game.scenes.gauntlet import within
         from game.world.level import TILE
-        assert cave.rooms[7].stairs[-1].to == "9f" and cave.rooms[8].stairs[-1].to == "indigo_plateau"
-        assert cave.towns[1] == "indigo_plateau" and TOWNS["indigo_plateau"].exit_to(cave.key) == "left"
-        inst.index = 8
+        assert summit.rooms[2].stairs[-1].to == "9f" and summit.rooms[3].stairs[-1].to == "indigo_plateau"
+        assert TOWNS["indigo_plateau"].exit_to(summit.key) == "left"
+        inst.index = 3
         scene = OverworldScene(inst, g, arrive="8f")
         lv, spans, chasm = scene.level, scene.spans, scene.chasm
         assert lv.theme.dark and list(spans) == ["thorns", "rockfall", "undertow", "chasm"], "the Crystal Heart"
@@ -487,6 +496,88 @@ def check_victory_road() -> int:
         n += 1
     except Exception:
         check.fail("victory_road")
+    return n
+
+
+def check_victory_quests() -> int:
+    """Victory Road's two parts: the Trials (a step per room's giant, beaten
+    in the room, then out at Victory Camp) open the Summit, whose quest
+    takes over to the Indigo Plateau; Victory Camp's Pokémon Center is the
+    checkpoint; its Rhydon's side quest; an older save from when the road
+    was one route and one quest carries over."""
+    from types import SimpleNamespace
+    from game import saves
+    from game.mechanics.pokemon import Monster
+    from game.scenes.overworld import OverworldScene
+    from game.scenes.town import TownScene
+    from game.world import quests
+    from game.world.instance import ROUTES, Instance
+    from game.world.towns import TOWNS
+    from game.world.victory_quests import TRIALS
+    n = 0
+    try:
+        cave, summit = ROUTES["victory_road"], ROUTES["victory_summit"]
+        g = check.new_game()
+        for key, quest in quests.QUESTS.items():
+            if key not in ("victory_road", "victory_trials", "indigo_plateau", "crystal_shards"):
+                g.quests[key] = len(quest.steps)
+        g.quests["victory_road"] = 0
+        g.party = [Monster.create("alakazam", 66), Monster.create("pidgeot", 66)]
+        quests.reach(g, "league_gate")
+        assert quests.is_active(g, "victory_trials") and not quests.is_active(g, "indigo_plateau"), "Trials first"
+        assert quests.open_for(g, cave.needs) and not quests.open_for(g, summit.needs), "the Summit shut"
+        assert quests.blocked_text(g, summit), "why the Summit's shut"
+        n += 1
+        inst = Instance(cave, "victory_camp", came_from="league_gate")
+        for i, (room, _, power, _) in enumerate(TRIALS):  # (each room's giant beaten in its room)
+            inst.index = i
+            scene = OverworldScene(inst, g)
+            assert power in quests.current(g, "victory_trials").text, f"the {power} trial's step"
+            scene.battle_event = quests.Event()
+            scene._after_battle(scene.boss, SimpleNamespace(won=True, lost=False))
+            assert quests.step(g, "victory_trials") == i + 1, f"{room}'s giant beaten: the step done"
+        assert not quests.open_for(g, summit.needs), "the Summit shut until the camp's reached"
+        n += 1
+        camp = TownScene(g, TOWNS["victory_camp"], arrive="victory_road")
+        assert quests.is_done(g, "victory_trials") and quests.is_active(g, "indigo_plateau"), "Trials done"
+        assert quests.open_for(g, summit.needs) and g.town == "victory_camp", "the Summit open, the camp a checkpoint"
+        check.frame(camp)
+        n += 1
+        event = quests.talk(g, "camp_rhydon")  # (Violet Crystal: rock Pokémon on the Summit drop shards)
+        assert quests.is_active(g, "crystal_shards") and event.dialogue, "Rhydon's side quest"
+        quests.won_battle(g, "victory_road", ["golem"] * 30)
+        assert not g.quest_counts.get("crystal_shards"), "no shards below the Summit"
+        for _ in range(40):
+            quests.won_battle(g, "victory_summit", ["kabutops", "haunter"])
+        assert quests.current(g, "crystal_shards").kind == "talk", "five shards"
+        quests.talk(g, "camp_rhydon")
+        assert quests.is_done(g, "crystal_shards"), "handed to Rhydon"
+        quests.reach(g, "indigo_plateau")
+        assert quests.is_done(g, "indigo_plateau"), "the Summit climbed"
+        n += 1
+        # An older save: one route of nine rooms, the old quest at its only step, three giants beaten,
+        # standing in 7F (now the Summit's second room).
+        old = check.new_game()
+        old.quests.update({k: len(q.steps) for k, q in quests.QUESTS.items()
+                           if k not in ("victory_trials", "indigo_plateau", "crystal_shards")})
+        old.quests["indigo_plateau"] = 0
+        old.trainers |= {"boss:victory_road/1f", "boss:victory_road/2f", "boss:victory_road/6f"}
+        where = {"kind": "route", "route": "victory_road", "destination": "indigo_plateau", "map": 6,
+                 "rooms": {"5": {"x": 1}, "6": {"x": 2}, "2": {"x": 3}}, "came_from": "league_gate"}
+        saves._split_victory_road(old, where)
+        assert where["route"] == "victory_summit" and where["map"] == 1 and where["rooms"] == {"0": {"x": 1}, "1": {"x": 2}}
+        assert "boss:victory_summit/6f" in old.trainers and "boss:victory_road/6f" not in old.trainers
+        assert "indigo_plateau" not in old.quests and old.quests["victory_trials"] == 0
+        quests.catch_up(old)
+        assert quests.step(old, "victory_trials") == 2, "the giants already beaten: their steps done"
+        done = check.new_game()
+        done.quests.update({k: len(q.steps) for k, q in quests.QUESTS.items() if k != "victory_trials"})
+        done.cleared["victory_road"] = 1
+        saves._split_victory_road(done, {"kind": "town", "town": "indigo_plateau"})
+        assert quests.is_done(done, "victory_trials") and done.cleared["victory_summit"] == 1, "a finished road"
+        n += 1
+    except Exception:
+        check.fail("victory_quests")
     return n
 
 

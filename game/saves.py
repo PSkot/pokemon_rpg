@@ -262,6 +262,7 @@ def load(info: SaveInfo):
         game.shop_visits = dict(data.get("shop_visits", {}))
         game.shop_bought = {town: list(bought) for town, bought in data.get("shop_bought", {}).items()}
         where = data["location"]
+        _split_victory_road(game, where)
         if where["kind"] == "town":
             scene = TownScene(game, TOWNS[where["town"]])
         else:
@@ -281,6 +282,39 @@ def load(info: SaveInfo):
         import traceback
         traceback.print_exc()
         raise LoadError(f"{info.name} couldn't be loaded ({type(e).__name__}: {e}).") from e
+
+
+def _split_victory_road(game, where: dict) -> None:
+    """(Older saves, from when Victory Road was one route of nine rooms
+    and one quest: its rooms 6F-9F are now the Summit (route
+    "victory_summit", past Victory Camp) and its first five the Trials
+    (quest "victory_trials", before "indigo_plateau").)"""
+    if "victory_trials" in game.quests:
+        return
+    for room in ("6f", "7f", "8f", "9f"):
+        if f"boss:victory_road/{room}" in game.trainers:
+            game.trainers.discard(f"boss:victory_road/{room}")
+            game.trainers.add(f"boss:victory_summit/{room}")
+    if game.cleared.get("victory_road", 0) and not game.cleared.get("victory_summit", 0):
+        game.cleared["victory_summit"] = game.cleared["victory_road"]  # (walked through to the Plateau)
+    if "indigo_plateau" in game.quests:
+        from .world.quests import QUESTS
+        if game.quests["indigo_plateau"] >= len(QUESTS["indigo_plateau"].steps):
+            game.quests["victory_trials"] = len(QUESTS["victory_trials"].steps)
+        else:  # (climbing: the Trials take over, their beaten giants skipped by `catch_up`)
+            del game.quests["indigo_plateau"]
+            game.quests["victory_trials"] = 0
+    if where.get("kind") != "town" and where.get("route") == "victory_road":
+        up = where["destination"] == "indigo_plateau"  # (else on the way back down)
+        if where["map"] >= 5:  # (up on the Summit already)
+            where.update(route="victory_summit", map=where["map"] - 5,
+                         destination="indigo_plateau" if up else "victory_camp",
+                         came_from="victory_camp" if up else "indigo_plateau",
+                         rooms={str(int(k) - 5): v for k, v in where.get("rooms", {}).items() if int(k) >= 5})
+        else:
+            where.update(destination="victory_camp" if up else "league_gate",
+                         came_from="league_gate" if up else "victory_camp",
+                         rooms={k: v for k, v in where.get("rooms", {}).items() if int(k) < 5})
 
 
 class LoadError(Exception):

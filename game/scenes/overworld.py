@@ -504,6 +504,8 @@ class OverworldScene(MapScene):
                     self.show_event(quests.Event(dialogue=list(route.boss_dialogue)))
                 self._boss_beaten()
                 self.show_event(quests.defeat(self.game, route.key))
+                if self.instance.room:  # (a dungeon room's boss: Victory Road's trials)
+                    self.show_event(quests.defeat(self.game, self._boss_key()))
             saves.autosave(self)
         elif not battle.lost and wild is self.boss:  # ran from the boss: back off, it's still in the way
             self._back_off(wild)

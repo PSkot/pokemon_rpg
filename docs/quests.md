@@ -1040,13 +1040,41 @@ the Route 8 Gate (east).
 
 ### Victory Road
 
-Quest "indigo_plateau", started when *The Road to the League* is done:
-climb Victory Road to the **Indigo Plateau** (town "indigo_plateau": a
-Pokémon Center, and a Machamp at the Pokémon League's doors, shut for
-now). **Rewards:** ₽6,000, 6,000 XP, 2 Full Restores, 2 Revives and an
-**Epic** gear piece (item level 68).
+Two main quests (`world/victory_quests.py`), with a checkpoint between
+them:
 
-Route "victory_road" (`world/victory_road.py`), from the Pokémon League
+- **Victory Road: The Trials** (quest "victory_trials", started when *The
+  Road to the League* is done): the first five rooms (route
+  "victory_road", from the Pokémon League Gate), one HM's trial each. A
+  step per room: beat its giant replica (the Flash, Strength, Cut, Surf
+  and Fly trials; target "boss:victory_road/<room>", done when that room's
+  boss falls, or at once if it was beaten before), then climb out of the
+  Windswept Chasm to **Victory Camp**. **Rewards:** ₽5,000, 4,500 XP, 2
+  Max Potions, 2 Revives and an **Epic** gear piece (item level 67).
+- **Victory Camp** (town "victory_camp", the Windswept Chasm's look: a
+  ledge halfway up under the open sky): a **Pokémon Center** (the
+  checkpoint: a party that faints on the Summit wakes up here, not at the
+  gate), a **Rhydon** who keeps the way up shut until the Trials are done
+  (`Route.needs` ("victory_trials", "done"), from the camp's side) and
+  gives *Violet Crystal*, and a **Chansey** who looks after climbers.
+- **Victory Road: The Summit** (quest "indigo_plateau", the old single
+  Victory Road quest's key, started when the Trials are done): the four
+  rooms above (route "victory_summit", from Victory Camp) to the **Indigo
+  Plateau** (town "indigo_plateau": a Pokémon Center, and a Machamp at the
+  Pokémon League's doors, shut for now). **Rewards:** ₽6,000, 6,000 XP, 2
+  Full Restores, 2 Revives and an **Epic** gear piece (item level 68).
+- **Violet Crystal** (side quest "crystal_shards", from Victory Camp's
+  Rhydon once the Trials are done): collect 5 **Crystal Shards** (40% from
+  each Kabutops, Omastar, Aerodactyl, Golem, Graveler, Onix or Rhydon
+  beaten on the Summit, wild or in a pack), then bring them to Rhydon: the
+  crystal was grown from the mountain's heart (Mewtwo). **Rewards:**
+  ₽3,200, 3,000 XP, 2 Max Potions and a Full Restore.
+- **Older saves** (Victory Road one route of nine rooms and one quest):
+  on loading, rooms 6F-9F's beaten bosses and a save standing in them move
+  to the Summit, and a climb under way becomes the Trials, the giants
+  already beaten ticked off (`saves._split_victory_road`).
+
+The rooms (`world/victory_road.py`), from the Pokémon League
 Gate: Mewtwo's power is felt here (a faint psychic pulse ripples through
 its caves every 8 s, from further in). Replicas made in the Mansion's lab
 have spread through it, in packs (`Trainer.clones`). Each of its first
@@ -1125,7 +1153,8 @@ five.
 - **Balance** (sim, four Lv-matched teams): the boss falls 93–100% with
   every Skyfall answered, 66–100% with 60% answered, 30–80% with none, a
   step up from the Grotto.
-  Its far ladder goes up to:
+  Its far end comes out at **Victory Camp** (the end of the Trials). The
+  Summit (route "victory_summit") starts there, its first room:
 - **The Blackthorn Warren** (room "6f", the first mixed room, Flash and
   Cut; theme `VICTORY_BLACKTHORN`: the Thornwood's thorns grown on into
   the dark, pitch black, the walls' violet buds glowing beyond Flash's

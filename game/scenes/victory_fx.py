@@ -58,4 +58,4 @@ class PsychicAura:
 
 
 def has_aura(route_key: str) -> bool:
-    return route_key == "victory_road"
+    return route_key in ("victory_road", "victory_summit")

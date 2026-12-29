@@ -25,6 +25,9 @@ Sections:
 - clones: a replica's Blackout, Avalanche, Skyfall, Tidal Wave and
   Thorn Cage answered, missed and
   unanswerable, and the Clone Lab's teams;
+- victory_road / victory_quests: Victory Road's rooms, and its two quests
+  (the Trials' giants, Victory Camp, the Summit), the camp's side quest and
+  older saves carried over;
 - touch: the touch stick holds the arrow keys it's dragged to, and lets go.
 
 Prints one line per section and every failure with its traceback; exits
@@ -1005,7 +1008,7 @@ SECTIONS = {
     "mansion": check_mansion, "fossils": check_fossils,
     "cinnabar_gym": check_cinnabar_gym, "route_21": check_route_21,
     "cut": check_cut, "viridian_gym": check_viridian_gym, "spinners": check_spinners,
-    "clones": check_clones.check_clones, "victory_road": check_clones.check_victory_road,
+    "clones": check_clones.check_clones, "victory_road": check_clones.check_victory_road, "victory_quests": check_clones.check_victory_quests,
     "touch": check_clones.check_touch,
 }
 SLOW = {"moves", "battles", "spinners"}

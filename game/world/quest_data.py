@@ -1513,38 +1513,6 @@ QUESTS = {q.key: q for q in [
         done_dialogue=(("", "Eight badges. All of Kanto's gyms are beaten."),
                        ("", "West of Viridian City, past Route 22, the road to the Pokémon League lies open..."),),
     ),
-    # The road to the Pokémon League (world/victory_road.py): Route 23 north
-    # from Viridian City to the Pokémon League Gate, at Victory Road's mouth.
-    Quest(
-        "victory_road", "The Road to the League",
-        "Eight badges won. West of Viridian City, Route 23 climbs north to the Pokémon League Gate, and to "
-        "Victory Road beyond it: the last test before the Pokémon League.",
-        requires=("earth_badge",),
-        steps=(Step("reach", "league_gate", "Take Route 23 (west of Viridian City) north to the Pokémon League "
-                                            "Gate"),),
-        money=4400, xp=4200,
-        rewards=(("medicine", "Hyper Potion", 3), ("medicine", "Max Potion", 2), ("gear", None, "Rare", 66)),
-        done_dialogue=(("", "The Pokémon League Gate: a lonely Pokémon Center at the foot of the mountains. Past "
-                            "it, Victory Road's cave mouth yawns."),
-                       ("", "A pressure pushes at the back of your mind, faint but steady, from somewhere deep "
-                            "inside the mountain...")),
-    ),
-    # Victory Road itself (world/victory_road.py): nine rooms of replicas,
-    # up through the mountain to the Indigo Plateau.
-    Quest(
-        "indigo_plateau", "Victory Road",
-        "Past the Pokémon League Gate, Victory Road climbs through the mountain to the Indigo Plateau. Strange "
-        "glowing copies of Pokémon fill its caves, and every power the HMs give will be needed to get through.",
-        requires=("victory_road",),
-        steps=(Step("reach", "indigo_plateau", "Climb Victory Road (from the Pokémon League Gate) to the Indigo "
-                                              "Plateau"),),
-        money=6000, xp=6000,
-        rewards=(("medicine", "Full Restore", 2), ("medicine", "Revive", 2), ("gear", None, "Epic", 68)),
-        done_dialogue=(("", "Out of the dark, into thin cold air: the Indigo Plateau. The Pokémon League stands "
-                            "at the top of the world."),
-                       ("", "Behind you, deep in the mountain, the pressure fades... but it hasn't gone. "
-                            "Whatever made those copies is still out there, waiting.")),
-    ),
     # Fossils (world/fossils.py): the Cinnabar Lab's scientist hands over an
     # Excavation Kit; glinting rocks turn up in old caves (Mt. Moon always
     # holds a fossil); the Lab revives what's dug up.
@@ -2018,4 +1986,12 @@ def _recruit_quest(r: Recruit) -> Quest:
     )
 
 
+# Victory Road's quests (world/victory_quests.py, kept apart for size), in
+# the story's order: after the Earth Badge.
+from .victory_quests import VICTORY_QUESTS  # noqa: E402  (it imports Quest and Step from here)
+
+_order = list(QUESTS.items())
+_at = next(i for i, (key, _) in enumerate(_order) if key == "earth_badge") + 1
+QUESTS.clear()
+QUESTS.update(_order[:_at] + [(q.key, q) for q in VICTORY_QUESTS] + _order[_at:])
 QUESTS.update({q.key: q for q in map(_recruit_quest, RECRUITS.values())})
