@@ -2151,6 +2151,44 @@ So far this decides only who answers a replica's special.
 
 ---
 
+## Reactive battles
+
+`game/scenes/reactive.py` (`ReactiveBattle`, mixed into `BattleScene`,
+on with `reactive=True`): the Pokémon League's battles (later raids). The
+menus and turns stay; every attack is played. For now: the Clone Lab's
+"Reactive" entries (dev mode) try it.
+
+- **An enemy's attack on the party** is telegraphed for 0.6 s more than
+  usual (`TELEGRAPH`): a ring closes on whoever it's aimed at (on all of
+  them for a spread move), meeting a fixed ring round them on the **beat**,
+  when the hit lands (the wind-up, the strike frame and the effect's travel,
+  `_travel`: a dry run). Gold: it can be parried; blue: dodge only.
+  - **Parry** (Up, or a tap on the field's top half): within 0.07 s of the
+    beat, no damage. Only **contact moves**: damaging, physical (Gen 1's
+    types: not Fire, Water, Grass, Electric, Ice, Psychic or Dragon) and
+    aimed at one (`parryable`). A perfect parry also **counters** at once:
+    the parrier's basic attack at half damage.
+  - **Dodge** (Down, or a tap below the middle): within 0.12 s, no damage;
+    within 0.24 s a **graze**, half damage. A status move is avoided by a
+    dodge (a graze doesn't stop it).
+  - One press per attack; a press more than 0.12 s after the beat is too
+    late. Nothing pressed, or off: the full hit.
+- **A party member's attack:** a ring closes on its target; a press (any of
+  Up, Down, Space, Enter, Z, or a tap) within 0.09 s of the beat is a
+  **clean hit**: ×1.25 damage. Off: the normal hit.
+- **Speed:** every window is × the speed factor of the answerer (the
+  slowest one aimed at, for a spread move) over the attacker (or the
+  striker over its target), 0.75–1.5, as the replicas' challenges
+  (`clones.speed_factor`).
+- **Focus** (the party's, 0–100, the bar over the party window): +35 a
+  perfect parry, +20 a perfect dodge (each party member it's aimed at),
+  +10 a clean hit. Full, **F** (or a tap on the bar) arms **Resonance**:
+  the next party attack does ×1.5 (on top of a clean hit) and can't miss;
+  Focus empties.
+- The hit waits for the answer: a damage number shows once the press is
+  in, or the window has closed (at most 0.12 s × the factor after the
+  beat).
+
 ## Types
 
 `game/mechanics/type_chart.py`

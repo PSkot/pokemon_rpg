@@ -28,6 +28,8 @@ Sections:
 - victory_road / victory_quests: Victory Road's rooms, and its two quests
   (the Trials' giants, Victory Camp, the Summit), the camp's side quest and
   older saves carried over;
+- reactive: the League's reactive battles: parries, dodges, strikes on
+  the beat, Focus and Resonance;
 - touch: the touch stick holds the arrow keys it's dragged to, and lets go.
 
 Prints one line per section and every failure with its traceback; exits
@@ -998,6 +1000,9 @@ def check_cinnabar_gym() -> int:
 import check_clones  # noqa: E402  (the replica and touch sections: tools/check_clones.py)
 
 check_clones.check = sys.modules[__name__]
+import check_league  # noqa: E402  (the Pokémon League's sections: tools/check_league.py)
+
+check_league.check = sys.modules[__name__]
 
 
 SECTIONS = {
@@ -1009,7 +1014,7 @@ SECTIONS = {
     "cinnabar_gym": check_cinnabar_gym, "route_21": check_route_21,
     "cut": check_cut, "viridian_gym": check_viridian_gym, "spinners": check_spinners,
     "clones": check_clones.check_clones, "victory_road": check_clones.check_victory_road, "victory_quests": check_clones.check_victory_quests,
-    "touch": check_clones.check_touch,
+    "touch": check_clones.check_touch, "reactive": check_league.check_reactive,
 }
 SLOW = {"moves", "battles", "spinners"}
 

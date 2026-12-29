@@ -547,10 +547,17 @@ CLONE_LAB = (
 )  # teams: (species, special) per replica
 
 
+# Reactive battles to try (scenes/reactive.py: the Pokémon League's), at the
+# party's highest level: the Elite Four's leads, then a pair.
+REACTIVE_LAB = (("lapras",), ("machamp",), ("gengar",), ("dragonite",), ("machamp", "gengar"))
+
+
 def clone_lab_entries() -> list[Entry]:
     from ..mechanics.clones import HM_NAMES, SPECIALS
     from ..mechanics.pokemon import SPECIES
-    entries = []
+    entries = [(f"r{i}", "Reactive: " + " + ".join(SPECIES[k].name for k in team), ui.YELLOW,
+                "Up: parry, Down: dodge, any: strike on the beat")
+               for i, team in enumerate(REACTIVE_LAB)]
     for i, team in enumerate(CLONE_LAB):
         names = "Replica " + " + ".join(SPECIES[k].name for k, _ in team)
         specials = dict.fromkeys(SPECIALS[special] for _, special in team)
@@ -559,13 +566,18 @@ def clone_lab_entries() -> list[Entry]:
 
 
 def clone_lab(scene, picked: str):
-    """A battle against a Clone Lab team, back to `scene` (a map) after."""
+    """A battle against a Clone Lab team (or a reactive battle: "r<n>"), back
+    to `scene` (a map) after."""
     from ..mechanics.pokemon import Monster
     from ..world import quests
     from ..world.themes import ROCK_TUNNEL
     from .battle import BattleScene
     game = scene.game
     level = max(m.level for m in game.party)
+    if picked.startswith("r"):  # a reactive battle
+        enemies = [Monster.create(k, level, talents="half") for k in REACTIVE_LAB[int(picked[1:])]]
+        return BattleScene(scene, quests.fighters(game), enemies, game.bag, backdrop=ROCK_TUNNEL.backdrop,
+                           drops=False, reactive=True)
     enemies = []
     for species, special in CLONE_LAB[int(picked)]:
         enemy = Monster.create(species, level, talents="half")

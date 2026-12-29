@@ -247,7 +247,7 @@ class PauseMenu:
                 if not self.save_point:
                     self.message = "Not during a battle."
                 elif option == "Clone Lab":
-                    self.lab = Picker("Clone Lab: fight replicas", clone_lab_entries(), None)
+                    self.lab = Picker("Clone Lab: fight replicas, or try a reactive battle", clone_lab_entries(), None)
                 elif option == "Teleport":
                     self.teleport = Picker("Teleport to", destinations(), None)
                 else:

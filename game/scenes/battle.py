@@ -16,6 +16,7 @@ import pygame
 from .. import settings
 from . import battle_fx, clone_fx
 from .clone_battle import CloneBattle
+from .reactive import TELEGRAPH, ReactiveBattle
 from ..dev import DEV
 from ..engine import hats, ui
 from ..engine.animation import Animation
@@ -514,7 +515,7 @@ def _background(b: Backdrop) -> pygame.Surface:
     return bg
 
 
-class BattleScene(CloneBattle, Scene):
+class BattleScene(CloneBattle, ReactiveBattle, Scene):
     """Runs the menus and the rounds.
 
     Menus (`self.menu`):
@@ -534,8 +535,14 @@ class BattleScene(CloneBattle, Scene):
                  loot: LootTable | None = None, backdrop: Backdrop = MEADOW_BACKDROP, boss: bool = False,
                  trainer: str = "", bonus: LootTable | None = None, on_win=None, prize: int = 0,
                  evolves=None, wave: tuple[int, int] | None = None, next_battle=None, drops: bool = True,
-                 sky: bool = False):
+                 sky: bool = False, reactive: bool = False):
         self.return_to = return_to
+        # A reactive battle (reactive.py: the Pokémon League): attacks are
+        # parried, dodged and struck on the beat; the party's Focus.
+        self.reactive = reactive
+        self.reaction = None
+        self.focus = 0
+        self.resonance = False
         # A gym's arena: (this wave, how many), and what makes the next
         # wave's battle, which follows straight on from a win (None: back
         # to `return_to`).
@@ -719,7 +726,7 @@ class BattleScene(CloneBattle, Scene):
     def tap(self, pos: tuple[float, float], drag: bool) -> None:
         """Aiming by touch: tapping a target aims at it, tapping it again
         confirms. Tapping an enemy in the command menu fights it."""
-        if not drag and self._clone_tap(pos):
+        if not drag and (self._react_tap(pos) or self._clone_tap(pos)):
             return
         c = None if drag else self._tapped(pos)
         if c is None:
@@ -737,7 +744,7 @@ class BattleScene(CloneBattle, Scene):
                 self.target, self.blink = targets.index(c), 0.0
 
     def handle_event(self, event: pygame.event.Event) -> None:
-        if self._clone_key(event) or event.type != pygame.KEYDOWN:
+        if self._react_key(event) or self._clone_key(event) or event.type != pygame.KEYDOWN:
             return
         key = event.key
         up = key in (pygame.K_UP, pygame.K_LEFT)
@@ -1420,6 +1427,9 @@ class BattleScene(CloneBattle, Scene):
             anim = anim.sub(0, half) if charging else anim.sub(half, len(anim.frames))
         self.message = (move.charge.format(user=user.label) if charging
                         else f"{user.label} uses {move.name}!")
+        self.reaction = self._react_begin(user, move, targets, anim, charging)  # (a reactive battle)
+        if self.reaction and self.reaction.kind == "defend":
+            yield TELEGRAPH  # (its ring closing in, before it steps forward)
 
         user.step_goal = ATTACK_STEP
         yield WIND_UP_TIME
@@ -1436,18 +1446,20 @@ class BattleScene(CloneBattle, Scene):
             if not reachable:  # (Fly's first round)
                 self.message = f"{targets[0].label} is up high, out of reach!"
             else:
-                missed = self._misses(user, move)
+                missed = self._misses(user, move) and not self._react_resonant(user)
                 # The effect sets off on the strike frame; the hit lands when it arrives.
                 ctx = self._fx_ctx(user, move, reachable)
                 travel = self.fx.launch(move, ctx)
                 if travel:
                     yield travel
+                yield from self._react_settle()  # (a reactive battle: till the answer's in)
                 if missed:
                     self.message = f"{user.label}'s attack missed!"
                 else:
                     self._apply(user, move, reachable)
                 ctx.landed = not missed
                 linger = self.fx.land(move, ctx)
+                yield from self._react_end(missed)
             if move.self_ko and not (DEV.god_mode and not user.enemy):  # (Self-Destruct: hit or miss)
                 user.monster.hp = 0
                 user.hit_time = HIT_TIME
@@ -1605,6 +1617,11 @@ class BattleScene(CloneBattle, Scene):
         for i, target in enumerate(targets):
             # A spread move's share for all but the one aimed at (the first, on enemies).
             share = move.spread_share if len(targets) > 1 and not (i == 0 and move.target == "enemy") else 1.0
+            answered = self._react_factor(user, move, target)  # (a reactive battle: parried, dodged, ...)
+            if not answered:
+                notes.append(self._react_avoided(target))
+                continue
+            share *= answered
             notes += (self._hit(user, move, target, share) if move.damaging
                       else self._effect(user, move, target, crowd=len(targets)))
         if move.self_stages and user.alive:
@@ -1932,6 +1949,7 @@ class BattleScene(CloneBattle, Scene):
         self.popups = [p for p in self.popups if p.t < POPUP_TIME]
         if self.challenge:
             self.challenge.update(dt)
+        self._react_update(dt)
 
         if not self.script:
             return
@@ -2082,6 +2100,7 @@ class BattleScene(CloneBattle, Scene):
         for c in self.enemies:  # HP bars under the enemies (gone with the fade once fainted)
             if c.opacity >= 1 or c.shown_hp > 0:
                 ui.hp_bar(canvas, self._enemy_bar(c), c.shown_hp / c.monster.max_hp)
+        self._react_draw(canvas)
         if self.challenge:
             self.challenge.draw(canvas)
 
@@ -2255,5 +2274,6 @@ class BattleScene(CloneBattle, Scene):
             if p.t < 0:
                 continue  # not shown yet
             ui.text(window, p.text, (p.pos[0], p.pos[1] - 12 - p.lift), p.color, size=32, align="center")
+        self._react_overlay(window)
         if self.challenge:
             self.challenge.draw_overlay(window)

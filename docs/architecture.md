@@ -578,6 +578,14 @@ you are working on.
   `OverworldScene.draw_over_dark` (`MapScene`'s hook after the darkness)
   draws their outlines (`clone_fx.draw_glow`) with Flash's light cut out
   (`map_things.cut_light`).
+- Reactive battles (`scenes/reactive.py`, `ReactiveBattle` mixed into
+  `BattleScene`, `reactive=True`; the League, later raids): `_perform` asks
+  `_react_begin` for a `Reaction` (a "defend" or "strike" timed on the
+  beat the hit lands), waits for it to settle before applying
+  (`_react_settle`), `_land` scales each target's share by
+  `_react_factor` (0: parried or dodged), and `_react_end` shows the
+  outcome, adds Focus and counters. Keys and taps go to it first
+  (`_react_key`, `_react_tap`).
 - The road to the League (`world/victory_road.py`, joining `ROUTES` like the
   sea routes; its looks in `world/victory_themes.py`): Route 23 (Viridian's
   doorway at col 4 → town "league_gate") and Victory Road, two dungeons
